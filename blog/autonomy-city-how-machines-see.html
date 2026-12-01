@@ -123,7 +123,7 @@
                 </div>
                 <h1 class="text-3xl font-bold text-text-light dark:text-text-dark mb-4">Autonomy City: learning how self-driving cars see</h1>
                 <p class="text-lg text-secondary-text-light dark:text-secondary-text-dark">
-                    I kept reading about Tesla vs Waymo and honestly didn't get what the cars actually see. So I built a little city in the browser where a car drives itself, and you can flip between 3 different ways of seeing the same street. Click below and try it.
+                    I kept reading about Tesla vs Waymo and couldn't picture what the cars actually see. So I built a little city in the browser where a car drives itself, and you can flip between 3 different ways of seeing the same street. Click below and try it.
                 </p>
                 <p class="mt-4">
                     <a href="/autonomy-city/" class="inline-block px-4 py-2 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors">▶ Play Autonomy City</a>
@@ -140,7 +140,7 @@
                 <p>Stack for the nerds: TypeScript + Three.js for the city, Rust compiled to WebAssembly for the lidar rays, and a Python pipeline that trains small models on what the cars record.</p>
 
                 <h2>Same street, 3 ways of seeing it</h2>
-                <p>Press F1, F2, or F3 and you're not just changing the overlay. Each one has its own planner, so the car literally drives differently based on what it's allowed to see.</p>
+                <p>Press F1, F2, or F3 to switch. Each mode also has its own planner, so the car drives differently depending on what it's allowed to see.</p>
 
                 <h2>F1 – Tesla-style (cameras only)</h2>
                 <p>Tesla says it doesn't need lidar, radar, or detailed HD maps. So this car only gets cameras. It draws boxes around what it sees, builds a rough picture of what's around it, and follows the nav route kind of like you following Google Maps.</p>
@@ -148,7 +148,7 @@
                     <img src="autonomy-city/f1-tesla-style.jpg" alt="Tesla-style view with camera cones and vision boxes around signs and pedestrians" loading="lazy">
                     <figcaption>Cameras only. Boxes on the yield signs and people, route on the minimap, zero lidar.</figcaption>
                 </figure>
-                <p>Biggest takeaway: if the camera can't see it, it doesn't exist. Put a pedestrian behind a parked car (press 2 in the game) and you'll see what I mean.</p>
+                <p>The weakness shows up fast: if the camera can't see something, the car doesn't know it's there. Put a pedestrian behind a parked car (press 2 in the game) and watch.</p>
 
                 <h2>F2 – Waymo-style (lidar + radar + HD map)</h2>
                 <p>Waymo's 6th gen car has 13 cameras, 4 lidars, and 6 radars. That's a lot of hardware. It also only drives where it's already mapped the streets in detail. In the game you get a full 360° lidar scan around the car, radar pings, and it all gets combined into one set of boxes. It drives on a pre-built map of the lanes instead of figuring out the road live.</p>
@@ -156,13 +156,13 @@
                     <img src="autonomy-city/f2-waymo-style.jpg" alt="Waymo-style view with a 360 degree lidar scan around the car at an intersection" loading="lazy">
                     <figcaption>Lidar at an intersection. Each scan gets pinned to where the car was when it took it.</figcaption>
                 </figure>
-                <p>This one got me. A lidar scan isn't instant, and the car keeps moving while it's scanning. My first version just drew the points wherever the car was right now, so dots slid under the car and trailed behind it. Turns out real AV stacks deal with this too. You have to place each scan where the car was when it took it.</p>
+                <p>I got this one wrong at first. A lidar scan isn't instant, and the car keeps moving while it's scanning. My first version just drew the points wherever the car was right now, so dots slid under the car and trailed behind it. Real self-driving stacks have the same problem, and the fix is to place each scan where the car was when it took it.</p>
 
                 <h2>F3 – Waabi-style (predicting the future)</h2>
                 <p>Waabi calls itself "AI-first" and trains a ton in its own simulator. Here the car turns lidar into a top-down grid, predicts that grid 1–3 seconds ahead, and picks a path from a bunch of options based on where things will be. It also replays the same moment with small changes, like the jaywalker stepping out a bit earlier, to see when the plan breaks.</p>
 
-                <h2>The boring part that actually matters</h2>
-                <p>Most of self-driving isn't the car. It's the loop that makes the car better every week. So I built a mini version:</p>
+                <h2>The data loop</h2>
+                <p>From what these companies say publicly, a lot of their effort goes into the loop that makes the car a little better every week, so I built a small version of that too:</p>
                 <ul>
                     <li>Record drives (in the browser, or headless in Node)</li>
                     <li>Pull out the interesting moments → takeovers, missed detections, near-misses</li>
@@ -171,17 +171,17 @@
                     <li>Train a perception model and a driving policy in PyTorch</li>
                     <li>Only ship the new model if it beats the old one, then export it to ONNX</li>
                 </ul>
-                <p>The perception model got an F1 of 0.99 vs 0.62 for my hand-written rules. Sounds great, but let's be real. It's simulated data, clean shapes, and everything in the test set was close to the car. Real roads are WAY harder. The point was learning the loop, not breaking records.</p>
+                <p>The perception model got an F1 of 0.99 vs 0.62 for my hand-written rules. That number means very little: it's simulated data with clean shapes, and everything in the test set was close to the car. Real roads are much harder. I built this to learn how the loop works.</p>
 
                 <h2>What I learned</h2>
                 <ol>
-                    <li>Your sensors decide everything. The planner is only as good as what it can see.</li>
+                    <li>The planner can only react to what the sensors give it, so the sensor choice shapes everything after it.</li>
                     <li>HD maps make driving easier, but you're stuck wherever you've mapped. Waymo city by city, Tesla anywhere (in theory).</li>
-                    <li>Seeing a pedestrian is easy. Knowing if they're about to step out is the actual hard problem.</li>
-                    <li>The data loop is the real product. Mining, labeling, QA, and deciding what ships matter more than any one model.</li>
+                    <li>Spotting a pedestrian turned out to be much easier than guessing whether they're about to step out.</li>
+                    <li>I spent more time on the data loop (mining, labeling, QA and deciding what ships) than on any one model, and I suspect that's true at the real companies too.</li>
                 </ol>
-                <p>Honestly, it's the same lesson I keep learning building AI agents for clients at Rocket Agency. The model is only part of it. Testing it, fixing the data, and knowing when it's safe to put in front of real people is the rest.</p>
-                <p>Go drive it around and let me know what breaks. DM me on X!</p>
+                <p>It's similar to what I see building AI agents for clients at Rocket Agency: the model is one piece, and most of my time goes into testing, fixing the data and deciding when it's safe to put in front of real people.</p>
+                <p>If you drive it around and something breaks, I'd like to hear about it. DM me on X.</p>
             </div>
 
             <footer class="mt-12 pt-8 border-t border-border-light dark:border-border-dark">

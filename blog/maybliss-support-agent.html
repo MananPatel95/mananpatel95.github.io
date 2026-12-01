@@ -137,7 +137,7 @@
                     <div class="stat"><b>~50%</b><span>resolved without a person</span></div>
                     <div class="stat"><b>20+ hrs</b><span>saved for the team each week</span></div>
                 </div>
-                <p>Most of the work wasn't the model. It was connecting it to the systems the business already runs on, and two of those connections broke in ways I didn't expect.</p>
+                <p>I spent much less time on the model than on connecting it to the tools the business already uses, and two of those connections broke in ways I didn't see coming.</p>
 
                 <h2>The setup</h2>
                 <ul>
@@ -156,7 +156,7 @@
                     <li>Product questions: is it BPA-free, what's it made of, how strong are the magnets, are they safe</li>
                     <li>Insurance coverage (whether a pill case can be covered or reimbursed)</li>
                 </ul>
-                <p>That split decides how you build. Product and policy questions get answered from a knowledge base: the inside is BPA-free polymer, the outside is anodized aluminum, lab reports are available on request, and returns are 30 days. Order questions need live data from Shopify. Cancellations and discounts involve money, so they need rules.</p>
+                <p>Each bucket needed something different. Product and policy questions get answered from a knowledge base: the inside is BPA-free polymer, the outside is anodized aluminum, lab reports are available on request, and returns are 30 days. Order questions need live data from Shopify. Cancellations and discounts involve money, so they need rules.</p>
 
                 <h2>Failure 1: order number lookup</h2>
                 <p>Customers type order numbers every way you can think of: "1042", "#1042", "order 1042", or the long ID from the confirmation email. In Shopify, the "#1042" a customer sees is the order's <em>name</em>, which is a different field from the order ID the API usually looks things up by. Early on, the agent would pass whatever the customer typed straight into the lookup, get nothing back, and tell someone with a real order that it couldn't find it.</p>
@@ -166,11 +166,11 @@
                     <li>If that fails it falls back to the customer's email, and checks that the email matches the order before sharing any details.</li>
                     <li>When nothing matches, the tool returns a plain sentence instead of an empty result, like <code>No order found for 1042. Ask for the email used at checkout.</code> The agent asks a follow-up instead of guessing.</li>
                 </ul>
-                <p>The lesson: put the messy parsing in the tool, not in the prompt. The less the model has to decide, the more reliable it gets.</p>
+                <p>In hindsight I should have started there. The model got a lot more reliable once the tool did the messy parsing and the model had less to decide.</p>
 
                 <h2>Failure 2: handing out discount codes without approval</h2>
-                <p>This was the bigger one. Customers asked for discounts all the time ("any promo codes?", "I'm a returning customer", "the Black Friday deal didn't apply"). The agent was trying to be helpful, and it gave out discount codes that customer service had never approved for that situation.</p>
-                <p>It's an easy mistake to make. If a code shows up anywhere in the agent's context, like a knowledge base article, an old ticket or a promo page, the model treats it as something it's allowed to share. Being helpful and protecting margin pull in opposite directions, and by default the model picks helpful.</p>
+                <p>This one worried me more. Customers asked for discounts all the time ("any promo codes?", "I'm a returning customer", "the Black Friday deal didn't apply"). The agent was trying to be helpful, and it gave out discount codes that customer service had never approved for that situation.</p>
+                <p>Looking back, I should have expected it. If a code shows up anywhere in the agent's context, like a knowledge base article, an old ticket or a promo page, the model treats it as something it's allowed to share. When being helpful and protecting the store's margin pull in different directions, the model leans toward helpful unless something stops it.</p>
                 <p>What I changed:</p>
                 <ul>
                     <li>The agent can only mention public promotions that are already on the site, like the current sale or the subscribe-and-save discount.</li>
@@ -178,7 +178,7 @@
                     <li>I took private codes out of everything the agent can read. A rule in the prompt isn't enough if the code is sitting right there in its context.</li>
                     <li>I added test conversations that try to talk the agent into a discount, and I run them before every change.</li>
                 </ul>
-                <p>The lesson: anything that costs the business money should be enforced by what the agent can access, not just by what the prompt tells it to do.</p>
+                <p>I now treat anything that costs the business money as a question of what the agent can access. Telling it in the prompt helps, but it isn't enough on its own.</p>
 
                 <h2>What the other 50% looks like</h2>
                 <p>The chats that still go to a person are mostly the ones I'd want a person on anyway: cancellations after an order has shipped, discount requests, and anything unusual. Cancellations and insurance questions follow a clear policy, so the agent explains it and passes the chat to the team in Gorgias with the order already attached. Nobody has to start from scratch.</p>
@@ -188,7 +188,7 @@
                     <li>Read the past tickets before you write a prompt. The question mix tells you what to build.</li>
                     <li>Expect the lookups to break before the conversation does.</li>
                     <li>Keep anything that costs money (discounts, refunds, cancellations) behind a person until you have a reason to trust the agent with it.</li>
-                    <li>Don't aim for 100% resolution. Half of 200 chats a week is 20+ hours back for a small team, and a clean handoff beats a confident wrong answer.</li>
+                    <li>Don't aim for 100% resolution. Half of 200 chats a week is 20+ hours back for a small team, and customers seem fine being handed to a person as long as they don't have to repeat themselves.</li>
                 </ol>
                 <p>I'm looking for AI engineering roles where I can keep building agents like this. If you're hiring, here's <a href="../resume.html">my resume</a>, or reach out on <a href="https://www.linkedin.com/in/mananpatel123/" target="_blank" rel="noopener">LinkedIn</a>.</p>
             </div>

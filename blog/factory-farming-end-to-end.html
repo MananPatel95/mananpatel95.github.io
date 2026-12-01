@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How does factory farming actually work? | Manan Patel</title>
+    <meta name="description" content="How a $4.99 rotisserie chicken gets made: feed, genetics, contract barns, manure lagoons, feedlots, packing plants and the few companies that own the bottleneck. With a clickable miniature and a quiz.">
+    <meta name="keywords" content="Manan Patel, factory farming, CAFO, contract growers, tournament system, broiler chicken, feedlot, packing plant, meatpacking concentration, Prop 12, feed conversion">
+    <meta name="author" content="Manan Patel">
+    <link rel="canonical" href="https://mananpatel.info/blog/factory-farming-end-to-end.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://mananpatel.info/blog/factory-farming-end-to-end.html">
+    <meta property="og:title" content="How does factory farming actually work? | Manan Patel">
+    <meta property="og:description" content="Feed, genetics, contract barns, manure, feedlots, packing plants, and who holds the power. With a clickable miniature and a quiz.">
+    <meta property="og:site_name" content="Manan Patel">
+    <meta property="article:published_time" content="2026-12-01">
+    <meta property="article:author" content="https://mananpatel.info/#manan-patel">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:url" content="https://mananpatel.info/blog/factory-farming-end-to-end.html">
+    <meta name="twitter:title" content="How does factory farming actually work?">
+    <meta name="twitter:description" content="How a $4.99 rotisserie chicken gets made, explained with a tiny clickable farm country.">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": "How does factory farming actually work?",
+          "description": "How US factory farming works end to end: feed, genetics, contract barns, manure, feedlots, packing plants and the companies that own the bottleneck.",
+          "url": "https://mananpatel.info/blog/factory-farming-end-to-end.html",
+          "datePublished": "2026-12-01",
+          "dateModified": "2026-12-01",
+          "author": { "@id": "https://mananpatel.info/#manan-patel" },
+          "publisher": { "@id": "https://mananpatel.info/#manan-patel" },
+          "mainEntityOfPage": { "@type": "WebPage", "@id": "https://mananpatel.info/blog/factory-farming-end-to-end.html" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mananpatel.info/" },
+            { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://mananpatel.info/blog/" },
+            { "@type": "ListItem", "position": 3, "name": "Factory farming end to end", "item": "https://mananpatel.info/blog/factory-farming-end-to-end.html" }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'text-light': '#1f2937',
+                        'text-dark': '#f9fafb',
+                        'secondary-text-light': '#6b7280',
+                        'secondary-text-dark': '#9ca3af',
+                        'border-light': '#e5e7eb',
+                        'border-dark': '#374151',
+                        'bg-light': '#ffffff',
+                        'bg-dark': '#111827'
+                    }
+                }
+            }
+        }
+    </script>
+    <script>
+        if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark');
+    </script>
+    <style>
+        :root {
+            --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --card: #f8fafc;
+            --blue: #4f6bed; --blue-soft: #e3e8fd; --gold: #e8a33d; --gold-soft: #fdf1dc;
+            --purple: #8a6fd1; --red: #e0533d; --green: #2f9e62; --green-soft: #def5e7;
+        }
+        .dark {
+            --ink: #f3f4f6; --muted: #9ca3af; --line: #374151; --card: #1a2232;
+            --blue: #8297ff; --blue-soft: #232c52; --gold: #f2b85a; --gold-soft: #3a2e17;
+            --purple: #a58ff0; --red: #ff7a66; --green: #5fd08f; --green-soft: #183a28;
+        }
+        .blog-content { line-height: 1.75; }
+        .blog-content h2 { font-size: 1.5rem; font-weight: bold; margin-top: 2.5rem; margin-bottom: 1rem; }
+        .blog-content h3 { font-size: 1.15rem; font-weight: bold; margin-top: 1.5rem; margin-bottom: .5rem; }
+        .blog-content p { margin-bottom: 1rem; }
+        .blog-content ul { list-style: disc; margin-left: 1.5rem; margin-bottom: 1rem; }
+        .blog-content ol { list-style: decimal; margin-left: 1.5rem; margin-bottom: 1rem; }
+        .blog-content li { margin-bottom: 0.5rem; }
+        .blog-content a { color: #2563eb; text-decoration: underline; }
+        .dark .blog-content a { color: #60a5fa; }
+        .pull { border-left: 4px solid var(--blue); padding: .25rem 0 .25rem 1rem; margin: 1.5rem 0; font-size: 1.15rem; font-weight: 600; }
+        figure { margin: 2rem 0; }
+        figcaption { margin-top: 0.75rem; text-align: center; font-size: 0.95rem; font-style: italic; color: #6b7280; }
+        .dark figcaption { color: #9ca3af; }
+
+        /* Diagrams */
+        .dia { border: 1px solid var(--line); border-radius: 14px; padding: 18px; background: var(--card); color: var(--ink); }
+        .dia-scroll { overflow-x: auto; }
+        .dia svg { display: block; width: 100%; height: auto; min-width: 560px; }
+        .dia svg text { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+        .dia-title { font-size: .8rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+
+        .chain { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; }
+        .chain .node { flex: 1 1 110px; border-radius: 10px; padding: 10px; background: var(--blue-soft); }
+        .chain .node b { display: block; font-size: .95rem; }
+        .chain .node span { display: block; font-size: .8rem; color: var(--muted); line-height: 1.35; }
+        .chain .node .v { color: var(--ink); font-weight: 800; font-size: .85rem; margin-top: 4px; }
+        .chain .arr { align-self: center; color: var(--muted); font-weight: 900; }
+        .chain .node.backup { background: var(--gold-soft); }
+
+        .gantt-row { display: grid; grid-template-columns: 170px 1fr; gap: 10px; align-items: center; margin: 7px 0; font-size: .85rem; }
+        .gantt-track { position: relative; height: 16px; border-radius: 999px; background: color-mix(in srgb, var(--line) 50%, transparent); }
+        .gantt-bar { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
+        .gantt-axis { display: grid; grid-template-columns: 170px 1fr; gap: 10px; font-size: .75rem; color: var(--muted); font-weight: 700; }
+        .gantt-axis div { display: flex; justify-content: space-between; }
+        .gantt-mark { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--red); }
+        @media (max-width: 560px) { .gantt-row, .gantt-axis { grid-template-columns: 110px 1fr; font-size: .75rem; } }
+
+        .stack { display: flex; height: 44px; border-radius: 10px; overflow: hidden; font-size: .8rem; font-weight: 800; color: #fff; }
+        .stack div { display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 6px; line-height: 1.1; }
+        .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: .85rem; color: var(--muted); }
+        .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+
+        .life-row { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: center; margin: 8px 0; font-size: .85rem; }
+        .life-bar { height: 22px; border-radius: 6px; display: flex; align-items: center; padding-left: 8px; color: #fff; font-weight: 800; font-size: .75rem; white-space: nowrap; }
+        @media (max-width: 560px) { .life-row { grid-template-columns: 100px 1fr; font-size: .75rem; } }
+
+        /* Embedded miniature */
+        .mini { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #f3f1ec; }
+        .mini iframe { display: block; width: 100%; height: 640px; border: 0; }
+        @media (max-width: 720px) { .mini iframe { height: 560px; } }
+        .mini-bar { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 14px; font-size: .85rem; background: var(--card); color: var(--muted); border-top: 1px solid var(--line); }
+
+        /* Quiz */
+        .q { border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 18px 0; background: var(--card); }
+        .q-n { font-size: .75rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+        .q-p { font-weight: 700; font-size: 1.05rem; margin: 6px 0 10px; line-height: 1.5; }
+        .q textarea { width: 100%; min-height: 92px; border-radius: 10px; border: 1px solid var(--line); padding: 10px 12px; font: inherit; font-size: .95rem; background: transparent; color: inherit; resize: vertical; }
+        .q textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+        .q-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+        .q-btn { padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: .9rem; background: var(--blue); color: #fff; }
+        .q-btn:disabled { opacity: .45; cursor: not-allowed; }
+        .q-btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+        .q-fb { margin-top: 12px; font-size: .95rem; line-height: 1.6; }
+        .q-fb .hit { background: var(--green-soft); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+        .q-fb .ask { background: var(--blue-soft); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+        .q-fb .model { border-left: 3px solid var(--gold); padding-left: 12px; margin-top: 8px; color: var(--ink); }
+        .q.done { border-color: var(--green); }
+        .q-progress { height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--line) 60%, transparent); overflow: hidden; }
+        .q-progress div { height: 100%; width: 0; background: var(--green); transition: width .3s ease; }
+    </style>
+</head>
+<body class="bg-bg-light dark:bg-bg-dark text-text-light dark:text-text-dark transition-colors">
+    <div class="min-h-screen">
+        <header class="border-b border-border-light dark:border-border-dark">
+            <div class="max-w-4xl mx-auto px-4 py-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <a href="../" class="text-xl font-bold text-text-light dark:text-text-dark hover:opacity-80 transition-opacity">Manan Patel</a>
+                        <p class="text-xs text-secondary-text-light dark:text-secondary-text-dark mt-0.5">Tinkering and Sharing</p>
+                    </div>
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <a href="../#writing" class="text-sm text-secondary-text-light dark:text-secondary-text-dark hover:text-text-light dark:hover:text-text-dark transition-colors">← Back to Writing</a>
+                        <a href="../" class="text-sm text-secondary-text-light dark:text-secondary-text-dark hover:text-text-light dark:hover:text-text-dark transition-colors">Home</a>
+                        <a class="w-8 h-8 border border-border-light dark:border-border-dark rounded flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors" href="https://x.com/mananthekid" target="_blank" rel="noopener" aria-label="X">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+                        </a>
+                        <a class="w-8 h-8 border border-border-light dark:border-border-dark rounded flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors" href="https://www.linkedin.com/in/mananpatel123/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"></path></svg>
+                        </a>
+                        <a class="w-8 h-8 border border-border-light dark:border-border-dark rounded flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors" href="https://github.com/MananPatel95" target="_blank" rel="noopener" aria-label="GitHub">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path clip-rule="evenodd" fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.285 2.866 7.92 6.737 9.208.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.942.359.308.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+
+        <article class="max-w-4xl mx-auto px-4 py-8">
+            <header class="mb-8">
+                <div class="flex items-center gap-2 mb-4 flex-wrap">
+                    <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs font-medium rounded">Data</span>
+                    <span class="text-secondary-text-light dark:text-secondary-text-dark text-sm">Dec 1, 2026</span>
+                    <span class="text-secondary-text-light dark:text-secondary-text-dark text-sm">•</span>
+                    <span class="text-secondary-text-light dark:text-secondary-text-dark text-sm">12 min read</span>
+                </div>
+                <h1 class="text-3xl font-bold text-text-light dark:text-text-dark mb-4">How does factory farming actually work?</h1>
+                <p class="text-lg text-secondary-text-light dark:text-secondary-text-dark">
+                    Costco has sold its rotisserie chicken for $4.99 since 2009, which is cheaper than a lot of the sandwiches in the same building. I wanted to know how a whole cooked bird ends up costing less than lunch, so I followed it backwards through the packing plant, the barn, the hatchery and the feed mill. Along the way I built a small 3D model of the whole system, which is embedded below, and there's a quiz at the end if you want to check what stuck.
+                </p>
+            </header>
+
+            <div class="blog-content">
+
+                <p>Costco loses money on some of those chickens on purpose. It wants you walking past the TVs and the patio furniture on the way to the back of the store, and it cares about the price enough that it built its own chicken complex in Nebraska to protect it. But the loss leader only explains a dollar or two. Chicken is the cheapest meat in American grocery stores, Americans eat about 100 pounds of it per person a year, and seventy years ago it was mostly a Sunday dinner.</p>
+                <p>The way it got there is that the industry learned to raise animals the way a factory makes parts: the same genetics, the same feed, the same barn and the same seven weeks, every week, scheduled by one company from the egg to the plastic tray.</p>
+
+                <h2>Almost all of it</h2>
+                <p>The EPA's term for a factory farm is CAFO, short for concentrated animal feeding operation, which means animals are confined and fed in one place instead of grazing. A large one is 1,000 beef cattle, 2,500 hogs or 125,000 chickens.</p>
+                <p>The Sentience Institute, an animal advocacy think tank, used size cutoffs like those to estimate that <a href="https://www.sentienceinstitute.org/us-factory-farming-estimates" target="_blank" rel="noopener">over 99.9% of US meat chickens, 98.6% of pigs, 98.3% of laying hens and 74.9% of cattle</a> live on factory farms. Cattle are the exception because they spend their first months on grass, which I'll get to.</p>
+                <p>So for most purposes, asking how factory farming works is the same as asking how meat works in the US.</p>
+
+                <h2>Who owns the chicken</h2>
+                <p>Chicken is the most industrialized of the animals, which also makes it the easiest to follow. Here's who owns each step of a meat chicken's life:</p>
+
+                <figure>
+                    <div class="dia">
+                        <div class="dia-title">Who owns what in a chicken's life</div>
+                        <div class="chain">
+                            <div class="node"><b>Feed mill</b><span>Corn + soybean meal, mixed to a recipe</span><span class="v">Company</span></div>
+                            <div class="arr">→</div>
+                            <div class="node"><b>Breeders + hatchery</b><span>Parent flocks lay eggs, 21 days to hatch</span><span class="v">Company</span></div>
+                            <div class="arr">→</div>
+                            <div class="node backup"><b>Grow-out barn</b><span>Tens of thousands of birds, ~7 weeks</span><span class="v">Farmer owns the barn, company owns the birds</span></div>
+                            <div class="arr">→</div>
+                            <div class="node"><b>Packing plant</b><span>Up to 140 birds a minute</span><span class="v">Company</span></div>
+                            <div class="arr">→</div>
+                            <div class="node"><b>Store</b><span>Case-ready trays, often a loss leader</span><span class="v">Retailer</span></div>
+                        </div>
+                        <div class="chain" style="margin-top:10px">
+                            <div class="node backup" style="flex-basis:100%"><b>Left with the farmer</b><span>The barn loan, the propane and power bills, the labor, the dead birds and the manure.</span></div>
+                        </div>
+                    </div>
+                    <figcaption>The company is called the integrator, because it integrates every step except the one with the most debt and the most risk.</figcaption>
+                </figure>
+
+                <p>The company in the middle is called the integrator: Tyson, Pilgrim's Pride, Perdue and a handful of others. It owns the parent flocks, the hatchery, the feed mill, the birds and the plant. The farmer, who the industry calls a grower, owns the barns, and with them the loans, the propane bills, the dead birds and the manure. A grower who doesn't like their contract usually can't take their chickens somewhere else, partly because they don't own any chickens, and partly because the next company's plant might be hours away.</p>
+                <p>Pigs are organized in much the same way. Cattle start out differently and end up in the same place, and I'll come back to both further down.</p>
+
+                <h2>Feed</h2>
+                <p>Feed is roughly two-thirds of the cost of raising a chicken or a pig, so the number the whole industry watches is how many pounds of feed it takes to produce a pound of food. Peter Alexander and colleagues estimated it for different foods in 2016, counting everything an animal eats over its life, including grass and crop leftovers (<a href="https://ourworldindata.org/grapher/feed-required-to-produce-one-kilogram-of-meat-or-dairy-product" target="_blank" rel="noopener">via Our World in Data</a>):</p>
+
+                <figure>
+                    <div class="dia">
+                        <div class="dia-title">Pounds of feed per pound of food</div>
+                        <div class="life-row"><span>Milk</span><div><div class="life-bar" style="width:8%;background:var(--green)">0.7</div></div></div>
+                        <div class="life-row"><span>Eggs</span><div><div class="life-bar" style="width:10%;background:var(--green)">2.3</div></div></div>
+                        <div class="life-row"><span>Chicken</span><div><div class="life-bar" style="width:14%;background:var(--gold)">3.3</div></div></div>
+                        <div class="life-row"><span>Pork</span><div><div class="life-bar" style="width:26%;background:var(--purple)">6.4</div></div></div>
+                        <div class="life-row"><span>Beef</span><div><div class="life-bar" style="width:100%;background:var(--red)">25</div></div></div>
+                        <div class="dia-title" style="margin-top:22px">Calories you get back for every 100 you feed</div>
+                        <div class="life-row"><span>Milk</span><div><div class="life-bar" style="width:24%;background:var(--green)">24</div></div></div>
+                        <div class="life-row"><span>Eggs</span><div><div class="life-bar" style="width:19%;background:var(--green)">19</div></div></div>
+                        <div class="life-row"><span>Chicken</span><div><div class="life-bar" style="width:13%;background:var(--gold)">13</div></div></div>
+                        <div class="life-row"><span>Pork</span><div><div class="life-bar" style="width:8.6%;background:var(--purple)">8.6</div></div></div>
+                        <div class="life-row"><span>Beef</span><div><div class="life-bar" style="width:3%;background:var(--red)">1.9</div></div></div>
+                    </div>
+                    <figcaption>Global averages. Most of beef's feed is grass and hay that people can't eat, which matters for how you read the red bars.</figcaption>
+                </figure>
+
+                <p>Beef looks awful on this chart, which is a little unfair to beef: most of what a cow eats over its life is grass and hay that people can't eat anyway. For the price question, chicken is the one that matters. It turns grain into meat better than any other animal we farm at scale, and the grain is cheap because the US grows an enormous amount of it. Only about <a href="https://ourworldindata.org/land-use-diets" target="_blank" rel="noopener">10% of America's cereal crop</a> is eaten directly by people, and most of the rest becomes animal feed or ethanol.</p>
+
+                <h3>What a century of breeding did</h3>
+                <p>Most of that efficiency was bred in. Two companies, Aviagen and Cobb-Vantress (a Tyson subsidiary), keep the pedigree lines that nearly every commercial meat chicken in the world descends from. The National Chicken Council, which is the industry's own trade group, publishes what a hundred years of that breeding has done to the bird:</p>
+
+                <figure>
+                    <div class="dia">
+                        <div class="dia-title">Days to reach market weight</div>
+                        <div class="life-row"><span>1925 · 2.5 lb</span><div><div class="life-bar" style="width:100%;background:var(--purple)">112 days</div></div></div>
+                        <div class="life-row"><span>1950 · 3.1 lb</span><div><div class="life-bar" style="width:62.5%;background:var(--purple)">70 days</div></div></div>
+                        <div class="life-row"><span>1975 · 3.8 lb</span><div><div class="life-bar" style="width:50%;background:var(--purple)">56 days</div></div></div>
+                        <div class="life-row"><span>2000 · 5.0 lb</span><div><div class="life-bar" style="width:42%;background:var(--purple)">47 days</div></div></div>
+                        <div class="life-row"><span>2025 · 6.6 lb</span><div><div class="life-bar" style="width:42.4%;background:var(--blue)">47.5 days</div></div></div>
+                        <div class="dia-title" style="margin-top:22px">Pounds of feed per pound of bird</div>
+                        <div class="life-row"><span>1925</span><div><div class="life-bar" style="width:100%;background:var(--purple)">4.7</div></div></div>
+                        <div class="life-row"><span>1950</span><div><div class="life-bar" style="width:64%;background:var(--purple)">3.0</div></div></div>
+                        <div class="life-row"><span>1975</span><div><div class="life-bar" style="width:45%;background:var(--purple)">2.1</div></div></div>
+                        <div class="life-row"><span>2000</span><div><div class="life-bar" style="width:41%;background:var(--purple)">1.95</div></div></div>
+                        <div class="life-row"><span>2025</span><div><div class="life-bar" style="width:36%;background:var(--blue)">1.7</div></div></div>
+                    </div>
+                    <figcaption>Source: <a href="https://www.nationalchickencouncil.org/about-the-industry/statistics/u-s-broiler-performance/" target="_blank" rel="noopener">National Chicken Council</a>. Live weight, US averages.</figcaption>
+                </figure>
+
+                <p>The last two rows are worth a second look. Since about 2000, chickens haven't reached market any faster, but they've gotten about a third heavier in the same seven weeks. The same table also tracks the share of birds that die before they're sold. It fell for decades, bottomed out at 3.7% in 2012, and has since crept back up to about 6%. I didn't expect to find that in the trade group's own numbers. I suspect it has something to do with asking the same legs and heart to carry more weight every year, though the table alone can't tell you that.</p>
+
+                <h2>The tournament</h2>
+                <p>The part I had the hardest time believing is how growers get paid. There's a base rate per pound of chicken, and on top of that there's a tournament: every flock picked up in the same week is ranked by how cheaply it turned the company's chicks and feed into meat. Growers above the average get a bonus and growers below it get docked. Everyone is graded on a curve, so somebody ends up near the bottom even in a week where every grower did a good job.</p>
+                <p>The company decides which chicks and which feed each farm gets, and those have a lot to do with how a flock performs, so a weak batch of chicks can sink a careful grower. Meanwhile the grower is often carrying hundreds of thousands of dollars of debt per barn, and the company can ask for new fans, new heaters or a whole new barn as a condition of keeping the contract.</p>
+                <p>I put a toy version of this into the model below, with made-up but plausible numbers: four new barns, a base rate of 6.5¢ a pound, and a bonus or penalty of up to 1.2¢ depending on rank. In that version, finishing first instead of twentieth is worth about $119,000 a year, and a grower with new barn loans who finishes near the bottom loses money. In 2024 USDA started requiring integrators to share more data with growers about how the ranking works.</p>
+
+                <h2>Pigs, cattle and manure</h2>
+                <p>Pigs go through a series of barns built for each stage of life. Sows are bred by artificial insemination, and according to USDA <a href="https://www.ers.usda.gov/topics/animal-products/hogs-pork/sector-at-a-glance" target="_blank" rel="noopener">fewer than 3%</a> are still bred the old way. Many spend their pregnancies in gestation crates about two feet wide, too narrow to turn around in. Their piglets move to a nursery barn after about three weeks and then to a finishing barn, where they eat corn and soybean meal until they weigh 270 to 285 pounds at around six months old. The number of US farms with hogs has fallen by more than 70% since 1990, while the number of pigs has gone up.</p>
+                <p>Cattle are the exception, at least at first. Calves are born on ranches all over the country and spend six to eight months grazing with their mothers. The factory part comes later, at a feedlot: rows of dirt pens where cattle spend 90 to 300 days eating a ration that's <a href="https://www.ers.usda.gov/topics/animal-products/cattle-beef/sector-at-a-glance" target="_blank" rel="noopener">70 to 90% grain and protein</a>. Feedlots that sell 1,000 or more head a year are only 7% of feedlots, but they sell about 88% of the cattle.</p>
+                <p>Then there's the manure. Spread across a county of small farms, manure is fertilizer. Concentrated on one site, it's more than the fields nearby can absorb. In hog country it's usually flushed into open lagoons and sprayed onto fields, and whatever the crops can't use washes into streams and wells. A 2008 <a href="https://www.gao.gov/products/gao-08-944" target="_blank" rel="noopener">GAO report</a> found that some large farms produce more raw manure than the human sewage of some US cities, and that no federal agency had reliable numbers on how many of these farms there even were.</p>
+
+                <h2>The model</h2>
+                <p>To keep all of this straight in my own head, I built a small 3D version of the whole system. Click anything, or hit "Take the tour". The yellow dots are chicks on their way to the barns, the brown ones are manure on its way to the lagoon and the sprayer, and the pink and dark ones are pigs and cattle headed to the plant. Inside there are five small calculators, including the feed chart above, the breeding table (the chickens in the open barn shrink as you drag back to 1925) and the tournament.</p>
+
+                <figure>
+                    <div class="mini">
+                        <iframe src="/factory-farm/?embed=1" title="Tiny Factory Farm: a clickable miniature of how factory farming works" loading="lazy" allow="fullscreen"></iframe>
+                        <div class="mini-bar">
+                            <span>Drag to move, right-drag to turn, click the scene to zoom. On a phone, tap the pins or open it full screen.</span>
+                            <a href="/factory-farm/" target="_blank" rel="noopener">Open full screen ↗</a>
+                        </div>
+                    </div>
+                    <figcaption>Tiny Factory Farm. US-focused toy model, not to scale. Try the "Breeding" and "Chicken barns" panels first.</figcaption>
+                </figure>
+
+                <h2>The packing plant</h2>
+                <p>If you want to know who holds the power in a supply chain, a decent first guess is whoever owns the narrowest point. In meat, that's slaughter. A large beef plant handles around 5,000 cattle a day, and a chicken plant can run its line at up to 140 birds a minute. There aren't many of these plants, and over the last fifty years they've been bought up by fewer and fewer companies:</p>
+
+                <figure>
+                    <div class="dia">
+                        <div class="dia-title">Market share of the four biggest processors</div>
+                        <div class="life-row"><span>Beef, 1977</span><div><div class="life-bar" style="width:25%;background:#7b8794">25%</div></div></div>
+                        <div class="life-row"><span>Beef, today</span><div><div class="life-bar" style="width:82%;background:var(--red)">82%</div></div></div>
+                        <div class="life-row"><span>Pork, 1976</span><div><div class="life-bar" style="width:33%;background:#7b8794">33%</div></div></div>
+                        <div class="life-row"><span>Pork, today</span><div><div class="life-bar" style="width:66%;background:var(--red)">66%</div></div></div>
+                        <div class="life-row"><span>Chicken, 1986</span><div><div class="life-bar" style="width:35%;background:#7b8794">35%</div></div></div>
+                        <div class="life-row"><span>Chicken, today</span><div><div class="life-bar" style="width:54%;background:var(--red)">54%</div></div></div>
+                    </div>
+                    <figcaption>Source: <a href="https://bidenwhitehouse.archives.gov/briefing-room/blog/2021/09/08/addressing-concentration-in-the-meat-processing-industry-to-lower-food-prices-for-american-families/" target="_blank" rel="noopener">White House Council of Economic Advisers, 2021</a>, citing USDA. "Today" means 2021.</figcaption>
+                </figure>
+
+                <p>Four companies (Tyson, JBS, Cargill and National Beef) slaughter more than four out of five beef cattle in the US. Chicken's 54% sounds more competitive than it is, because a grower can only work with a company that has a plant within driving distance, and in a lot of places that's one or two.</p>
+                <p>We got a real-world test of this setup in the spring of 2020. COVID outbreaks closed a handful of large plants for a few weeks, and farmers ended up euthanizing animals they had nowhere to send. Pigs keep growing whether or not the plant is open, and the next batch of piglets is already scheduled for the barn.</p>
+                <p>The concentration has also produced antitrust cases. In 2021 Pilgrim's Pride was sentenced to pay about $107 million after pleading guilty in a federal chicken price-fixing case, and processors have since paid more to settle civil suits.</p>
+
+                <h2>What might change it</h2>
+                <p>People are pushing on this system from a few directions, and each of them costs something:</p>
+                <ul>
+                    <li>Welfare laws. California's Prop 12 bans selling pork and eggs from animals kept in tight confinement, even if they were raised in another state, and the <a href="https://www.supremecourt.gov/opinions/22pdf/21-468_5if6.pdf" target="_blank" rel="noopener">Supreme Court upheld it in 2023</a>. Laws like it are a big part of why roughly 4 in 10 US laying hens are now cage-free. The cost is higher prices and a patchwork of state rules for farmers who sell everywhere.</li>
+                    <li>Antibiotic rules. Since 2017 the FDA has barred using medically important antibiotics just to make animals grow faster, and putting them in feed now needs a vet's sign-off. That should slow the spread of drug-resistant bacteria, but it's hard to police, and the same drugs are still widely used to prevent disease in crowded barns.</li>
+                    <li>Rules for growers and antitrust enforcement against processors. These could mean fairer pay and more buyers. Companies argue they mean more paperwork, and some may respond by dropping growers rather than changing how they pay them.</li>
+                    <li>Plant-based and cultivated meat, which skip the animal entirely. So far they're a small and expensive part of the market, and plant-based sales have stalled after the early excitement.</li>
+                </ul>
+                <p>And then there's bird flu. Since 2022 it has led to the culling of well over 100 million US birds, most of them laying hens, because a single positive test means the entire barn is destroyed. Egg prices hit records in early 2025. Keeping hundreds of thousands of nearly identical birds under one roof is what makes eggs cheap in a normal year, and it's also what makes an outbreak so expensive.</p>
+
+                <h2>Where I landed</h2>
+                <p>The thing I keep coming back to is how much of this comes down to who owns what. The animals, the feed and the plants mostly belong to a few companies, and the barns, the debt and the manure mostly don't. Once I saw that, the tournament, the lagoons and the way 2020 played out stopped looking like separate problems to me.</p>
+                <p>I don't have a neat answer for what should change. Cheap protein matters a lot to a lot of families, and every fix on the list above makes something more expensive. But I'm glad I now know roughly what's behind the $4.99.</p>
+
+                <h2 id="quiz">Check your thinking</h2>
+                <p>No multiple choice. Type your answer in your own words, like you're texting a friend who asked. You'll get a nudge back: what you nailed, and a question about what you might be missing. Try again as many times as you want, or peek at how I'd answer it. Nothing leaves your browser.</p>
+
+                <div class="q-progress" aria-hidden="true"><div id="q-bar"></div></div>
+                <p id="q-count" style="font-size:.85rem;color:var(--muted);margin-top:6px"></p>
+                <div id="quiz-root"></div>
+
+                <div class="q" id="takeaway">
+                    <div class="q-n">Last one</div>
+                    <p class="q-p">In one or two sentences: what's the most surprising thing you learned about where your food comes from today?</p>
+                    <textarea id="tk-text" placeholder="Type it like you'd text it…" aria-label="Your takeaway"></textarea>
+                    <div class="q-actions">
+                        <button class="q-btn" id="tk-copy" type="button">Copy all my answers</button>
+                        <a class="q-btn ghost" id="tk-share" href="#" target="_blank" rel="noopener">Share on X</a>
+                    </div>
+                    <p class="q-fb" id="tk-fb"></p>
+                </div>
+
+                <p>If you work in this industry and think I got something wrong, DM me on X. I'd especially like to hear from growers about how the tournament feels from inside a barn.</p>
+            </div>
+
+            <footer class="mt-12 pt-8 border-t border-border-light dark:border-border-dark">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div class="flex items-center gap-4 flex-wrap">
+                        <span class="text-sm text-secondary-text-light dark:text-secondary-text-dark">Tags:</span>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs font-medium rounded">Data</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 text-xs font-medium rounded">Food</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 text-xs font-medium rounded">Agriculture</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 text-xs font-medium rounded">Supply chains</span>
+                        </div>
+                    </div>
+                    <div class="text-sm text-secondary-text-light dark:text-secondary-text-dark">
+                        Published Dec 1, 2026
+                    </div>
+                </div>
+            </footer>
+        </article>
+
+        <footer class="border-t border-border-light dark:border-border-dark mt-12">
+            <div class="max-w-4xl mx-auto px-4 py-8">
+                <div class="text-center text-secondary-text-light dark:text-secondary-text-dark text-sm">
+                    <p>&copy; 2026 Manan Patel. All rights reserved.</p>
+                    <p class="mt-2">
+                        <a href="/" class="hover:text-text-light dark:hover:text-text-dark transition-colors">Home</a>
+                        <span class="mx-2">•</span>
+                        <a href="./" class="hover:text-text-light dark:hover:text-text-dark transition-colors">Blog</a>
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+    /* Socratic quiz. Each idea is a set of word patterns. A hit means the answer
+       touches that idea; a miss turns into a follow-up question instead of a grade. */
+    (function () {
+        var QUIZ = [
+            {
+                q: "Fifty years ago chicken was a Sunday dinner. Now it's the cheapest meat in the store. What are the two biggest reasons?",
+                ideas: [
+                    { name: 'You named breeding or feed efficiency', re: /(breed|genetic|grow(s|n)? (faster|quick)|faster|feed (conversion|efficien)|less feed|efficien|bigger|weight|days|weeks)/i,
+                      ask: "A 1925 chicken ate 4.7 lb of feed per lb of bird. A 2025 chicken eats about 1.7. What happened to the bird itself to make that possible, and why does it matter when feed is two-thirds of the cost?" },
+                    { name: 'You named scale or how the industry is organized', re: /(scale|integrat|contract|own(s|ed)? (every|all|the)|one company|vertical|factory|barns?|confine|thousand|consolidat|big compan|tyson|assembly|industrial|mass)/i,
+                      ask: "Who owns the chicks, the feed, the birds and the plant? What does it let a company do when one owner schedules every step from the egg to the tray?" }
+                ],
+                model: "First, breeding: today's bird reaches 6.6 lb in about 47 days on 1.7 lb of feed per lb, versus 112 days and 4.7 lb of feed in 1925. Feed is about two-thirds of the cost, so that alone cuts the price a lot. Second, organization: one integrator owns the genetics, feed mill, birds and plant and schedules everything like a factory, while contract growers carry the barns and the debt."
+            },
+            {
+                q: "A careful contract grower finishes 18th out of 20 in this week's tournament. Give two reasons that might not be their fault.",
+                ideas: [
+                    { name: 'You pointed at the inputs the company controls', re: /(chick|feed|company|integrator|supplied|given|deliver|genetic|quality|sick|weak|bad (batch|load))/i,
+                      ask: "Who chooses which chicks and which feed each grower gets? What could a weak batch of chicks do to your numbers, however careful you are?" },
+                    { name: 'You saw that the ranking is relative', re: /(relative|compar|rank|other growers|average|someone (has to|always)|zero.?sum|curve|against|newer barns|better barns|equipment|weather|luck)/i,
+                      ask: "The tournament pays by comparing you with other growers that week. If every grower does a great job, how many of them still end up near the bottom?" }
+                ],
+                model: "The company decides which chicks and feed each grower gets, and those inputs drive much of how efficiently a flock grows, so a weak batch or a bad feed load can sink a careful grower. And the ranking is relative: someone always finishes near the bottom, even in a week when everyone does well. Differences in barn age and equipment, which growers often can't afford to change quickly, matter too."
+            },
+            {
+                q: "Beef takes about 25 lb of feed per lb of meat; chicken takes 3.3. Why is that comparison a bit unfair to beef, and why is it still a real problem?",
+                ideas: [
+                    { name: 'You noticed most of the feed is grass', re: /(grass|pasture|graz|hay|forage|can'?t eat|cannot eat|inedible|range|land.*(not|can'?t).*(crop|farm))/i,
+                      ask: "What does a calf eat for its first six to eight months, and could people eat that instead?" },
+                    { name: 'You named the cost that remains', re: /(grain|corn|feedlot|land|acre|crop|calorie|1\.9|2%|methane|emission|climate|water|still)/i,
+                      ask: "Even if grass is 'free', the feedlot ration is 70 to 90% grain, and pasture uses a lot of land. Where does that leave beef on land, grain or emissions?" }
+                ],
+                model: "Most of a beef animal's lifetime feed is grass and hay that people can't eat, so the 25 lb counts things that aren't really competing with our food. But the feedlot months are still 70 to 90% grain, only about 2 of every 100 calories fed come back as beef, and pasture plus feed crops use far more land than any other food. Cattle also burp methane."
+            },
+            {
+                q: "Manure is fertilizer. So why is a hog farm's manure lagoon a pollution problem?",
+                ideas: [
+                    { name: 'You named concentration', re: /(too much|too many|concentrat|amount|scale|one place|nearby land|more than|excess|overload|can'?t absorb|spread)/i,
+                      ask: "Ten small farms spread across a county each have a little manure. One farm with the same number of pigs has all of it in one spot. What changes for the fields around it?" },
+                    { name: 'You named where it ends up', re: /(water|stream|river|well|groundwater|runoff|run off|leak|flood|algae|nitrate|nitrogen|phosph|smell|odor|neighbo|methane|air)/i,
+                      ask: "When fields get more nitrogen and phosphorus than crops can use, where does the rest go when it rains?" }
+                ],
+                model: "Concentration. In the right amount manure is fertilizer, but one big operation can produce more than the land nearby can absorb. The excess nitrogen and phosphorus run off into streams and seep into wells, feeding algae blooms and fouling drinking water, while neighbors deal with the smell and ammonia. Floods can breach lagoons, and they give off methane."
+            },
+            {
+                q: "In 2020, COVID closed a few packing plants for a few weeks and farmers had to kill animals they couldn't sell. What does that tell you about how the system is designed?",
+                ideas: [
+                    { name: 'You named the bottleneck', re: /(few plants|few compan|bottleneck|concentrat|consolidat|four|82|big plants|single point|chokepoint|depend|not many|only (a )?few)/i,
+                      ask: "If a handful of plants slaughter most of the cattle, what happens to the whole country's supply when one of them closes?" },
+                    { name: 'You saw there is no slack', re: /(slack|buffer|just.?in.?time|schedul|tight|keep growing|can'?t wait|no room|backlog|barns? (full|refill)|efficien|fragil|lean)/i,
+                      ask: "A pig keeps growing while the plant is closed, and the next batch of piglets is already scheduled for its barn. Where is the room to wait?" }
+                ],
+                model: "It runs through a few huge plants, so closing a handful backs up the whole country. And it's tuned with no slack: animals keep growing on a fixed schedule and the barns are booked for the next batch, so there's nowhere to hold them. The same efficiency that makes meat cheap in a normal year makes it fragile in a bad one."
+            },
+            {
+                q: "California's Prop 12 bans selling pork and eggs from animals kept in tight confinement, even if they came from another state. Make the case for it and against it.",
+                ideas: [
+                    { name: 'You made the case for', re: /(welfare|cruel|humane|suffer|space|crate|cage|floor|standard|voters|trust|consumer|better)/i,
+                      ask: "What does a sow in a gestation crate or a hen in a battery cage go through, and why might a law that applies to everything sold in a state work better than leaving it to each farm?" },
+                    { name: 'You made the case against', re: /(cost|price|expensive|afford|patchwork|other states|interstate|farmers? (in|from)|compl|rebuild|retrofit|poor|supply|shortage)/i,
+                      ask: "A hog farmer in Iowa sells everywhere. What does it cost them to rebuild barns for one state's rules, and who pays for it in the end?" }
+                ],
+                model: "For: it sets a minimum standard for crates and cages that buyers can trust, it reaches animals in other states through the market, and it helped push cage-free hens to about 4 in 10. Against: rebuilding barns is expensive, those costs show up in prices, and farmers who sell nationwide face a patchwork of state rules. The Supreme Court upheld it in 2023, so the patchwork is probably here to stay."
+            }
+        ];
+
+        var STORE = 'ff-quiz-v1';
+        var saved = {};
+        try { saved = JSON.parse(localStorage.getItem(STORE) || '{}'); } catch (e) { saved = {}; }
+        function save() { try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (e) {} }
+
+        var root = document.getElementById('quiz-root');
+        var esc = function (s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+        QUIZ.forEach(function (item, i) {
+            var st = saved[i] || { text: '', tries: 0, done: false };
+            saved[i] = st;
+            var el = document.createElement('div');
+            el.className = 'q' + (st.done ? ' done' : '');
+            el.innerHTML =
+                '<div class="q-n">Question ' + (i + 1) + ' of ' + QUIZ.length + '</div>' +
+                '<p class="q-p">' + item.q + '</p>' +
+                '<textarea placeholder="Type your answer…" aria-label="Your answer to question ' + (i + 1) + '"></textarea>' +
+                '<div class="q-actions"><button class="q-btn" type="button" data-a="check">Check my thinking</button>' +
+                '<button class="q-btn ghost" type="button" data-a="model">How Manan would answer</button></div>' +
+                '<div class="q-fb" aria-live="polite"></div>';
+            root.appendChild(el);
+            var ta = el.querySelector('textarea'), fb = el.querySelector('.q-fb');
+            ta.value = st.text;
+            ta.addEventListener('input', function () { st.text = ta.value; save(); });
+
+            function check() {
+                var text = ta.value.trim();
+                if (text.split(/\s+/).length < 4) {
+                    fb.innerHTML = '<div class="ask">Give it a full thought, even a rough one. What\'s your first guess, and why?</div>';
+                    return;
+                }
+                st.tries++;
+                var hits = item.ideas.filter(function (d) { return d.re.test(text); });
+                var misses = item.ideas.filter(function (d) { return !d.re.test(text); });
+                var html = '';
+                if (hits.length) html += '<div class="hit">✓ ' + hits.map(function (h) { return esc(h.name); }).join('. ') + '.</div>';
+                if (misses.length) {
+                    html += '<div class="ask"><b>Think about this:</b> ' + esc(misses[0].ask) + '</div>';
+                    if (st.tries >= 2) html += '<p style="font-size:.85rem;color:var(--muted)">Add to your answer and check again, or compare with how I\'d answer it.</p>';
+                } else {
+                    st.done = true;
+                    el.classList.add('done');
+                    html += '<div class="model"><b>Here\'s how I\'d put it:</b> ' + esc(item.model) + '</div>';
+                }
+                fb.innerHTML = html;
+                save();
+                progress();
+            }
+            el.querySelector('[data-a="check"]').addEventListener('click', check);
+            el.querySelector('[data-a="model"]').addEventListener('click', function () {
+                fb.insertAdjacentHTML('beforeend', '<div class="model"><b>Here\'s how I\'d put it:</b> ' + esc(item.model) + '</div>');
+                this.disabled = true;
+            });
+        });
+
+        function progress() {
+            var done = QUIZ.filter(function (_, i) { return saved[i] && saved[i].done; }).length;
+            document.getElementById('q-bar').style.width = (done / QUIZ.length * 100) + '%';
+            document.getElementById('q-count').textContent = done + ' of ' + QUIZ.length + ' worked through';
+        }
+        progress();
+
+        var tk = document.getElementById('tk-text');
+        try { tk.value = localStorage.getItem(STORE + '-takeaway') || ''; } catch (e) {}
+        function shareHref() {
+            var msg = (tk.value.trim() || 'I just learned how factory farming actually works, from the feed mill to the packing plant.') ;
+            if (msg.length > 200) msg = msg.slice(0, 197) + '…';
+            return 'https://x.com/intent/tweet?text=' + encodeURIComponent(msg + ' via @mananthekid') + '&url=' + encodeURIComponent('https://mananpatel.info/blog/factory-farming-end-to-end.html');
+        }
+        var share = document.getElementById('tk-share');
+        share.href = shareHref();
+        tk.addEventListener('input', function () {
+            try { localStorage.setItem(STORE + '-takeaway', tk.value); } catch (e) {}
+            share.href = shareHref();
+        });
+        document.getElementById('tk-copy').addEventListener('click', function () {
+            var lines = ['How does factory farming actually work? My answers', ''];
+            QUIZ.forEach(function (item, i) {
+                lines.push((i + 1) + '. ' + item.q);
+                lines.push('→ ' + ((saved[i] && saved[i].text.trim()) || '(skipped)'));
+                lines.push('');
+            });
+            lines.push('Takeaway: ' + (tk.value.trim() || '(none yet)'));
+            var text = lines.join('\n');
+            var fb = document.getElementById('tk-fb');
+            (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
+                .then(function () { fb.textContent = 'Copied. Paste it into your notes, or text it to a friend and see if they agree.'; })
+                .catch(function () { fb.textContent = 'Couldn\'t reach the clipboard. Select your answers above and copy them by hand.'; });
+        });
+    })();
+    </script>
+</body>
+</html>
