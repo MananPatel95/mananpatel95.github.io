@@ -199,7 +199,7 @@
                 <p>Imagine someone hands you $40 billion and says: build me a gigawatt.</p>
                 <p>Where do you even start? You'd probably think about chips first. That's what the headlines are about. Nvidia, GPUs, H100s, Blackwell. But if you start with the chips, you lose a year. Maybe three.</p>
                 <p>The people who actually build these things start somewhere much more boring. They start with a question a farmer could answer: <em>is there a big power line near this field?</em></p>
-                <p>That's the whole article in one sentence. An AI data center is an electricity problem wearing a computer costume. Once that clicked for me, every other weird thing about the buildout started making sense: why they're in West Texas, why they buy gas turbines, why the chip lasts 5 years in a building that lasts 20, and why some very smart investors are nervous.</p>
+                <p>The more I read, the more an AI data center looked to me like an electricity project with computers inside. Once I started thinking about it that way, a lot of the odd things about the buildout made more sense: why they're in West Texas, why they buy gas turbines, why the chip lasts 5 years in a building that lasts 20, and why some very smart investors are nervous.</p>
 
                 <h2>The unit is the megawatt</h2>
                 <p>Data centers used to be priced by the square foot, like an office. Not anymore. Everyone in the industry now talks in megawatts (MW) and gigawatts (GW). Ask how big a campus is and you'll hear "1.2 gigs", not "4 million square feet".</p>
@@ -238,15 +238,15 @@
                     <figcaption>Round numbers. A gigawatt is roughly a big nuclear reactor's output, or a mid-size city.</figcaption>
                 </figure>
 
-                <p>Hold onto that picture, because it's the whole business. Power comes in. Some of it gets wasted keeping things cool. The rest becomes math. Everything else in a buildout exists to make that pipeline bigger, faster or more reliable.</p>
+                <p>Most of the rest of this post is about that picture: getting more power in, wasting less of it on cooling, and getting it all working sooner.</p>
 
                 <h2>The recipe, in the order it actually happens</h2>
                 <p>Here's what's inside a buildout, in roughly the order the money gets spent.</p>
 
                 <h3>1. Land (but really, power)</h3>
                 <p>Ten years ago you'd put a data center near fiber and near customers. That's why Northern Virginia is full of them. Today the first filter is: how many megawatts can I get here, and when?</p>
-                <p>The demand for that answer is wild. One Texas utility, Oncor, has received about <a href="https://publications.scottmadden.com/energy-industry-update-v26-i1/large-loads-and-the-speed-to-power-challenge" target="_blank" rel="noopener">103 GW of requests for new load, about 82 GW of it from data centers</a>. Texas's all-time peak demand is in the mid-80s of GW. One utility is being asked to roughly add another Texas.</p>
-                <p>So land that already has a utility promise attached, "powered land", sells for many times what the same dirt is worth as farmland. What you're really paying for is a spot in line.</p>
+                <p>Demand for power is enormous right now. One Texas utility, Oncor, has received about <a href="https://publications.scottmadden.com/energy-industry-update-v26-i1/large-loads-and-the-speed-to-power-challenge" target="_blank" rel="noopener">103 GW of requests for new load, about 82 GW of it from data centers</a>. Texas's all-time peak demand is in the mid-80s of GW. One utility is being asked to roughly add another Texas.</p>
+                <p>So land that already has a utility promise attached, "powered land", sells for many times what the same dirt is worth as farmland, because the buyer is skipping years of waiting for the utility.</p>
 
                 <h3>2. Power in</h3>
                 <p>Electricity takes a long trip to reach a GPU, and it changes shape at every step. Here's the chain:</p>
@@ -278,8 +278,7 @@
                     <figcaption>US voltages. Every box in this chain is something you have to buy, wait for, install and test.</figcaption>
                 </figure>
 
-                <p>Look at that chain and ask the obvious question: which box takes the longest to get?</p>
-                <p>It's the transformers. Big power transformers have been taking <a href="https://thenextweb.com/news/us-power-companies-scramble-data-centre-equipment" target="_blank" rel="noopener">well over two years to arrive</a>. They're hand-wound, enormous, and every utility in America wants them at the same time as every data center developer does.</p>
+                <p>Of all the boxes in that chain, the transformers take the longest to get. Big power transformers have been taking <a href="https://thenextweb.com/news/us-power-companies-scramble-data-centre-equipment" target="_blank" rel="noopener">well over two years to arrive</a>. They're hand-wound, enormous, and every utility in America wants them at the same time as every data center developer does.</p>
 
                 <h3>3. Backup</h3>
                 <p>A bank's servers can never go down. So traditional data centers buy two of everything ("2N") and rows of diesel generators, each a couple of megawatts. A big campus has dozens or hundreds of them.</p>
@@ -301,7 +300,7 @@
                 <p>The orange line along the road. Two routes from different directions so one backhoe can't take you offline. Training sites care less about it than you'd think. Sites that serve answers to users (inference) care a lot more, which is why they sit closer to cities.</p>
 
                 <h2>Why can't you just plug it in?</h2>
-                <p>This was my first question, and it's the right one. You have the land, you have the money. Why does it take four years?</p>
+                <p>This was my first question. If you have the land and the money, why does it take four years?</p>
                 <p>Because the building and the power run on two different clocks, and you only make money when both are done.</p>
 
                 <figure>
@@ -313,14 +312,14 @@
                     <figcaption>Rough timeline. The building is done around month 37. The power shows up around month 48. The red line is when chips can run.</figcaption>
                 </figure>
 
-                <p>That gap is brutal. A finished building, billions of dollars, sitting dark for most of a year because a utility study and a transformer haven't shown up. Every month dark is a month the chips you ordered are getting older without earning anything.</p>
+                <p>A finished building, billions of dollars, sitting dark for most of a year because a utility study and a transformer haven't shown up. Every month dark is a month the chips you ordered are getting older without earning anything.</p>
                 <p>So builders got creative. Three moves you'll see everywhere:</p>
                 <ul>
                     <li><b>Bring your own power.</b> Put gas turbines or big engines on site and run "behind the meter" until the grid catches up. Crusoe did it in Abilene. xAI brought in trailer-mounted turbines in Memphis to get its first cluster running fast.</li>
                     <li><b>Buy your place in line.</b> Pay up for powered land, where the utility has already said yes.</li>
                     <li><b>Build in a factory.</b> Whole electrical rooms and cooling skids get built off site and trucked in, so the building clock shrinks too.</li>
                 </ul>
-                <p>And then the second-order problem: turbines are sold out too. GE Vernova's gas turbine backlog hit about <a href="https://www.power-eng.com/gas/turbines/data-centers-drive-record-surge-in-ge-vernova-power-equipment-orders-as-turbine-slots-tighten-through-2030/" target="_blank" rel="noopener">100 GW in early 2026, with new orders quoted around three years out</a>. When everyone takes the shortcut, the shortcut gets a waiting list.</p>
+                <p>And then the second-order problem: turbines are sold out too. GE Vernova's gas turbine backlog hit about <a href="https://www.power-eng.com/gas/turbines/data-centers-drive-record-surge-in-ge-vernova-power-equipment-orders-as-turbine-slots-tighten-through-2030/" target="_blank" rel="noopener">100 GW in early 2026, with new orders quoted around three years out</a>. So the shortcut has a waiting list too.</p>
 
                 <h2>Go poke at it</h2>
                 <p>I built a tiny version of a campus so you can see how the pieces sit next to each other. Click anything, or hit "Take the tour". Yellow dots are power flowing in. Blue and red dots are coolant going in cold and coming out hot. There are four calculators inside: size the campus, pick a cooling system, race the build schedule, and see whether one GPU pays for itself.</p>
@@ -337,7 +336,7 @@
                 </figure>
 
                 <h2>Every watt in comes out as heat</h2>
-                <p>Here's a fact that sounds obvious and isn't: a chip doing math is a very expensive space heater. 100 MW of electricity in means 100 MW of heat out, all day, every day. Cooling is just moving that heat outside.</p>
+                <p>Nearly every watt that goes into a chip comes back out as heat, so a 100 MW hall is also a 100 MW space heater, running all day, every day. Cooling is the job of moving that heat outside.</p>
                 <p>You can't blow enough air across a 120 kW rack to cool it. So AI halls run liquid straight to the chips:</p>
 
                 <figure>
@@ -382,7 +381,7 @@
 
                 <p>The industry keeps score with one number, PUE: total power coming in divided by power that reaches the computers. A perfect site would be 1.0. The industry average has sat <a href="https://intelligence.uptimeinstitute.com/resource/uptime-institute-global-data-center-survey-2025" target="_blank" rel="noopener">above 1.5 for about six years</a>. New AI sites aim for 1.1 to 1.2.</p>
                 <p>PUE sounds like a nerdy efficiency stat. Look at what it does to revenue, though. If the utility gives you 300 MW and not one watt more, PUE decides how many GPUs you get to plug in. Going from 1.5 to 1.15 is roughly 37,000 more GPUs on the same wire. Same land, same substation, about 30% more stuff to rent out.</p>
-                <p>The tradeoff is water. Cooling towers are power-cheap and water-hungry. Dry coolers barely touch water but burn more electricity on hot days. Which one you pick depends on whether your town is short on water or your utility is short on power. Lately, the answer is often both.</p>
+                <p>The tradeoff is water. Cooling towers are power-cheap and water-hungry. Dry coolers barely touch water but burn more electricity on hot days. Which one you pick depends on whether your town is short on water or your utility is short on power, and in a lot of places right now it's both.</p>
 
                 <h2>Where the money goes</h2>
                 <p>Okay. Let's spend that $40 billion.</p>
@@ -405,7 +404,7 @@
                         <div class="life-row"><span>New Nvidia generation</span><div><div class="life-bar" style="width:6%;background:var(--red)"></div></div></div>
                         <p style="font-size:.85rem;color:var(--muted);margin:6px 0 0">The red sliver is about one year.</p>
                     </div>
-                    <figcaption>The expensive part is the part that ages fastest.</figcaption>
+                    <figcaption>The chips cost the most and wear out the fastest.</figcaption>
                 </figure>
 
                 <p>That second chart is the one I keep coming back to. You're putting the most expensive thing (chips) inside the longest-lived thing (the building), paid for with something in between (a 10 to 15 year lease or a bond), while a better chip comes out every year or so.</p>
@@ -413,7 +412,7 @@
                 <p>Fine, if the chip is still worth renting at a good price in year four. Is it?</p>
                 <p>Nobody knows. Accountants at the big clouds usually spread server costs over 5 to 6 years. If the real useful life of a GPU turns out to be closer to 3, the same campus that looks like a money printer at 6 years loses money every year. You can try this yourself in "The bill" panel of the miniature. Drag the chip life slider from 6 to 3 and watch.</p>
 
-                <p class="pull">The whole buildout is a bet on two numbers nobody can see yet: the price of a GPU-hour in 2029, and how long a chip stays worth renting.</p>
+                <p>So the buildout depends on two numbers nobody can see yet: what a GPU-hour will rent for in 2029, and how long a chip stays worth renting.</p>
 
                 <h2>The part where I think about cycles</h2>
                 <p>Howard Marks has a habit I love. When everyone agrees on something, he asks a different question: not "is this true?" but "is this already in the price?" He calls it second-level thinking. First-level: AI demand is enormous, so build data centers. Second-level: everyone else knows that too, so what happens when they all build at once?</p>
@@ -444,7 +443,7 @@
                     <figcaption>The pendulum rarely rests in the middle. Where it is today is the hard part to see from inside.</figcaption>
                 </figure>
 
-                <p>History rhymes here. Railroads in the 1800s and fiber in the late 1990s were both real technologies with real demand. Both got overbuilt. Lots of investors lost money, and the country got cheap rails and cheap bandwidth that the next generation of companies built on. You can be right about the technology and still lose money on the buildout. Those are two different bets.</p>
+                <p>This has happened before. Railroads in the 1800s and fiber in the late 1990s were both real technologies with real demand. Both got overbuilt. Lots of investors lost money, and the country got cheap rails and cheap bandwidth that the next generation of companies built on. Being right about the technology didn't save the people who financed the buildout.</p>
                 <p>So the questions I'd ask, in Marks mode:</p>
                 <ul>
                     <li><b>Who's lending, and on what terms?</b> When Big Tech pays from cash flow, a bust hurts their stock. When the money is debt, a bust can break things. More of this buildout is now debt: bonds, private credit, joint ventures that keep borrowing off a company's balance sheet. Meta's Hyperion campus in Louisiana used a roughly $27 billion deal with Blue Owl.</li>
@@ -453,14 +452,9 @@
                 </ul>
                 <p>I don't know where the pendulum is. I'm pretty sure nobody does with any confidence, which is itself useful to know. What I do know now is what the money buys, and what has to go right for it to pay off.</p>
 
-                <h2>What I took away</h2>
-                <ol>
-                    <li><b>It's an electricity business.</b> The unit is the megawatt. The bottleneck is the grid. The chips are the expensive passenger.</li>
-                    <li><b>Time is the hidden cost.</b> A building that waits a year for power is a year of aging chips and interest.</li>
-                    <li><b>Cooling is revenue.</b> Better PUE means more GPUs on the same wire.</li>
-                    <li><b>The mismatch is the risk.</b> 20-year buildings, 15-year leases and 5-year chips, financed with more and more debt.</li>
-                    <li><b>Being right about AI is a different bet from being right about the buildout.</b></li>
-                </ol>
+                <h2>Where I landed</h2>
+                <p>I started this thinking data centers were mostly about chips. I now think of them as power projects first: the grid connection sets the size, the wait for it sets the schedule, and cooling decides how much of that power actually reaches the chips.</p>
+                <p>The part I'm least sure about is the money. Twenty-year buildings, ten- to fifteen-year leases and chips that might be worth renting for five years are a strange combination, and more of it is being paid for with debt. I think AI demand is real. I'm much less sure everyone building for it will make money.</p>
 
                 <h2 id="quiz">Check your thinking</h2>
                 <p>No multiple choice. Type your answer in your own words, like you're texting a friend who asked. You'll get a nudge back: what you nailed, and a question about what you might be missing. Try again as many times as you want, or peek at how I'd answer it. Nothing leaves your browser.</p>

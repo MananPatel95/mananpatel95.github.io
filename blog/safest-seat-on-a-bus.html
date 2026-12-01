@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's the safest seat on a bus? | Manan Patel</title>
+    <meta name="description" content="I combined about 356,000 bus-occupant records from NTSB, FARS, CRSS and UK STATS19 and hand-coded every NTSB bus seating chart. The middle third of the bus is safest; the front third had 2.7x the odds of death. With a 3D seat heat map.">
+    <meta name="keywords" content="Manan Patel, bus safety, safest seat on a bus, bus crash, NTSB, FARS, motorcoach, school bus, rollover, ejection, seat belt, data analysis">
+    <meta name="author" content="Manan Patel">
+    <link rel="canonical" href="https://mananpatel.info/blog/safest-seat-on-a-bus.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://mananpatel.info/blog/safest-seat-on-a-bus.html">
+    <meta property="og:title" content="What's the safest seat on a bus? | Manan Patel">
+    <meta property="og:description" content="Hand-coded seating charts from 38 NTSB bus crashes plus 30 years of US and UK crash data. Sit in the middle third. With a 3D seat heat map.">
+    <meta property="og:site_name" content="Manan Patel">
+    <meta property="article:published_time" content="2026-11-30">
+    <meta property="article:author" content="https://mananpatel.info/#manan-patel">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:url" content="https://mananpatel.info/blog/safest-seat-on-a-bus.html">
+    <meta name="twitter:title" content="What's the safest seat on a bus?">
+    <meta name="twitter:description" content="The front third of a bus had 2.7x the odds of death. Window vs aisle made no difference. Data from 38 NTSB crashes, FARS and STATS19.">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": "What's the safest seat on a bus?",
+          "description": "Where bus passengers die in crashes, from hand-coded NTSB seating charts, FARS, CRSS and UK STATS19 data.",
+          "url": "https://mananpatel.info/blog/safest-seat-on-a-bus.html",
+          "datePublished": "2026-11-30",
+          "dateModified": "2026-11-30",
+          "author": { "@id": "https://mananpatel.info/#manan-patel" },
+          "publisher": { "@id": "https://mananpatel.info/#manan-patel" },
+          "mainEntityOfPage": { "@type": "WebPage", "@id": "https://mananpatel.info/blog/safest-seat-on-a-bus.html" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mananpatel.info/" },
+            { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://mananpatel.info/blog/" },
+            { "@type": "ListItem", "position": 3, "name": "Safest seat on a bus", "item": "https://mananpatel.info/blog/safest-seat-on-a-bus.html" }
+          ]
+        }
+      ]
+    }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'text-light': '#1f2937',
+                        'text-dark': '#f9fafb',
+                        'secondary-text-light': '#6b7280',
+                        'secondary-text-dark': '#9ca3af',
+                        'border-light': '#e5e7eb',
+                        'border-dark': '#374151',
+                        'bg-light': '#ffffff',
+                        'bg-dark': '#111827'
+                    }
+                }
+            }
+        }
+    </script>
+    <script>
+        if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark');
+    </script>
+    <style>
+        :root {
+            --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --card: #f8fafc;
+            --blue: #4f6bed; --blue-soft: #e3e8fd; --gold: #e8a33d; --gold-soft: #fdf1dc;
+            --purple: #8a6fd1; --red: #e0533d; --green: #2f9e62; --green-soft: #def5e7;
+        }
+        .dark {
+            --ink: #f3f4f6; --muted: #9ca3af; --line: #374151; --card: #1a2232;
+            --blue: #8297ff; --blue-soft: #232c52; --gold: #f2b85a; --gold-soft: #3a2e17;
+            --purple: #a58ff0; --red: #ff7a66; --green: #5fd08f; --green-soft: #183a28;
+        }
+        .blog-content { line-height: 1.75; }
+        .blog-content h2 { font-size: 1.5rem; font-weight: bold; margin-top: 2.5rem; margin-bottom: 1rem; }
+        .blog-content h3 { font-size: 1.15rem; font-weight: bold; margin-top: 1.5rem; margin-bottom: .5rem; }
+        .blog-content p { margin-bottom: 1rem; }
+        .blog-content ul { list-style: disc; margin-left: 1.5rem; margin-bottom: 1rem; }
+        .blog-content ol { list-style: decimal; margin-left: 1.5rem; margin-bottom: 1rem; }
+        .blog-content li { margin-bottom: 0.5rem; }
+        .blog-content a { color: #2563eb; text-decoration: underline; }
+        .dark .blog-content a { color: #60a5fa; }
+        .pull { border-left: 4px solid var(--blue); padding: .25rem 0 .25rem 1rem; margin: 1.5rem 0; font-size: 1.15rem; font-weight: 600; }
+        figure { margin: 2rem 0; }
+        figcaption { margin-top: 0.75rem; text-align: center; font-size: 0.95rem; font-style: italic; color: #6b7280; }
+        .dark figcaption { color: #9ca3af; }
+
+        .dia { border: 1px solid var(--line); border-radius: 14px; padding: 18px; background: var(--card); color: var(--ink); margin: 1.5rem 0; }
+        .dia-title { font-size: .8rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+        .legend { font-size: .8rem; color: var(--muted); }
+        .tldr { border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 12px; padding: 16px 18px 6px; background: var(--card); margin: 1.5rem 0 2rem; }
+        .tldr-t { font-size: .8rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+        .src-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+        .src { border-radius: 10px; padding: 10px 12px; background: var(--blue-soft); font-size: .85rem; line-height: 1.4; }
+        .src b { display: block; font-size: .95rem; }
+        .src span { display: block; color: var(--muted); }
+        .src .v { color: var(--ink); font-weight: 700; margin: 2px 0 4px; }
+        .bar-row { display: grid; grid-template-columns: 120px 1fr 64px; gap: 10px; align-items: center; margin: 8px 0; font-size: .88rem; }
+        .bar-track { position: relative; height: 18px; border-radius: 6px; background: color-mix(in srgb, var(--line) 45%, transparent); }
+        .bar-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; }
+        .bar-ci { position: absolute; top: 50%; height: 2px; background: var(--ink); opacity: .55; }
+        .bar-ci::before, .bar-ci::after { content: ''; position: absolute; top: -4px; width: 2px; height: 10px; background: var(--ink); }
+        .bar-ci::before { left: 0; } .bar-ci::after { right: 0; }
+        .bar-v { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+        .grp { margin: 10px 0 14px; }
+        .grp-t { font-weight: 700; font-size: .9rem; margin-bottom: 2px; }
+        .axis { display: grid; grid-template-columns: 120px 1fr 64px; gap: 10px; font-size: .72rem; color: var(--muted); }
+        .axis div { display: flex; justify-content: space-between; }
+        @media (max-width: 560px) { .bar-row, .axis { grid-template-columns: 84px 1fr 52px; font-size: .78rem; } }
+        .mini { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #f3f1ec; }
+        .mini iframe { display: block; width: 100%; height: 640px; border: 0; }
+        @media (max-width: 720px) { .mini iframe { height: 600px; } }
+        .mini-bar { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 14px; font-size: .85rem; background: var(--card); color: var(--muted); border-top: 1px solid var(--line); }
+    </style>
+</head>
+<body class="bg-bg-light dark:bg-bg-dark text-text-light dark:text-text-dark transition-colors">
+    <div class="min-h-screen">
+        <header class="border-b border-border-light dark:border-border-dark">
+            <div class="max-w-4xl mx-auto px-4 py-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <a href="../" class="text-xl font-bold text-text-light dark:text-text-dark hover:opacity-80 transition-opacity">Manan Patel</a>
+                        <p class="text-xs text-secondary-text-light dark:text-secondary-text-dark mt-0.5">Tinkering and Sharing</p>
+                    </div>
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <a href="../#writing" class="text-sm text-secondary-text-light dark:text-secondary-text-dark hover:text-text-light dark:hover:text-text-dark transition-colors">← Back to Writing</a>
+                        <a href="../" class="text-sm text-secondary-text-light dark:text-secondary-text-dark hover:text-text-light dark:hover:text-text-dark transition-colors">Home</a>
+                        <a class="w-8 h-8 border border-border-light dark:border-border-dark rounded flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors" href="https://x.com/mananthekid" target="_blank" rel="noopener" aria-label="X">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+                        </a>
+                        <a class="w-8 h-8 border border-border-light dark:border-border-dark rounded flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors" href="https://www.linkedin.com/in/mananpatel123/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"></path></svg>
+                        </a>
+                        <a class="w-8 h-8 border border-border-light dark:border-border-dark rounded flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors" href="https://github.com/MananPatel95" target="_blank" rel="noopener" aria-label="GitHub">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path clip-rule="evenodd" fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.285 2.866 7.92 6.737 9.208.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.942.359.308.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <article class="max-w-4xl mx-auto px-4 py-8">
+            <header class="mb-8">
+                <div class="flex items-center gap-2 mb-4 flex-wrap">
+                    <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs font-medium rounded">Data</span>
+                    <span class="text-secondary-text-light dark:text-secondary-text-dark text-sm">Nov 30, 2026</span>
+                    <span class="text-secondary-text-light dark:text-secondary-text-dark text-sm">•</span>
+                    <span class="text-secondary-text-light dark:text-secondary-text-dark text-sm">11 min read</span>
+                </div>
+                <h1 class="text-3xl font-bold text-text-light dark:text-text-dark mb-4">What's the safest seat on a bus?</h1>
+                <p class="text-lg text-secondary-text-light dark:text-secondary-text-dark">
+                    I pulled about 356,000 bus-occupant records from four public crash databases and hand-coded the seating charts from every NTSB bus crash report I could find. If you want the answer up front, sit in the middle third of the bus. Most of the deaths were in the front third, and window versus aisle made no measurable difference.
+                </p>
+            </header>
+
+            <div class="blog-content">
+
+                <p>Every few months there's a bus crash in the news, and every time I wonder the same thing: if I'd been on that bus, where should I have been sitting?</p>
+                <p>For planes, people have argued about this for years. For buses I couldn't find a straight answer, so I tried to build one from the data.</p>
+
+                <div class="tldr">
+                    <div class="tldr-t">The answer, if you only read this box</div>
+                    <ul>
+                        <li><b>Sit in the middle third of the bus.</b> On a typical 13-row coach that's roughly rows 5 to 9. 7.6% of middle-third passengers died in the crashes I studied, against 20.4% in the front third.</li>
+                        <li><b>Avoid the front rows.</b> Front-third passengers had 2.7 times the odds of dying (p = 0.0002). In frontal crashes (head-on, or into the back of a truck) it was 6 times.</li>
+                        <li><b>Window or aisle doesn't matter</b> for your odds of dying (14.8% vs 13.3%, no significant difference).</li>
+                        <li><b>The side that gets hit matters a lot</b> (2.6 times the odds), but you can't know in advance which side that will be. There's no reliably safe side.</li>
+                        <li><b>Stay inside the bus.</b> In US fatal crashes, 42% of ejected bus passengers died, against 3% of those who stayed in. If there's a seatbelt, wear it.</li>
+                        <li><b>On city buses, sit down.</b> Injured standing passengers were 1.6 times as likely to be killed or seriously hurt as injured seated ones.</li>
+                    </ul>
+                </div>
+
+                <h2>Go poke at it first</h2>
+                <p>Here's every passenger from 38 NTSB-investigated crashes (39 buses, because one crash involved two school buses), placed on a single 13-row coach by how far back they were sitting. Green seats are where people mostly walked away. Red seats are where they didn't. Switch the crash type and watch where the red moves.</p>
+
+                <figure>
+                    <div class="mini">
+                        <iframe src="/bus-safety/?embed=1" title="Bus Seat Risk Map: a 3D heat map of where bus passengers died" loading="lazy" allow="fullscreen"></iframe>
+                        <div class="mini-bar">
+                            <span>Drag to rotate, scroll to zoom, hover or tap a seat for its numbers.</span>
+                            <a href="/bus-safety/" target="_blank" rel="noopener">Open full screen ↗</a>
+                        </div>
+                    </div>
+                    <figcaption>Seat colors use a smoothed rate so that one bad crash can't turn a seat red on its own. Hover a seat for the raw count and its 95% confidence interval.</figcaption>
+                </figure>
+
+                <p>Try "Frontal" and then "Rear-ended". The red jumps from the front rows to the back rows. Then try "Struck side on the left". That view flips every crash so the side that got hit is always on the left, and the left half lights up.</p>
+
+                <h2>The data I couldn't find</h2>
+                <p>I expected to download one big government table with a "seat number" column and run a regression. That table doesn't exist.</p>
+                <p>The biggest US source is NHTSA's <a href="https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars">Fatality Analysis Reporting System</a> (FARS). It records every person in every fatal crash since 1975, including the people who weren't hurt. It has a seat-position field. But for buses, that field gives up after the first few rows. Of the 21,104 bus passengers in FARS from 1991 to 2024, 20,623 (98%) share one code: "other passenger in enclosed passenger area." Only 87 have a specific row. In FARS terms, row 3 and row 12 are the same seat.</p>
+                <p>NHTSA's sample of all police-reported crashes (<a href="https://www.nhtsa.gov/crash-data-systems/crash-report-sampling-system">CRSS</a>) has the same coding. It has a second problem too: police reports mostly list the bus passengers who got hurt. 86% of the bus passengers in CRSS have an injury, which tells you the uninjured ones mostly aren't there. You can't compute a risk without the people who were fine.</p>
+                <p>The UK's <a href="https://www.data.gov.uk/dataset/cb7ae6f0-4be6-4935-9277-47e5ce24a11f/road-safety-data">STATS19</a> database goes back to 1979 and has 319,711 injured bus and coach passengers. It records whether each one was seated, standing, boarding or getting off. It has no seat position.</p>
+                <p>The seat-level data does exist, just not in a table. When the <a href="https://www.ntsb.gov/">National Transportation Safety Board</a> investigates a serious bus crash, its report usually includes a seating chart: a floor plan of the bus with every passenger's age, sex and injury level drawn in their seat.</p>
+
+                <div class="dia">
+                    <div class="dia-title">What each source can and can't tell you</div>
+                    <div class="src-grid">
+                        <div class="src"><b>NTSB seating charts</b><span class="v">1,143 occupants · 38 crashes · 1999–2024</span><span>Exact row, side and seat. Small and skewed to the worst crashes.</span></div>
+                        <div class="src"><b>FARS (US)</b><span class="v">29,872 bus occupants · 8,718 fatal crashes · 1991–2024</span><span>Everyone in every fatal crash. Seat only as driver / front row / everyone else.</span></div>
+                        <div class="src"><b>CRSS (US)</b><span class="v">5,162 records · 2016–2024</span><span>All crash severities. Uninjured passengers mostly missing.</span></div>
+                        <div class="src"><b>STATS19 (UK)</b><span class="v">319,711 injured passengers · 1979–2025</span><span>Seated vs standing vs boarding. Injured people only.</span></div>
+                    </div>
+                </div>
+
+                <p>So I downloaded all 180 highway reports the NTSB has published as PDFs since 1990, found the ones involving a bus, and transcribed every seating chart into a dataset by hand. That gave me 39 buses from 38 crashes with 1,104 passengers, 39 drivers and 157 deaths. It's small next to FARS, but it's the only data I found that says which seat each person was in, including the people who were fine.</p>
+
+                <h2>Result 1: the middle of the bus is safest</h2>
+                <p>I split every bus into thirds by row: front, middle and rear. A 15-row coach and a 5-row shuttle both get the same three zones.</p>
+
+                <div class="dia">
+                    <div class="dia-title">Share of passengers who died, by section of the bus (95% CI)</div>
+                    <div id="zone-chart"></div>
+                    <div class="legend" style="margin-top:6px">NTSB seating charts, 1,104 passengers on 39 buses. Thin line = 95% confidence interval.</div>
+                </div>
+
+                <p>The middle third had the lowest death rate, 7.6%. The front third had 20.4%. To check whether that could be luck, I used a logistic regression that treats each crash as a cluster (generalized estimating equations, for anyone who wants the details). That matters because passengers on the same bus share the same crash, so you can't count them as independent coin flips.</p>
+                <p>Front-third passengers had 2.7 times the odds of dying compared with the middle third (95% CI 1.6 to 4.6, p = 0.0002).</p>
+                <p>The rear third sat in between at 11.7%. In the regression that gap (odds ratio 1.6, p = 0.055) fell just short of the usual cutoff. A stricter test that only compares seats within the same bus (below) puts it at p = 0.018, so the middle beats the back of the bus too. The same pattern holds for "died or seriously hurt": 49% front, 36% middle, 42% rear.</p>
+                <p>To make sure one terrible crash wasn't driving this, I reran the model 39 times, leaving out one bus each time. The front-versus-middle odds ratio never dropped below 2.3, and the p-value never rose above 0.001. Restricting to full-size motorcoaches made it stronger (3.7).</p>
+                <p>I also ran a test that makes no modeling assumptions. Within each bus, I shuffled who lived and who died across the seats 20,000 times, keeping each crash's death toll the same, and counted how often chance alone produced a front-versus-middle gap as big as the real one (12.8 points). It happened in fewer than 1 in 10,000 shuffles. The same test gave the struck-side gap p &lt; 0.0001 and window versus aisle p = 0.63.</p>
+                <p>FARS points the same way, even with its blurry seat codes. Across 29,872 bus occupants in US fatal crashes since 1991, the few passengers coded in the front row had 2.3 times the odds of dying of everyone further back, after adjusting for rollover, bus type and decade (p = 0.02).</p>
+
+                <h2>Why the front, and why it depends on the crash</h2>
+                <p>Splitting the crashes by type shows why.</p>
+
+                <div class="dia">
+                    <div class="dia-title">Share of passengers who died, by crash type and section</div>
+                    <div id="mode-chart"></div>
+                </div>
+
+                <ul>
+                    <li><b>Frontal crashes</b> (9 buses): the bus hits a truck, a pole or another vehicle head-on. The front of the bus crushes and the front rows take it. 38% of front-third passengers died, 6% of middle-third and 4% of rear-third. Odds ratio for front vs middle: 6.1 (p = 0.0002).</li>
+                    <li><b>Rear-ended</b> (4 buses): flip that. All 7 deaths were in the rear third.</li>
+                    <li><b>Rollovers</b> (13 buses): risk is spread out. The front third is a bit worse (15% vs 10%) but not significantly. In a rollover, what kills people is which side hits the ground and whether they get thrown out.</li>
+                    <li><b>Side impacts</b> (9 buses): depends on where the other vehicle hits.</li>
+                </ul>
+                <p>Frontal crashes are common and very deadly for the front rows. Rear-end deaths are rarer. The middle third is never the part that gets hit, so it comes out ahead in every crash type.</p>
+
+                <h2>Result 2: the struck side is twice as deadly, but you can't pick it</h2>
+                <p>For 21 buses, the report makes clear which side took the hit: the side the bus rolled onto, or the side another vehicle struck. Passengers on that side died at 22.5%. Passengers on the far side died at 9.1%.</p>
+                <p>Sitting on the struck side meant 2.6 times the odds of dying (95% CI 1.6 to 4.3, p = 0.0002).</p>
+                <p>That's as big as the front-versus-middle effect, and it holds after adjusting for section of the bus. Unfortunately I can't see a way to use it. In my data, buses that rolled mostly went onto the right (door) side, 5 of the 6 where the side was clear. That fits with a bus drifting off the right edge of the road. Side impacts mostly hit the left (driver) side, 6 of 9, from oncoming traffic or a train. Overall, left-side passengers died at 12.6% and right-side at 14.7%, and that gap is well within noise. There's no side you can count on.</p>
+
+                <h2>Result 3: window vs aisle doesn't matter</h2>
+                <p>I expected the aisle to win. Window passengers are next to the glass, and in rollovers that's how people get thrown out. But in the 31 buses where the chart made window and aisle clear, window passengers died at 14.8% and aisle passengers at 13.3%. Odds ratio 1.01, p = 0.95. Serious injuries: 44% vs 40%, also not significant.</p>
+                <p>There's a hint that the window is worse on the struck side and better on the far side (interaction odds ratio 1.5), but it isn't statistically significant (p = 0.14). I wouldn't change seats over it.</p>
+
+                <h2>Getting thrown out</h2>
+                <p>In the US data, being ejected from the bus mattered much more than where someone was sitting. In FARS:</p>
+                <ul>
+                    <li>42% of bus passengers who were ejected died, against 2.9% of those who stayed inside. Adjusted for rollover and bus type, ejection meant about 26 times the odds of dying.</li>
+                    <li>35% of all bus passenger deaths since 1991 were people who were ejected, and 45% happened in rollovers.</li>
+                    <li>A rollover on its own tripled the odds of dying (odds ratio 3.2).</li>
+                </ul>
+                <p>That's why the NTSB keeps recommending lap/shoulder belts on every bus seat. New motorcoaches in the US have been required to have them since 2016. I tried to measure the effect of belts in FARS, but too few bus passengers are recorded as belted, and the ones who are tend to be on the coaches in the worst highway crashes. Belts are the main thing that keeps you inside the bus, and the NTSB's investigations show that over and over. If your seat has one, wear it.</p>
+
+                <h2>Smaller buses are worse</h2>
+                <p>Bus type turned out to matter as much as seat. In the NTSB set, 35% of passengers on medium-size buses (the cutaway "party bus" or church-bus type built on a truck chassis) died, against 14% on full-size motorcoaches and 7% on school buses. FARS agrees: van-based buses had 2.7 times the odds of a passenger death that intercity coaches did, and school buses (0.65) and city transit buses (0.44) did better.</p>
+                <p>School buses do well because they're built around "compartmentalization": tall, padded, closely spaced seat backs that act like an egg carton. City buses are slow and heavy.</p>
+
+                <h2>On a city bus: sit down, and be careful at the door</h2>
+                <p>City buses rarely crash hard enough for the NTSB to investigate, but people still get hurt on them, mostly from hard braking and from getting on or off. The UK data covers this best. Among 319,711 injured bus and coach passengers since 1979:</p>
+                <div class="dia">
+                    <div class="dia-title">Injured UK bus passengers who were killed or seriously injured</div>
+                    <div id="uk-chart"></div>
+                    <div class="legend" style="margin-top:6px">STATS19, 1979–2025. Share of injured passengers in each situation whose injury was fatal or serious.</div>
+                </div>
+                <p>Injured standing passengers were 1.6 times as likely to have a fatal or serious injury as injured seated ones (95% CI 1.5 to 1.6). Getting off was the most dangerous moment: 14.5% of people hurt while alighting were killed or seriously injured.</p>
+
+                <h2>So where should you sit?</h2>
+                <ol>
+                    <li><b>The middle third.</b> On a 45-foot coach that's roughly rows 5 to 9. Behind the front few rows, ahead of the last few.</li>
+                    <li><b>Not the front row.</b> It has the view, and in a frontal crash it also takes most of the damage.</li>
+                    <li><b>Window or aisle, whichever you like.</b> The data shows no difference.</li>
+                    <li><b>Wear the belt if there is one.</b> Being thrown out of the bus is the biggest single risk.</li>
+                    <li><b>On a smaller bus, be extra choosy.</b> Medium-size buses had the worst outcomes of any type.</li>
+                    <li><b>On a city bus, take a seat if you can,</b> and hold on while getting on and off.</li>
+                </ol>
+                <p>For perspective, buses are still one of the safest ways to travel, and these are the worst crashes in decades of data. The odds you'll ever be in one are tiny. But if you're choosing a seat anyway, the middle third is where I'd sit.</p>
+
+                <h2 id="method">How I did it, and where it could be wrong</h2>
+                <h3>Data</h3>
+                <ul>
+                    <li><b>NTSB:</b> I downloaded all 180 highway accident reports, briefs and investigation reports (HAR, HAB and HIR series) published as PDFs from 1990 to 2026. I kept every crash where a bus carrying passengers was involved, and 39 of those buses had a seating chart with an injury level for each seat. For each passenger I recorded row, side, window or aisle where the chart made it clear, and injury on the federal scale (fatal, serious, minor, none). For each crash I recorded bus type, crash type, and which side hit the ground or took the impact.</li>
+                    <li><b>FARS:</b> every person in a bus (body type 50–59) in a fatal US crash, 1991–2024. Earlier years use a different body-type code for buses, so I left them out.</li>
+                    <li><b>CRSS:</b> bus occupants, 2016–2024, with survey weights. I used it mainly to show why it can't answer the seat question.</li>
+                    <li><b>STATS19:</b> UK casualty file, 1979–2025, injured bus and coach passengers by seated, standing, boarding and alighting.</li>
+                </ul>
+                <h3>Statistics</h3>
+                <p>Rates come with Wilson 95% confidence intervals. The odds ratios come from logistic regression fitted with generalized estimating equations (exchangeable correlation, clustered by bus), so that passengers on the same bus aren't counted as independent. I checked the main results with a within-bus permutation test (20,000 shuffles), by leaving out each bus in turn, and by restricting to motorcoaches and to charts with clear window/aisle positions. The front-versus-middle and struck-side results survived all of these checks.</p>
+                <p>For the 3D map, every passenger is placed on a standard 13-row coach by relative position (first row = 0%, last row = 100%). Each seat's rate is pulled toward the average for that crash type with a prior worth 12 passengers, because most seats only have 10 to 40 people behind them.</p>
+                <h3>Limitations</h3>
+                <ul>
+                    <li><b>The NTSB picks the worst crashes.</b> These results tell you where people die when a bus crash is bad enough to be deadly. They don't tell you how often crashes happen.</li>
+                    <li><b>38 crashes is a small number.</b> The main effects are strong enough to clear the bar easily, but the smaller patterns (window vs aisle by side, side impacts by section) aren't settled.</li>
+                    <li><b>I transcribed the charts by hand.</b> Some older charts make it unclear which label belongs to the window seat and which to the aisle seat. I marked those as unknown and left them out of the window/aisle comparison.</li>
+                    <li><b>Some passengers have no seat.</b> I left out one crash (Bronx, 2011) where most of the dead had no known seat, since dropping them would bias the result. I also left out standing passengers and people lying in the aisle.</li>
+                    <li><b>People aren't randomly seated.</b> Older passengers often sit near the front, and older people are more likely to die from the same injury. I couldn't fully adjust for age.</li>
+                </ul>
+                <p>To check my transcription, I compared the passenger deaths I coded against the death toll each NTSB report states in its text. They match for every crash where the report gives a number, except the people I deliberately left out (one passenger with no known seat in Westport, one passenger in the restroom in Sherman, and the standing passengers in Biloxi).</p>
+                <p>The code, the hand-coded seating data and every number in this post can be reproduced from the scripts. If you spot a seat I coded wrong, tell me and I'll fix it.</p>
+
+            </div>
+
+            <footer class="mt-12 pt-8 border-t border-border-light dark:border-border-dark">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div class="flex items-center gap-4 flex-wrap">
+                        <span class="text-sm text-secondary-text-light dark:text-secondary-text-dark">Tags:</span>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs font-medium rounded">Data</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 text-xs font-medium rounded">Transportation</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 text-xs font-medium rounded">Safety</span>
+                        </div>
+                    </div>
+                    <div class="text-sm text-secondary-text-light dark:text-secondary-text-dark">
+                        Published Nov 30, 2026
+                    </div>
+                </div>
+            </footer>
+        </article>
+
+        <footer class="border-t border-border-light dark:border-border-dark mt-12">
+            <div class="max-w-4xl mx-auto px-4 py-8">
+                <div class="text-center text-secondary-text-light dark:text-secondary-text-dark text-sm">
+                    <p>&copy; 2026 Manan Patel. All rights reserved.</p>
+                    <p class="mt-2">
+                        <a href="/" class="hover:text-text-light dark:hover:text-text-dark transition-colors">Home</a>
+                        <span class="mx-2">•</span>
+                        <a href="./" class="hover:text-text-light dark:hover:text-text-dark transition-colors">Blog</a>
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+    (function () {
+        var STOPS = [[0, [47, 158, 98]], [0.5, [232, 163, 61]], [1, [224, 83, 61]]];
+        function col(t) {
+            t = Math.max(0, Math.min(1, t));
+            var a = t <= .5 ? STOPS[0] : STOPS[1], b = t <= .5 ? STOPS[1] : STOPS[2], k = (t - a[0]) / (b[0] - a[0]);
+            return 'rgb(' + a[1].map(function (x, i) { return Math.round(x + (b[1][i] - x) * k); }).join(',') + ')';
+        }
+        function bars(el, rows, max, opts) {
+            opts = opts || {};
+            var html = '';
+            rows.forEach(function (r) {
+                if (r.group) { html += '<div class="grp-t">' + r.group + '</div>'; return; }
+                var w = Math.min(100, r.v / max * 100);
+                html += '<div class="bar-row"><span>' + r.label + '</span><div class="bar-track">' +
+                    '<div class="bar-fill" style="width:' + w + '%;background:' + col(r.v / (opts.colorMax || max)) + '"></div>' +
+                    (r.ci ? '<div class="bar-ci" style="left:' + (r.ci[0] / max * 100) + '%;width:' + ((Math.min(r.ci[1], max) - r.ci[0]) / max * 100) + '%"></div>' : '') +
+                    '</div><span class="bar-v">' + r.v.toFixed(1) + '%</span></div>';
+            });
+            var ticks = [0, .25, .5, .75, 1].map(function (t) { return '<span>' + Math.round(max * t) + '%</span>'; }).join('');
+            html += '<div class="axis"><span></span><div>' + ticks + '</div><span></span></div>';
+            el.innerHTML = html;
+        }
+        bars(document.getElementById('zone-chart'), [
+            { label: 'Front third', v: 20.4, ci: [16.7, 24.6] },
+            { label: 'Middle third', v: 7.6, ci: [5.3, 10.8] },
+            { label: 'Rear third', v: 11.7, ci: [8.7, 15.5] },
+            { label: 'Driver', v: 17.9, ci: [9.0, 32.7] }
+        ], 40);
+        bars(document.getElementById('mode-chart'), [
+            { group: 'Frontal (9 buses, 282 passengers)' },
+            { label: 'Front third', v: 37.7 }, { label: 'Middle third', v: 5.9 }, { label: 'Rear third', v: 4.5 },
+            { group: 'Rollover (13 buses, 466 passengers)' },
+            { label: 'Front third', v: 14.9 }, { label: 'Middle third', v: 9.5 }, { label: 'Rear third', v: 11.5 },
+            { group: 'Side impact (9 buses, 153 passengers)' },
+            { label: 'Front third', v: 6.8 }, { label: 'Middle third', v: 10.8 }, { label: 'Rear third', v: 17.5 },
+            { group: 'Rear-ended (4 buses, 106 passengers)' },
+            { label: 'Front third', v: 0 }, { label: 'Middle third', v: 0 }, { label: 'Rear third', v: 17.1 }
+        ], 40);
+        bars(document.getElementById('uk-chart'), [
+            { label: 'Seated', v: 5.7 },
+            { label: 'Standing', v: 8.6 },
+            { label: 'Boarding', v: 10.2 },
+            { label: 'Getting off', v: 14.5 }
+        ], 20, { colorMax: 30 });
+    })();
+    </script>
+</body>
+</html>
