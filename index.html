@@ -780,6 +780,12 @@
           justify-content: flex-end;
           margin: 0 0 1.5rem;
         }
+        #all-projects .writing-grid {
+          grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+        }
+        #all-projects .writing-card .flex a {
+          white-space: nowrap;
+        }
         .writing-grid[hidden] {
           display: none;
         }
