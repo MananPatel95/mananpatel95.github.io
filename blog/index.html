@@ -103,7 +103,7 @@
         <main class="max-w-6xl mx-auto px-4 py-8">
             <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
                 <!-- Blog Posts -->
-                <div class="lg:col-span-3">
+                <div class="lg:col-span-4">
                     <div id="blog-posts" class="space-y-6">
                     <article class="border border-border-light dark:border-border-dark rounded-lg p-6 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
                         <div class="flex items-center gap-2 mb-3">
@@ -302,18 +302,6 @@
                     </div> -->
                 </div>
 
-                <!-- Sidebar -->
-                <div class="lg:col-span-1">
-                    <div class="space-y-6">
-                        <div class="border border-border-light dark:border-border-dark rounded-lg p-6">
-                            <h3 class="font-bold text-text-light dark:text-text-dark mb-3">Newsletter</h3>
-                            <p class="text-sm text-secondary-text-light dark:text-secondary-text-dark mb-4">Get new posts straight to your inbox.</p>
-                            <a href="https://manapate.substack.com" target="_blank" rel="noopener noreferrer" class="block w-full text-center px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white text-sm font-medium rounded-lg transition-colors">
-                                Subscribe on Substack
-                            </a>
-                        </div>
-                    </div>
-                </div>
             </div>
         </main>
 
@@ -346,45 +334,5 @@
         }
     </script>
 
-    <!-- Substack RSS feed -->
-    <script>
-    (function () {
-        var FEED = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://manapate.substack.com/feed');
-
-        function escHtml(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-        function stripHtml(s) { var d = document.createElement('div'); d.innerHTML = s; return d.textContent || d.innerText || ''; }
-        function truncate(s, n) { return s.length > n ? s.slice(0, n).trimEnd() + '…' : s; }
-        function formatDate(s) { return new Date(s).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
-        function safeUrl(s) { return /^https?:\/\//.test(s) ? s : '#'; }
-
-        fetch(FEED)
-            .then(function (r) { return r.json(); })
-            .then(function (data) {
-                if (data.status !== 'ok' || !data.items || !data.items.length) return;
-                var container = document.getElementById('blog-posts');
-                if (!container) return;
-                // Prepend Substack posts before the static ones
-                data.items.slice(0).reverse().forEach(function (item) {
-                    var url = safeUrl(item.link);
-                    var article = document.createElement('article');
-                    article.className = 'border border-border-light dark:border-border-dark rounded-lg p-6 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors';
-                    article.innerHTML =
-                        '<div class="flex items-center gap-2 mb-3">' +
-                            '<span class="px-2 py-1 bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-200 text-xs font-medium rounded">Substack</span>' +
-                            '<span class="text-secondary-text-light dark:text-secondary-text-dark secondary-text typewriter">' + formatDate(item.pubDate) + '</span>' +
-                        '</div>' +
-                        '<h2 class="text-xl font-bold text-text-light dark:text-text-dark mb-2">' +
-                            '<a href="' + url + '" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors" target="_blank" rel="noopener noreferrer">' + escHtml(item.title) + '</a>' +
-                        '</h2>' +
-                        '<p class="text-secondary-text-light dark:text-secondary-text-dark blog-description mb-4">' + escHtml(truncate(stripHtml(item.description || item.content || ''), 180)) + '</p>' +
-                        '<div class="flex items-center justify-end">' +
-                            '<a href="' + url + '" class="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">Read on Substack →</a>' +
-                        '</div>';
-                    container.insertBefore(article, container.firstChild);
-                });
-            })
-            .catch(function () { /* static posts already visible */ });
-    })();
-    </script>
 </body>
 </html>

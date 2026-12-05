@@ -51,7 +51,6 @@
           "description": "Software engineer building production LLM agents, with 8+ years shipping mobile and web apps for millions of users. Calgary, Canada.",
           "jobTitle": "AI Engineer | Software Engineer",
           "sameAs": [
-            "https://x.com/mananthekid",
             "https://www.linkedin.com/in/mananpatel123/",
             "https://github.com/MananPatel95"
           ],
@@ -851,6 +850,37 @@
             justify-self: start;
           }
         }
+        #memosList {
+          grid-template-columns: 1fr;
+          gap: 0.75rem;
+        }
+        #memosList .writing-card {
+          min-height: 0;
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto;
+          grid-template-areas:
+            "title meta"
+            "desc read";
+          column-gap: 1.5rem;
+          row-gap: 0.35rem;
+          align-items: baseline;
+        }
+        #memosList .writing-card h3 { grid-area: title; margin: 0; }
+        #memosList .writing-card .meta { grid-area: meta; justify-self: end; margin: 0; white-space: nowrap; }
+        #memosList .writing-card p:not(.meta) { grid-area: desc; margin: 0; }
+        #memosList .writing-card a { grid-area: read; justify-self: end; white-space: nowrap; }
+        @media (max-width: 520px) {
+          #memosList .writing-card {
+            grid-template-columns: 1fr;
+            grid-template-areas: "title" "meta" "desc" "read";
+          }
+          #memosList .writing-card .meta,
+          #memosList .writing-card a {
+            justify-self: start;
+          }
+        }
+        .memos-intro { margin: 0 0 1.5rem; color: #6B7280; }
+        .dark .memos-intro { color: #9CA3AF; }
         .notes-group {
           margin: 0 0 2rem;
         }
@@ -940,13 +970,12 @@
 <a href="#tools" data-section="tools">tools</a>
 <a href="#teams" data-section="teams" data-page="true">teams I've worked with</a>
 <a href="#writing" data-section="writing" data-page="true">writing</a>
+<a href="#memos" data-section="memos" data-page="true">memos</a>
 <a href="#travel" data-section="travel" data-page="true">travel</a>
 </nav>
 <div class="site-sidebar-footer">
-<a href="https://x.com/mananthekid" target="_blank" rel="noopener">X</a>
 <a href="https://www.linkedin.com/in/mananpatel123/" target="_blank" rel="noopener">LinkedIn</a>
 <a href="https://github.com/MananPatel95" target="_blank" rel="noopener">GitHub</a>
-<a href="https://manapate.substack.com" target="_blank" rel="noopener">Substack</a>
 </div>
 </aside>
 <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
@@ -1370,24 +1399,6 @@
 <a href="blog/ios-unit-testing-mock-objects.html">Read</a>
 </article>
 </div>
-<h3 class="page-heading">Personal</h3>
-<div class="writing-grid">
-<article class="writing-card" data-date="2026-12-05">
-<h3>hobbies</h3>
-<p class="meta">Dec 5, 2026</p>
-<p>a running list of hobbies new and old to come back to when i'm lacking the spark.</p>
-<a href="blog/hobbies.html">Read</a>
-</article>
-</div>
-<h3 class="page-heading">Substack notes</h3>
-<div class="writing-grid">
-<article class="writing-card" data-date="2026-03-16">
-<h3>Kevin’s Rule</h3>
-<p class="meta">Mar 16, 2026</p>
-<p>How I plan on getting 6 more adventures in 2026.</p>
-<a href="https://manapate.substack.com/p/kevins-rule" target="_blank" rel="noopener">Read</a>
-</article>
-</div>
 </div>
 <button type="button" class="back-to-main">← Back to main page</button>
 </div>
@@ -1416,6 +1427,24 @@
 })();
 </script>
 
+<div id="memos" class="page-view" hidden>
+<p class="memos-intro">running notes i keep coming back to and adding to.</p>
+<div class="writing-grid" id="memosList">
+<article class="writing-card">
+<h3>hobbies</h3>
+<p class="meta">updated Dec 5, 2026</p>
+<p>hobbies i want to try and ones i already have. for when i'm lacking the spark.</p>
+<a href="blog/hobbies.html">Open</a>
+</article>
+<article class="writing-card">
+<h3>Kevin’s Rule</h3>
+<p class="meta">Mar 16, 2026</p>
+<p>How I plan on getting 6 more adventures in 2026.</p>
+<a href="https://manapate.substack.com/p/kevins-rule" target="_blank" rel="noopener">Open</a>
+</article>
+</div>
+<button type="button" class="back-to-main">← Back to main page</button>
+</div>
 <div id="travel" class="page-view" hidden>
 <section class="mb-8 pt-2" id="travel-gallery">
     <div class="travel-gallery-header">
@@ -2080,9 +2109,10 @@
         teams: 'Teams I\'ve worked with',
         tools: 'Tools',
         writing: 'Writing',
+        memos: 'Memos',
         travel: 'Travel'
     };
-    var pageIds = { 'all-projects': true, teams: true, writing: true, travel: true };
+    var pageIds = { 'all-projects': true, teams: true, writing: true, memos: true, travel: true };
     var nav = document.getElementById('siteNav');
     var indicator = document.getElementById('sectionIndicator');
     var sidebar = document.getElementById('siteSidebar');
