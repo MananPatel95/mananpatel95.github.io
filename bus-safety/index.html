@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bus Seat Risk Map: 3D heat map of where bus passengers died | Manan Patel</title>
+<meta name="description" content="A 3D heat map of a 13-row coach showing, seat by seat, how often passengers died or were seriously hurt in 38 NTSB-investigated bus crashes.">
+<link rel="canonical" href="https://mananpatel.info/bus-safety/">
+<style>
+  :root {
+    --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --card: #ffffff; --bg: #f3f1ec;
+    --blue: #4f6bed; --blue-soft: #e3e8fd; --green: #2f9e62; --gold: #e8a33d; --red: #e0533d;
+    --shadow: 0 6px 24px rgba(31,41,55,.10);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+  #c { position: fixed; inset: 0; display: block; width: 100%; height: 100%; }
+
+  .panel { position: fixed; top: 16px; left: 16px; width: 330px; max-height: calc(100% - 32px); overflow-y: auto;
+    background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 16px 18px; z-index: 2; }
+  .panel h1 { font-size: 19px; margin: 0 0 4px; line-height: 1.25; }
+  .panel .sub { font-size: 13px; color: var(--muted); margin: 0 0 12px; line-height: 1.45; }
+  .lbl { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 14px 0 6px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+  .seg button { padding: 6px 11px; border-radius: 999px; background: #eef0f3; font-weight: 700; font-size: 13px; transition: background .15s; }
+  .seg button:hover { background: #e2e6ec; }
+  .seg button.on { background: var(--ink); color: #fff; }
+  .legend-bar { height: 10px; border-radius: 999px; margin-top: 4px; }
+  .legend-ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .zones { display: grid; gap: 6px; }
+  .zrow { display: grid; grid-template-columns: 64px 1fr 48px; gap: 8px; align-items: center; font-size: 12.5px; }
+  .ztrack { height: 12px; border-radius: 999px; background: #eef0f3; overflow: hidden; }
+  .zfill { height: 100%; border-radius: 999px; transition: width .35s ease, background .35s ease; }
+  .zrow .v { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .zrow .n { color: var(--muted); font-weight: 600; font-size: 11px; }
+  .info { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #f6f7f9; font-size: 12.5px; line-height: 1.5; min-height: 64px; }
+  .info b { font-size: 13.5px; }
+  .note { font-size: 11.5px; color: var(--muted); line-height: 1.45; margin-top: 10px; }
+  .note a { color: var(--blue); }
+  .tools { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 6px; z-index: 2; flex-wrap: wrap; justify-content: flex-end; }
+  .tools button { padding: 8px 12px; border-radius: 999px; background: var(--card); box-shadow: var(--shadow); font-weight: 700; font-size: 13px; }
+  .tools button.on { background: var(--ink); color: #fff; }
+  #tip { position: fixed; pointer-events: none; z-index: 3; background: rgba(31,41,55,.94); color: #fff; padding: 8px 10px;
+    border-radius: 10px; font-size: 12.5px; line-height: 1.45; max-width: 260px; opacity: 0; transition: opacity .12s; }
+  #tip b { font-size: 13px; }
+  #loading { position: fixed; inset: 0; display: grid; place-items: center; font-weight: 700; color: var(--muted); z-index: 1; }
+  .back { font-size: 12px; color: var(--muted); text-decoration: none; display: inline-block; margin-bottom: 8px; }
+  #full { display: none; font-size: 12px; color: var(--blue); text-decoration: none; font-weight: 700; }
+  .collapse { display: none; }
+  body.embed .panel { width: 290px; padding: 12px 14px; }
+  body.embed .panel h1 { font-size: 16px; }
+  body.embed .back, body.embed .sub, body.embed .note .long { display: none; }
+  body.embed #full { display: inline-block; margin-bottom: 6px; }
+  @media (max-width: 720px) {
+    .panel { top: auto; bottom: 0; left: 0; right: 0; width: auto; max-height: 46%; border-radius: 16px 16px 0 0; padding: 12px 14px; }
+    .panel .sub, .note .long { display: none; }
+    .tools { top: 12px; bottom: auto; right: 12px; }
+    body.embed .panel { width: auto; }
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="c" aria-label="3D model of a coach bus with seats colored by injury risk"></canvas>
+<div id="loading">Loading crash data…</div>
+
+<div class="panel" id="panel">
+  <a class="back" href="/blog/safest-seat-on-a-bus.html">← Read the analysis</a>
+  <a id="full" href="/bus-safety/" target="_blank" rel="noopener">Open full screen ↗</a>
+  <h1>Where on a bus did people die?</h1>
+  <p class="sub">Every passenger from 39 buses in 38 NTSB-investigated crashes, placed on one 13-row coach by how far back they sat. Drag to rotate, scroll to zoom, hover a seat.</p>
+
+  <div class="lbl">Show</div>
+  <div class="seg" id="metric">
+    <button data-v="fatal" class="on">Died</button>
+    <button data-v="ksi">Died or seriously hurt</button>
+  </div>
+
+  <div class="lbl">Crash type</div>
+  <div class="seg" id="scenario">
+    <button data-v="all" class="on">All</button>
+    <button data-v="rollover">Rollover</button>
+    <button data-v="frontal">Frontal</button>
+    <button data-v="side">Side impact</button>
+    <button data-v="rear">Rear-ended</button>
+  </div>
+
+  <div class="lbl">Left / right</div>
+  <div class="seg" id="view">
+    <button data-v="asbuilt" class="on">As built</button>
+    <button data-v="aligned">Struck side on the left</button>
+  </div>
+
+  <div class="lbl" id="legend-lbl">Share of passengers who died</div>
+  <div class="legend-bar" id="legend"></div>
+  <div class="legend-ticks" id="ticks"></div>
+
+  <div class="lbl">By section of the bus</div>
+  <div class="zones" id="zones"></div>
+
+  <div class="info" id="info">Hover or tap a seat to see how many passengers sat there and what happened to them.</div>
+
+  <p class="note"><span id="count"></span> <span class="long">Seats with few passengers are pulled toward the average for that crash type, so one unlucky crash can't paint a seat red on its own. Hover shows the raw numbers.</span> Source: <a href="/blog/safest-seat-on-a-bus.html#method">NTSB reports, coded by hand</a>.</p>
+</div>
+
+<div class="tools">
+  <button data-cam="three">3/4 view</button>
+  <button data-cam="top">Top</button>
+  <button data-cam="side">Side</button>
+  <button id="roof">Show roof</button>
+</div>
+<div id="tip"></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const params = new URLSearchParams(location.search);
+if (params.get('embed') === '1') document.body.classList.add('embed');
+
+const state = { metric: 'fatal', scenario: 'all', view: 'asbuilt' };
+const SCALE = { fatal: [0, 0.4], ksi: [0, 0.8] };
+const STOPS = [[0, [47, 158, 98]], [0.5, [232, 163, 61]], [1, [224, 83, 61]]];
+const SEAT_NAME = { A: 'window', B: 'aisle', C: 'aisle', D: 'window' };
+
+function colorFor(v) {
+  const [lo, hi] = SCALE[state.metric];
+  const t = Math.max(0, Math.min(1, (v - lo) / (hi - lo)));
+  let a = STOPS[0], b = STOPS[STOPS.length - 1];
+  for (let i = 0; i < STOPS.length - 1; i++) if (t >= STOPS[i][0] && t <= STOPS[i + 1][0]) { a = STOPS[i]; b = STOPS[i + 1]; break; }
+  const k = (t - a[0]) / ((b[0] - a[0]) || 1);
+  const c = a[1].map((x, i) => Math.round(x + (b[1][i] - x) * k));
+  return `rgb(${c[0]},${c[1]},${c[2]})`;
+}
+const pct = (x, d = 0) => (x == null ? '–' : (x * 100).toFixed(d) + '%');
+
+// ---------- scene ----------
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#f3f1ec');
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI * 0.49;
+controls.minDistance = 6; controls.maxDistance = 45;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d2c4, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+sun.position.set(8, 16, -6);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 50 });
+scene.add(sun);
+
+const ground = new THREE.Mesh(new THREE.CircleGeometry(30, 64), new THREE.MeshStandardMaterial({ color: '#e9e5dc', roughness: 1 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+// bus geometry (meters). Front of bus faces -z; driver side is -x (US layout).
+const L = 13.6, W = 2.6, FLOOR = 1.45, ROOF = 3.45;
+const bus = new THREE.Group(); scene.add(bus);
+const paint = new THREE.MeshStandardMaterial({ color: '#f7f7f5', roughness: .55, metalness: .05 });
+const trim = new THREE.MeshStandardMaterial({ color: '#2b3442', roughness: .6 });
+const glass = new THREE.MeshPhysicalMaterial({ color: '#9fb7c9', roughness: .05, transmission: .0, transparent: true, opacity: .18, depthWrite: false });
+const floorMat = new THREE.MeshStandardMaterial({ color: '#c9c4b8', roughness: .9 });
+
+function box(w, h, d, mat, x, y, z, r = 0.04) {
+  const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, r), mat);
+  m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; bus.add(m); return m;
+}
+// lower body (skirt, luggage bays) and floor
+box(W, FLOOR - 0.35, L, paint, 0, 0.35 + (FLOOR - 0.35) / 2, 0, 0.18);
+box(W - 0.12, 0.06, L - 0.3, floorMat, 0, FLOOR + 0.03, 0, 0.02);
+// belt line below the windows, both sides
+for (const sx of [-1, 1]) {
+  box(0.08, 0.55, L, paint, sx * (W / 2 - 0.04), FLOOR + 0.3, 0, 0.03);
+  box(0.09, 0.07, L, trim, sx * (W / 2 - 0.04), FLOOR + 0.6, 0, 0.02);
+  // window glass + pillars
+  const gl = new THREE.Mesh(new THREE.PlaneGeometry(L - 0.6, ROOF - FLOOR - 0.7), glass);
+  gl.position.set(sx * (W / 2 - 0.03), FLOOR + 0.6 + (ROOF - FLOOR - 0.7) / 2 + 0.03, 0);
+  gl.rotation.y = sx * Math.PI / 2; bus.add(gl);
+  for (let z = -L / 2 + 0.6; z <= L / 2 - 0.3; z += 1.6) box(0.07, ROOF - FLOOR - 0.7, 0.09, trim, sx * (W / 2 - 0.04), FLOOR + 0.6 + (ROOF - FLOOR - 0.7) / 2, z, 0.02);
+  box(0.1, 0.1, L, paint, sx * (W / 2 - 0.05), ROOF - 0.05, 0, 0.03); // roof rail
+}
+// rear wall and front windshield
+box(W, ROOF - FLOOR, 0.1, paint, 0, FLOOR + (ROOF - FLOOR) / 2, L / 2 - 0.05, 0.04);
+const ws = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.1, ROOF - FLOOR - 0.2), glass);
+ws.position.set(0, FLOOR + (ROOF - FLOOR) / 2, -L / 2 + 0.02); bus.add(ws);
+box(W, 0.18, 0.12, trim, 0, ROOF - 0.05, -L / 2 + 0.06, 0.03);
+// roof (toggle)
+const roof = box(W, 0.16, L, paint, 0, ROOF + 0.05, 0, 0.08);
+roof.visible = false;
+// door, right front
+box(0.05, ROOF - 0.55, 1.0, trim, W / 2 + 0.01, (ROOF - 0.55) / 2 + 0.45, -L / 2 + 0.95, 0.02);
+// wheels: steer axle, drive axle, tag axle
+const tire = new THREE.MeshStandardMaterial({ color: '#23272e', roughness: .9 });
+const hub = new THREE.MeshStandardMaterial({ color: '#b9bec6', metalness: .6, roughness: .35 });
+for (const z of [-L / 2 + 2.0, L / 2 - 3.6, L / 2 - 2.35]) for (const sx of [-1, 1]) {
+  const t = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.52, 0.34, 32), tire);
+  t.rotation.z = Math.PI / 2; t.position.set(sx * (W / 2 - 0.12), 0.52, z); t.castShadow = true; bus.add(t);
+  const h = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.36, 24), hub);
+  h.rotation.z = Math.PI / 2; h.position.copy(t.position); bus.add(h);
+}
+// side labels (canvas sprites)
+function label(text, x, y, z, size = 0.55) {
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 128;
+  const g = cv.getContext('2d'); g.font = '700 54px ui-sans-serif, system-ui, sans-serif';
+  g.fillStyle = 'rgba(31,41,55,.78)'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 256, 64);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), depthTest: false, transparent: true }));
+  s.scale.set(size * 4, size, 1); s.position.set(x, y, z); s.renderOrder = 10; scene.add(s); return { s, g, cv };
+}
+const lblFront = label('FRONT', 0, 0.15, -L / 2 - 1.6, 0.7);
+const lblLeft = label('Driver side', -W / 2 - 2.2, 0.15, 0, 0.7);
+const lblRight = label('Door side', W / 2 + 2.2, 0.15, 0, 0.7);
+function setLabel(l, text) {
+  l.g.clearRect(0, 0, 512, 128); l.g.fillText(text, 256, 64); l.s.material.map.needsUpdate = true;
+}
+
+// seats
+const ROWS = 13, X = { A: -0.93, B: -0.43, C: 0.43, D: 0.93 };
+const rowZ = r => -L / 2 + 2.15 + (r - 1) * 0.86;
+const seatMeshes = [];
+function makeSeat(x, z, key) {
+  const g = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({ color: '#cfd4da', roughness: .7 });
+  const base = new THREE.Mesh(new RoundedBoxGeometry(0.46, 0.14, 0.48, 3, 0.05), mat);
+  base.position.set(0, FLOOR + 0.46, 0);
+  const back = new THREE.Mesh(new RoundedBoxGeometry(0.46, 0.72, 0.12, 3, 0.05), mat);
+  back.position.set(0, FLOOR + 0.86, 0.24); back.rotation.x = -0.12;
+  const leg = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.4, 0.06), trim);
+  leg.position.set(0, FLOOR + 0.2, 0);
+  for (const m of [base, back]) { m.castShadow = true; m.receiveShadow = true; m.userData.key = key; seatMeshes.push(m); }
+  g.add(base, back, leg); g.position.set(x, 0, z); bus.add(g);
+  return { group: g, mat };
+}
+const seats = {};
+for (let r = 1; r <= ROWS; r++) for (const s of ['A', 'B', 'C', 'D']) seats[`${r}${s}`] = makeSeat(X[s], rowZ(r), `${r}${s}`);
+seats.driver = makeSeat(-0.75, -L / 2 + 1.0, 'driver');
+// steering wheel
+const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.03, 12, 32), trim);
+wheel.position.set(-0.75, FLOOR + 0.95, -L / 2 + 0.55); wheel.rotation.x = -1.0; bus.add(wheel);
+
+// ---------- data + UI ----------
+let DATA;
+const legend = document.getElementById('legend'), ticks = document.getElementById('ticks');
+function renderLegend() {
+  const [lo, hi] = SCALE[state.metric];
+  legend.style.background = `linear-gradient(90deg, ${[0, .25, .5, .75, 1].map(t => colorFor(lo + t * (hi - lo))).join(',')})`;
+  ticks.innerHTML = [0, .25, .5, .75, 1].map(t => `<span>${pct(lo + t * (hi - lo))}${t === 1 ? '+' : ''}</span>`).join('');
+  document.getElementById('legend-lbl').textContent = state.metric === 'fatal' ? 'Share of passengers who died' : 'Share who died or were seriously hurt';
+}
+function cellsNow() {
+  const sc = DATA.scenarios[state.scenario];
+  return sc[state.view];
+}
+function apply() {
+  const sc = DATA.scenarios[state.scenario];
+  const view = sc[state.view];
+  const byKey = {};
+  for (const c of view.cells) byKey[`${c.row}${c.seat}`] = c;
+  const key = state.metric === 'fatal' ? 'fatal' : 'ksi_rate';
+  for (let r = 1; r <= ROWS; r++) for (const s of ['A', 'B', 'C', 'D']) {
+    const c = byKey[`${r}${s}`], seat = seats[`${r}${s}`];
+    seat.cell = c;
+    seat.mat.color.set(c && c.n > 0 ? colorFor(c[key]) : '#dfe2e6');
+    seat.mat.opacity = c && c.n > 0 ? 1 : 0.6; seat.mat.transparent = !(c && c.n > 0);
+  }
+  const z = sc.zones, dv = state.metric === 'fatal' ? z.driver.fatal : z.driver.ksi;
+  seats.driver.cell = { driver: true, n: z.driver.n, rate: dv };
+  seats.driver.mat.color.set(z.driver.n ? colorFor(dv) : '#dfe2e6');
+  // zone bars
+  const zk = state.metric === 'fatal' ? 'fatal' : 'ksi', hi = SCALE[state.metric][1];
+  document.getElementById('zones').innerHTML = ['front', 'middle', 'rear', 'driver'].map(k => {
+    const v = z[k][zk], name = k === 'driver' ? 'Driver' : k[0].toUpperCase() + k.slice(1) + ' ⅓';
+    return `<div class="zrow"><span>${name}</span><div class="ztrack"><div class="zfill" style="width:${Math.min(100, (v || 0) / hi * 100)}%;background:${colorFor(v || 0)}"></div></div><span class="v">${pct(v)} <span class="n">n=${z[k].n}</span></span></div>`;
+  }).join('');
+  const aligned = state.view === 'aligned';
+  if (aligned && view.n === 0) {
+    document.getElementById('count').textContent = 'No crashes of this type had a struck side (rear-end crashes hit the back), so the aligned view is empty.';
+  } else {
+    document.getElementById('count').textContent = `${view.n.toLocaleString()} passengers on ${view.n_crashes} buses${aligned ? ' with a clear struck side' : ''}.`;
+  }
+  setLabel(lblLeft, aligned ? 'Struck side' : 'Driver side');
+  setLabel(lblRight, aligned ? 'Far side' : 'Door side');
+  renderLegend();
+}
+function describe(seat) {
+  const c = seat.cell;
+  if (!c) return '';
+  if (c.driver) return `<b>Driver's seat</b><br>${c.n} drivers · ${pct(c.rate)} ${state.metric === 'fatal' ? 'died' : 'died or were seriously hurt'}`;
+  const r = c.row, s = c.seat;
+  const sideName = state.view === 'aligned' ? (s === 'A' || s === 'B' ? 'struck side' : 'far side') : (s === 'A' || s === 'B' ? 'driver side' : 'door side');
+  if (!c.n) return `<b>Row ${r}, seat ${s}</b> (${SEAT_NAME[s]}, ${sideName})<br>No passengers recorded here in this view.`;
+  const f = state.metric === 'fatal';
+  const raw = f ? c.fatal_raw : c.ksi_raw, ci = f ? c.fatal_ci : c.ksi_ci, sm = f ? c.fatal : c.ksi_rate;
+  const k = f ? c.deaths : c.ksi, n = f ? c.n : c.n_ksi;
+  const fmt = x => (Math.round(x * 10) / 10).toString();
+  return `<b>Row ${r}, seat ${s}</b> (${SEAT_NAME[s]}, ${sideName})<br>` +
+    `${fmt(k)} of ${fmt(n)} passengers ${f ? 'died' : 'died or were seriously hurt'} (${pct(raw)}; 95% CI ${pct(ci[0])}–${pct(ci[1])})<br>` +
+    `<span style="opacity:.75">Map color uses the smoothed rate: ${pct(sm, 1)}</span>`;
+}
+
+function bindSeg(id, prop) {
+  document.getElementById(id).addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    for (const x of e.currentTarget.querySelectorAll('button')) x.classList.toggle('on', x === b);
+    state[prop] = b.dataset.v; apply();
+    if (pinned) document.getElementById('info').innerHTML = describe(pinned);
+  });
+}
+bindSeg('metric', 'metric'); bindSeg('scenario', 'scenario'); bindSeg('view', 'view');
+
+// cameras
+const target = new THREE.Vector3(0, FLOOR + 0.4, 0);
+const CAMS = { three: [10, 13.5, -12.5], top: [0.6, 26, 0.01], side: [22, 5, 0.01] };
+let camGoal = null;
+function setCam(k) { camGoal = new THREE.Vector3(...CAMS[k]); controls.enableDamping = false; }
+camera.position.set(...CAMS.three); controls.target.copy(target);
+document.querySelectorAll('[data-cam]').forEach(b => b.addEventListener('click', () => setCam(b.dataset.cam)));
+const roofBtn = document.getElementById('roof');
+roofBtn.addEventListener('click', () => { roof.visible = !roof.visible; roofBtn.classList.toggle('on', roof.visible); roofBtn.textContent = roof.visible ? 'Hide roof' : 'Show roof'; });
+controls.addEventListener('start', () => { camGoal = null; });
+
+// hover / tap
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(), tip = document.getElementById('tip');
+let hovered = null, pinned = null;
+function pick(ev) {
+  const r = canvas.getBoundingClientRect();
+  mouse.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(mouse, camera);
+  const hit = ray.intersectObjects(seatMeshes, false)[0];
+  return hit ? seats[hit.object.userData.key] : null;
+}
+function highlight(seat, on) { if (seat) seat.group.scale.setScalar(on ? 1.12 : 1); }
+canvas.addEventListener('pointermove', ev => {
+  if (!DATA) return;
+  const s = pick(ev);
+  if (s !== hovered) { if (hovered !== pinned) highlight(hovered, false); hovered = s; highlight(s, true); }
+  if (s && ev.pointerType === 'mouse') {
+    tip.innerHTML = describe(s); tip.style.opacity = 1;
+    const x = Math.min(innerWidth - 270, ev.clientX + 14), y = Math.min(innerHeight - 90, ev.clientY + 14);
+    tip.style.left = x + 'px'; tip.style.top = y + 'px'; canvas.style.cursor = 'pointer';
+  } else { tip.style.opacity = 0; canvas.style.cursor = 'grab'; }
+});
+canvas.addEventListener('pointerleave', () => { tip.style.opacity = 0; if (hovered !== pinned) highlight(hovered, false); hovered = null; });
+let downAt = null;
+canvas.addEventListener('pointerdown', ev => { downAt = [ev.clientX, ev.clientY]; });
+canvas.addEventListener('pointerup', ev => {
+  if (!DATA || !downAt || Math.hypot(ev.clientX - downAt[0], ev.clientY - downAt[1]) > 6) return;
+  const s = pick(ev);
+  highlight(pinned, false); pinned = s; highlight(s, true);
+  document.getElementById('info').innerHTML = s ? describe(s) : 'Hover or tap a seat to see how many passengers sat there and what happened to them.';
+});
+
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  // keep the bus framed on narrow screens, and centered in the space right of the panel on wide ones
+  camera.fov = w < 720 ? 52 : 38;
+  const panelW = w >= 720 ? document.getElementById('panel').offsetWidth + 16 : 0;
+  if (panelW) camera.setViewOffset(w, h, -panelW / 2, 0, w, h); else camera.clearViewOffset();
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+(function loop() {
+  requestAnimationFrame(loop);
+  if (camGoal) { camera.position.lerp(camGoal, 0.1); if (camera.position.distanceTo(camGoal) < 0.03) { camera.position.copy(camGoal); camGoal = null; controls.enableDamping = true; } }
+  controls.update(); renderer.render(scene, camera);
+})();
+
+fetch('/bus-safety/data.json').then(r => r.json()).then(d => {
+  DATA = d; document.getElementById('loading').remove(); apply();
+}).catch(() => { document.getElementById('loading').textContent = 'Could not load the crash data.'; });
+</script>
+</body>
+</html>

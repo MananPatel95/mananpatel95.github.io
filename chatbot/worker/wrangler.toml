@@ -1,0 +1,23 @@
+# Config for the Cloudflare Worker. `npx wrangler deploy` reads this file.
+name = "manan-chatbot"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+# Lets the code `import knowledge from "./knowledge.md"` as a plain string.
+[[rules]]
+type = "Text"
+globs = ["**/*.md"]
+fallthrough = true
+
+# Gives the code `env.AI`, Cloudflare's hosted models (free daily quota).
+[ai]
+binding = "AI"
+
+# Gives the code `env.RATE_LIMITER`: 10 requests per 60s per key (visitor IP).
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60

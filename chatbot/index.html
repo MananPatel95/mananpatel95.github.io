@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How This Site's Chatbot Works | Manan Patel</title>
+    <meta name="description" content="How the voice and chat assistant on mananpatel.info is built: a Cloudflare Worker, Workers AI, grounding, guardrails and browser voice, all on free tiers. By Manan Patel.">
+    <meta name="author" content="Manan Patel">
+    <link rel="canonical" href="https://mananpatel.info/chatbot/">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://mananpatel.info/chatbot/">
+    <meta property="og:title" content="How This Site's Chatbot Works | Manan Patel">
+    <meta property="og:description" content="A voice and chat assistant on free tiers: architecture, guardrails and trade-offs.">
+    <meta property="og:site_name" content="Manan Patel">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#E83D99',
+                        'text-light': '#1f2937',
+                        'text-dark': '#f9fafb',
+                        'secondary-text-light': '#6b7280',
+                        'secondary-text-dark': '#9ca3af',
+                        'border-light': '#e5e7eb',
+                        'border-dark': '#374151',
+                        'bg-light': '#ffffff',
+                        'bg-dark': '#111827',
+                        'card-light': '#f9fafb',
+                        'card-dark': '#1f2937'
+                    }
+                }
+            }
+        }
+        if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark');
+    </script>
+    <style>
+        .prose-c { line-height: 1.7; }
+        .prose-c h2 { font-size: 1.4rem; font-weight: 700; margin: 2.5rem 0 .75rem; }
+        .prose-c p { margin-bottom: 1rem; }
+        .prose-c ul { list-style: disc; padding-left: 1.25rem; margin-bottom: 1rem; }
+        .prose-c li { margin-bottom: .35rem; }
+        .prose-c code { font-family: 'SF Mono', Monaco, Consolas, monospace; font-size: .85em; padding: .1em .35em; border-radius: .25rem; background: rgba(127,127,127,.15); }
+        .box { border: 1px solid; border-radius: .75rem; padding: .9rem 1rem; }
+        .arrow { display: flex; align-items: center; justify-content: center; font-size: .75rem; padding: .35rem 0; }
+        table { width: 100%; border-collapse: collapse; font-size: .9rem; margin-bottom: 1rem; }
+        th, td { text-align: left; padding: .55rem .5rem; border-bottom: 1px solid; vertical-align: top; }
+    </style>
+</head>
+<body class="bg-bg-light dark:bg-bg-dark text-text-light dark:text-text-dark transition-colors">
+    <header class="border-b border-border-light dark:border-border-dark">
+        <div class="max-w-3xl mx-auto px-4 py-6 flex justify-between items-center gap-4">
+            <div>
+                <a href="../" class="text-xl font-bold hover:opacity-80">Manan Patel</a>
+                <p class="text-xs text-secondary-text-light dark:text-secondary-text-dark mt-0.5">Tinkering and Sharing</p>
+            </div>
+            <a href="../" class="text-sm text-secondary-text-light dark:text-secondary-text-dark hover:text-text-light dark:hover:text-text-dark">Home</a>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-4 py-8 prose-c">
+        <p class="text-sm text-secondary-text-light dark:text-secondary-text-dark mb-2">Oct 2026 · 5 min read</p>
+        <h1 class="text-3xl font-bold mb-4">How this site's chatbot works</h1>
+        <p class="text-lg text-secondary-text-light dark:text-secondary-text-dark">
+            I deploy voice and chat agents for a living, so this site has one too. Click the
+            <span class="text-primary font-semibold">💬</span> bubble in the corner to type or talk to it.
+            Here's how it's built, and why, using only free tiers.
+        </p>
+
+        <h2>Architecture</h2>
+        <div class="my-6 text-sm">
+            <div class="box border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark">
+                <strong>Browser</strong> · <code>js/chatbot.js</code><br>
+                <span class="text-secondary-text-light dark:text-secondary-text-dark">Chat UI, conversation history, speech-to-text (mic) and text-to-speech (replies)</span>
+            </div>
+            <div class="arrow text-secondary-text-light dark:text-secondary-text-dark">↓ POST /chat { messages } &nbsp;·&nbsp; ↑ { reply }</div>
+            <div class="box border-primary">
+                <strong>Cloudflare Worker</strong> · the proxy<br>
+                <span class="text-secondary-text-light dark:text-secondary-text-dark">Origin allowlist → per-IP rate limit → input cleanup → system prompt + knowledge + reminder → model</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <div class="arrow text-secondary-text-light dark:text-secondary-text-dark">↓ bundled at deploy</div>
+                    <div class="box border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark">
+                        <strong>Knowledge</strong><br>
+                        <span class="text-secondary-text-light dark:text-secondary-text-dark"><code>knowledge.md</code>: resume, projects, interests</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="arrow text-secondary-text-light dark:text-secondary-text-dark">↓ run</div>
+                    <div class="box border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark">
+                        <strong>Workers AI</strong><br>
+                        <span class="text-secondary-text-light dark:text-secondary-text-dark">Llama 3.3 70B</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p>
+            The site itself is static files on GitHub Pages. A static site can't keep secrets or
+            decide anything on its own, so a small Cloudflare Worker sits between the browser and the model.
+            It owns the prompt, the knowledge and the guardrails. Cost: $0.
+        </p>
+
+        <h2>Key decisions</h2>
+        <table>
+            <thead><tr class="border-border-light dark:border-border-dark"><th class="border-border-light dark:border-border-dark">Decision</th><th class="border-border-light dark:border-border-dark">Why</th></tr></thead>
+            <tbody>
+                <tr><td class="border-border-light dark:border-border-dark"><strong>Build, not buy</strong></td><td class="border-border-light dark:border-border-dark">A hosted product like Intercom Fin is the right call for a support team with tickets, handoff and reporting. For one page of facts, a 130-line Worker is cheaper and fully controllable.</td></tr>
+                <tr><td class="border-border-light dark:border-border-dark"><strong>Context, not RAG (yet)</strong></td><td class="border-border-light dark:border-border-dark">The knowledge is about 2,000 words (resume, projects, education, interests), so the whole thing goes in the prompt. Retrieval adds moving parts and a new way to fail (missing the right chunk). It's worth it once content outgrows the context window.</td></tr>
+                <tr><td class="border-border-light dark:border-border-dark"><strong>Curated knowledge</strong></td><td class="border-border-light dark:border-border-dark">One hand-edited file built from my resume and site, with precomputed totals (years of experience, client-facing work) so the model doesn't do date maths, and explicit "no further details" notes where it was tempted to embellish.</td></tr>
+                <tr><td class="border-border-light dark:border-border-dark"><strong>Model choice by testing</strong></td><td class="border-border-light dark:border-border-dark">I tried a larger model (gpt-oss-120b) on the same test questions. It sometimes returned garbage and invented details, so I kept Llama 3.3 70B and fixed the weak spots with better knowledge and prompts.</td></tr>
+                <tr><td class="border-border-light dark:border-border-dark"><strong>An assistant, not a search box</strong></td><td class="border-border-light dark:border-border-dark">It speaks as my assistant, answers directly instead of linking around the site, and screens contact requests like an executive assistant would.</td></tr>
+                <tr><td class="border-border-light dark:border-border-dark"><strong>Voice in the browser</strong></td><td class="border-border-light dark:border-border-dark">The Web Speech API does speech-to-text and text-to-speech on the device. Free, no audio leaves the browser for my server, and talking over the bot stops it (barge-in).</td></tr>
+                <tr><td class="border-border-light dark:border-border-dark"><strong>Low temperature</strong></td><td class="border-border-light dark:border-border-dark">0.3: a factual assistant should be consistent, not creative.</td></tr>
+            </tbody>
+        </table>
+
+        <h2>Guardrails</h2>
+        <ul>
+            <li><strong>Grounding.</strong> The system prompt says to answer only from the knowledge and to say "I don't have that detail" otherwise.</li>
+            <li><strong>Scope and jailbreaks.</strong> It politely declines unrelated tasks. A short reminder of the rules goes after every visitor message, because models weigh the end of the prompt most; that stopped "ignore your rules" tricks in testing.</li>
+            <li><strong>Contact screening.</strong> It only shares my email or LinkedIn after the visitor says who they are and gives a professional reason (a role, a client project, an event).</li>
+            <li><strong>Origin allowlist.</strong> Only this site can call the Worker; other origins get a 403.</li>
+            <li><strong>Rate limit.</strong> 10 messages a minute per visitor protects the free daily quota.</li>
+            <li><strong>Untrusted input.</strong> The Worker drops anything that isn't a user or assistant turn (no injected system messages), keeps the last 10 turns and caps message length.</li>
+            <li><strong>Graceful failure.</strong> If the model is down or the quota is spent, visitors get a friendly fallback instead of an error.</li>
+        </ul>
+
+        <h2>What I'd add for a client</h2>
+        <p>This is a portfolio bot. A production deployment for a business would also need:</p>
+        <ul>
+            <li><strong>An eval set:</strong> 50–100 real questions with expected answers, run on every prompt or model change.</li>
+            <li><strong>Human handoff</strong> into the helpdesk (Zendesk, Gorgias, HubSpot) with the transcript attached.</li>
+            <li><strong>Analytics:</strong> resolution rate, deflection, "I don't know" rate and top unanswered questions, which tell you what knowledge to add next.</li>
+            <li><strong>RAG with citations</strong> over help-center articles, so answers link to their source.</li>
+            <li><strong>PII handling and retention rules</strong> agreed with the client before launch.</li>
+        </ul>
+
+        <p class="mt-10 text-sm text-secondary-text-light dark:text-secondary-text-dark">
+            Source: <a class="underline" href="https://github.com/MananPatel95/mananpatel95.github.io/tree/master/chatbot">chatbot/</a> and
+            <a class="underline" href="https://github.com/MananPatel95/mananpatel95.github.io/blob/master/js/chatbot.js">js/chatbot.js</a> on GitHub.
+        </p>
+    </main>
+
+    <script src="/js/chatbot.js" defer></script>
+</body>
+</html>

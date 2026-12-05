@@ -1,6 +1,61 @@
 {
   "posts": [
     {
+      "id": "hobbies",
+      "title": "hobbies",
+      "description": "a running list of hobbies new and old to come back to when i'm lacking the spark.",
+      "date": "2026-12-05",
+      "category": "Personal",
+      "tags": ["Personal", "Hobbies"],
+      "readTime": "1 min read",
+      "featured": false,
+      "file": "blog/hobbies.html"
+    },
+    {
+      "id": "factory-farming-end-to-end",
+      "title": "How does factory farming actually work?",
+      "description": "How a $4.99 rotisserie chicken gets made: feed, genetics, contract barns and the tournament, manure lagoons, feedlots, packing plants and the few companies that own the bottleneck. With a clickable miniature and a quiz.",
+      "date": "2026-12-01",
+      "category": "Data",
+      "tags": ["Data", "Food", "Agriculture", "Supply chains"],
+      "readTime": "12 min read",
+      "featured": false,
+      "file": "blog/factory-farming-end-to-end.html"
+    },
+    {
+      "id": "safest-seat-on-a-bus",
+      "title": "What's the safest seat on a bus?",
+      "description": "I hand-coded the seating charts from 38 NTSB bus crash investigations and added 30 years of US and UK crash data. The middle third of the bus is safest; window vs aisle makes no difference. With a 3D seat heat map.",
+      "date": "2026-11-30",
+      "category": "Data",
+      "tags": ["Data", "Transportation", "Safety", "Statistics"],
+      "readTime": "11 min read",
+      "featured": false,
+      "file": "blog/safest-seat-on-a-bus.html"
+    },
+    {
+      "id": "maybliss-support-agent",
+      "title": "Building a support chat agent for Maybliss: what broke when it started calling Shopify, Gorgias and HubSpot",
+      "description": "Two weeks to launch, about 200 chats a week, around 50% resolved without a person. The order lookups and unapproved discount codes that broke along the way, and what I changed.",
+      "date": "2026-11-22",
+      "category": "AI / ML",
+      "tags": ["AI", "AI agents", "Customer support", "Shopify"],
+      "readTime": "6 min read",
+      "featured": false,
+      "file": "blog/maybliss-support-agent.html"
+    },
+    {
+      "id": "data-center-buildout",
+      "title": "What's actually inside a data center buildout?",
+      "description": "What $700B+ of AI capex actually buys: land, power, backup, a big box, chips, cooling and fiber, plus the cycle risk underneath. With a clickable miniature and a quiz.",
+      "date": "2026-11-17",
+      "category": "AI / ML",
+      "tags": ["AI", "Infrastructure", "Investing"],
+      "readTime": "14 min read",
+      "featured": false,
+      "file": "blog/data-center-buildout.html"
+    },
+    {
       "id": "autonomy-city-how-machines-see",
       "title": "Autonomy City: learning how self-driving cars see",
       "description": "I built a browser city sim to learn what Tesla-, Waymo-, and Waabi-style self-driving stacks see, how they plan, and how the data engine behind them works.",

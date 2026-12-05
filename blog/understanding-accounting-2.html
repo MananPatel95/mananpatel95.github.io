@@ -101,6 +101,7 @@
         .series a { color: #2563eb; }
         .dark .series a { color: #60a5fa; }
     </style>
+    <link rel="stylesheet" href="../css/post.css">
 </head>
 <body class="bg-bg-light dark:bg-bg-dark text-text-light dark:text-text-dark transition-colors">
     <div class="min-h-screen">
@@ -138,24 +139,24 @@
                 </div>
                 <h1 class="text-3xl font-bold text-text-light dark:text-text-dark mb-4">Understanding Accounting 2 - Assets, liabilities, and equity</h1>
                 <p class="text-lg text-secondary-text-light dark:text-secondary-text-dark">
-                    Assets, liabilities, and equity. The equation that every recorded transaction keeps in balance, and the reason a bond is a claim, not a chapter of startup folklore.
+                    Assets, liabilities, and equity. The equation that every recorded transaction keeps in balance, and why a bond is a claim on the company like any other loan.
                 </p>
             </header>
 
             <div class="blog-content prose prose-lg max-w-none">
                 <p class="series">Series: <a href="understanding-accounting-1.html">1. Language and disclosure</a> · 2. The equation · <a href="understanding-accounting-3.html">3. The statements</a></p>
-                <p>The equation is assets = liabilities + equity. Every recorded event keeps it in balance. This note is how to classify what is on each side, why the split matters, and what fails the test even though it looks real. Debit and credit. Current and non-current. Debt versus equity. A bond, measured at present value and amortized until maturity.</p>
+                <p>The equation is assets = liabilities + equity. Every recorded event keeps it in balance. This note is about how to classify what goes on each side, why the split matters, and the things that look like they belong but don't. It covers debits and credits, current versus non-current, debt versus equity, and how a bond is measured at present value and amortized until it matures.</p>
 
                 <h2>The equation is a claim identity</h2>
-                <p>Every resource is claimed by someone. There is no leftover pile called "the company's own money." If outsiders have a claim against those resources, it is a liability. Whatever remains is equity. Owners own the residual, not the trucks.</p>
+                <p>Every resource is claimed by someone. There is no leftover pile called "the company's own money." If outsiders have a claim against those resources, it is a liability. Whatever remains is equity. The owners have a claim on what's left over, which isn't the same as owning the trucks.</p>
                 <pre class="entry">Assets  =  Liabilities  +  Equity</pre>
                 <p>Rearrange it as needed:</p>
                 <pre class="entry">Assets − Liabilities  =  Equity
 Assets − Equity       =  Liabilities</pre>
-                <p>The first is the net assets identity. Equity is not a pile of cash—it is what remains after all outsider claims. The second: if you know resources and the residual, you know the claims.</p>
-                <p>The equation is an identity, not a target. Double entry makes it true after every entry. A book that does not balance is not "almost right"—an entry is missing or an amount was typed once. Find it before interpreting ratios.</p>
-                <p><strong>First mistake:</strong> Treating equity as "what the company is worth." Book equity is the residual under a named measurement. Land bought for $1M ten years ago sits at $1M (historical cost). The market values the firm at $8M. Both are correct. They answer different questions.</p>
-                <p><strong>Second mistake:</strong> Treating bank balance as equity. Cash is an asset. The claim on it might be a lender's, a customer's (deferred revenue), or the owners'. Read the right-hand side before you spend the left.</p>
+                <p>The first is the net assets identity. Equity isn't a pile of cash. It's what remains after all outsider claims. The second: if you know resources and the residual, you know the claims.</p>
+                <p>The equation always holds, because double entry makes it true after every entry. A book that does not balance is not "almost right": an entry is missing or an amount was typed once. Find it before interpreting ratios.</p>
+                <p><strong>First mistake:</strong> Treating equity as "what the company is worth." Book equity is the residual under a named measurement. Land bought for $1M ten years ago sits at $1M (historical cost). The market values the firm at $8M. Both numbers are correct, because they answer different questions.</p>
+                <p><strong>Second mistake:</strong> Treating bank balance as equity. Cash is an asset. The claim on it might be a lender's, a customer's (deferred revenue), or the owners'. So it's worth checking who has a claim on the cash before treating it as yours.</p>
 
                 <h2>Debit and credit are sides, not verdicts</h2>
                 <p>The ledger has a left side and a right side. Debit is left. Credit is right. Which side increases an account depends on where the account sits in the equation.</p>
@@ -278,14 +279,14 @@ Assets − Equity       =  Liabilities</pre>
                     </tbody>
                 </table>
                 </div>
-                <p>Impairment is the admission that the asset will not recover its carrying amount. For PPE and finite-lived intangibles, IFRS compares carrying amount to recoverable amount, the higher of value in use and fair value less costs of disposal, and can reverse a later recovery (not for goodwill). US GAAP uses a two-step idea for long-lived assets to be held and used: first an recoverability test on undiscounted cash flows, then a write-down to fair value if that test fails. A reversal is generally prohibited. The same factory can be unimpaired under US GAAP, because undiscounted cash flows still cover the book, and impaired under IFRS, because the discounted value in use does not. Measurement is a choice the framework already made.</p>
+                <p>Impairment is the admission that the asset will not recover its carrying amount. For PPE and finite-lived intangibles, IFRS compares carrying amount to recoverable amount, the higher of value in use and fair value less costs of disposal, and can reverse a later recovery (not for goodwill). US GAAP uses a two-step idea for long-lived assets to be held and used: first an recoverability test on undiscounted cash flows, then a write-down to fair value if that test fails. A reversal is generally prohibited. The same factory can be unimpaired under US GAAP, because undiscounted cash flows still cover the book, and impaired under IFRS, because the discounted value in use does not. That choice of measurement was made by the framework, not by the company.</p>
 
                 <h2>A liability is a present obligation you cannot avoid</h2>
                 <p>A liability is a present obligation to transfer an economic resource from a past event. An obligation is a duty the entity has no practical ability to avoid.</p>
                 <p>Three requirements (all three must exist):</p>
                 <ol>
                     <li><strong>Present obligation.</strong> It exists now. A board plan to buy a machine next year is not an obligation. A signed purchase you can cancel without penalty is not one either. A constructive obligation can exist without a contract if past practice has created a valid expectation in the counterparty that the entity will pay. Warranties and restructuring announcements fail or pass on that test, not on whether a lawyer drafted a note.</li>
-                    <li><strong>Transfer of a resource.</strong> Cash, goods, services, or another asset. An obligation to issue a fixed number of your own shares is often equity, not a liability, because your own shares are not an asset of the entity. An obligation to issue a variable number of shares worth a fixed dollar amount is often a liability, because the economic substance is "we owe $X," settled in paper. The word "shares" on the term sheet does not decide the classification. The variability does.</li>
+                    <li><strong>Transfer of a resource.</strong> Cash, goods, services, or another asset. An obligation to issue a fixed number of your own shares is often equity, not a liability, because your own shares are not an asset of the entity. An obligation to issue a variable number of shares worth a fixed dollar amount is often a liability, because the economic substance is "we owe $X," settled in paper. The word "shares" on the term sheet doesn't decide the classification. Whether the number of shares varies does.</li>
                     <li><strong>Past event.</strong> The obligating event has already happened. Goods were received. Work was done. A law was broken. A customer paid you in advance, and you now owe the performance. The December customer deposit of $20,000 is this last case.</li>
                 </ol>
                 <p>A provision is a liability of uncertain timing or amount. Recognize it when the obligation is present, an outflow is probable, and the amount can be estimated reliably. Probable is not the same bar in the two books. IFRS recognizes a provision when an outflow is more likely than not. US GAAP recognizes a loss contingency when the loss is probable, meaning likely, and the amount can be estimated. The same lawsuit can be a liability under IFRS and only a paragraph in the notes under US GAAP. A contingent liability that fails recognition still has to be disclosed unless the outflow is remote. Equity investors who only read the totals miss the case that is sitting in the notes.</p>
@@ -293,11 +294,11 @@ Assets − Equity       =  Liabilities</pre>
 
                 <h3>Current versus non-current claims</h3>
                 <p>A liability is current when you expect to settle it in the operating cycle, you hold it for trading, it is due within twelve months, or you do not have the right at the reporting date to defer settlement for at least twelve months. The last test is the one that changes the classification of a long-term loan.</p>
-                <p>A five-year loan with a remaining life of six months is current, even if you intend to refinance it, unless at the reporting date you already have a right to refinance or to roll it for at least twelve months. IFRS looks at rights existing at the reporting date. A refinance completed after the reporting date, before the statements are issued, does not turn the loan non-current under IFRS. US GAAP can treat a post-balance-sheet refinance as evidence that the loan is non-current if the refinance is completed before issuance. Same loan, same January refinance, two classifications. The current ratio moves. The cash does not.</p>
+                <p>A five-year loan with a remaining life of six months is current, even if you intend to refinance it, unless at the reporting date you already have a right to refinance or to roll it for at least twelve months. IFRS looks at rights existing at the reporting date. A refinance completed after the reporting date, before the statements are issued, does not turn the loan non-current under IFRS. US GAAP can treat a post-balance-sheet refinance as evidence that the loan is non-current if the refinance is completed before issuance. So the same loan and the same January refinance can be classified two different ways, which moves the current ratio without moving any cash.</p>
                 <p>Covenant breaches do the same damage. If a long-term facility becomes callable because you missed a ratio, the whole facility is current unless you have obtained a waiver that gives you the right to defer for twelve months, and that waiver exists at the date the standard requires. Do not classify a breached loan as non-current because "the bank likes us."</p>
 
                 <h2>Equity is the residual claim</h2>
-                <p>Equity is Assets minus Liabilities. That is the definition. Everything else is a subdivision of the residual for users who want to know how the residual got there and who owns it.</p>
+                <p>Equity is assets minus liabilities, and that's the whole definition. Everything else is a subdivision of the residual for users who want to know how the residual got there and who owns it.</p>
                 <div class="table-wrap">
                 <table>
                     <thead>
@@ -466,12 +467,12 @@ Assets − Equity       =  Liabilities</pre>
                 </table>
                 </div>
                 <p>Cash did not move, net, across December. 50,000 in, 50,000 out, 20,000 back. Profit is 85,000. Net assets rose by 85,000, from 50,000 to 135,000. That rise is the receivable, the remaining prepaid, and the two new claims. Equity rose because revenue exceeded expenses, not because the bank account grew. A current ratio of 161 / 26 looks comfortable. Eleven thousand of that numerator is insurance, not cash, and 100,000 of it has not been collected. The equation is balanced. Liquidity is a different question, and the cash flow statement is where it shows up.</p>
-                <p>Prepaid insurance of 11,000 is current if the remaining eleven months all fall inside the next year, which they do. If the policy had been three years, you would split the prepaid: the next twelve months current, the rest non-current. The whole prepaid does not go in current just because it is not a building. The calendar, not the name, decides.</p>
+                <p>Prepaid insurance of 11,000 is current if the remaining eleven months all fall inside the next year, which they do. If the policy had been three years, you would split the prepaid: the next twelve months current, the rest non-current. The whole prepaid doesn't go in current just because it isn't a building. What decides it is when the coverage gets used up.</p>
 
                 <h2>Debt is a liability with a contract</h2>
-                <p>Debt is not a fourth element. It is a liability whose terms usually include a principal, a cost of borrowing, and a maturity. Bank loans, notes, bonds, commercial paper, and most convertible notes sit here. Trade payables are liabilities and are not what people mean by debt. Deferred revenue is a liability and is not debt. When a credit agreement defines Debt with a capital D, read the definition. It often includes leases and sometimes excludes revolving amounts you have not drawn. The accounting total and the covenant total are cousins, not twins.</p>
+                <p>Debt is not a fourth element. It is a liability whose terms usually include a principal, a cost of borrowing, and a maturity. Bank loans, notes, bonds, commercial paper, and most convertible notes sit here. Trade payables are liabilities and are not what people mean by debt. Deferred revenue is a liability and is not debt. When a credit agreement defines Debt with a capital D, read the definition. It often includes leases and sometimes excludes revolving amounts you haven't drawn, so the accounting total and the covenant total are related but usually not the same number.</p>
                 <p>Interest is the cost of having the claim outstanding. Under the effective-interest method, interest expense for a period is the carrying amount at the start of the period times the market yield at issuance. The cash coupon can be higher or lower. The difference amortizes the premium or the discount. Cash-basis "interest I paid" is not the expense. Expense the coupon and ignore the amortization, and you report the wrong profit every year of the bond's life, and the wrong liability on every balance sheet after issuance.</p>
-                <p>Secured debt has a specific claim on identified assets. Unsecured debt has a general claim. Subordinated debt stands behind senior debt in a liquidation. None of that changes the fact that all of them are liabilities. It changes the recovery a particular lender should expect, and it belongs in the notes and in the debt agreement. Priority is not classification.</p>
+                <p>Secured debt has a specific claim on identified assets. Unsecured debt has a general claim. Subordinated debt stands behind senior debt in a liquidation. None of that changes the fact that all of them are liabilities. It changes the recovery a particular lender should expect, and it belongs in the notes and in the debt agreement, but it doesn't change which element the debt is.</p>
 
                 <h2>A bond is a packaged debt claim</h2>
                 <p>A bond is a transferable package of the same claim. The indenture sets the face amount, the coupon, the payment dates, the maturity, the covenants, and any call or conversion features. The issuer writes the coupon. The market writes the yield. Those two rates are equal only by accident, on the day the bond is priced at par.</p>
@@ -545,7 +546,7 @@ Credit Cash                            100,000</pre>
                 <p>Zero-coupon bonds are the discount case with a coupon of zero. The entire return is amortization. Deep-discount munis and stripped Treasuries are this idea in the market. The accounting is the same effective-interest engine.</p>
 
                 <h2>Debt versus equity is a claim test</h2>
-                <p>Put the two residual questions next to each other. A liability answers "what must we transfer, and can we avoid it?" Equity answers "what is left?" Hybrid paper tries to look like one and behave like the other. The framework does not care what the bankers called the round.</p>
+                <p>Put the two residual questions next to each other. A liability answers "what must we transfer, and can we avoid it?" Equity answers "what is left?" Hybrid instruments often look like one and behave like the other, and the framework goes by how they behave, whatever the bankers called the round.</p>
                 <div class="table-wrap">
                 <table>
                     <thead>
@@ -593,8 +594,8 @@ Credit Cash                            100,000</pre>
                 <p>A SAFE, a convertible note, and a priced preferred share can land in three different places on the right-hand side. Run the liability test before you name the account. Once the claim is a liability or equity, the cash flow line is the financing section, or a non-cash disclosure if no cash moved.</p>
 
                 <h2>What to hold</h2>
-                <p>Assets: present resources you control. Liabilities: obligations you cannot avoid. Equity: the residual. Debt is a liability. Bonds are contracts, measured at present value, kept at amortized cost unless fair-value applies. Debits and credits move the piles. Not moral language.</p>
-                <p>The December firm: $161K assets, $26K liabilities, $135K equity. $85K profit. $0 cash change. The balance sheet is the identity at a date. Income statement is the change from operations. Cash flow is the cash line change. Seed, Series A, IPO are transactions. Not a fourth kind of accounting.</p>
+                <p>Assets: present resources you control. Liabilities: obligations you cannot avoid. Equity: the residual. Debt is a liability. Bonds are contracts, measured at present value, kept at amortized cost unless fair-value applies. Debits and credits are just the two sides that move them, not good and bad.</p>
+                <p>The December firm: $161K assets, $26K liabilities, $135K equity. $85K profit. $0 cash change. The balance sheet is the identity at a date. Income statement is the change from operations. Cash flow is the cash line change. Seed, Series A and an IPO are transactions recorded with the same rules, which the next note walks through.</p>
                 <p class="series"><a href="understanding-accounting-1.html">← Language and disclosure</a> · <a href="understanding-accounting-3.html">The statements →</a></p>
             </div>
 

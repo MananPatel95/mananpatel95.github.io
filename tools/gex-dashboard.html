@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GEX Dashboard | Gamma exposure by ticker</title>
-    <meta name="description" content="Watchlist of gamma exposure with a strike-by-strike column view. Refresh delayed CBOE data, then open a ticker for call and put walls and net gamma by strike.">
+    <meta name="description" content="Watchlist of gamma exposure with a strike-by-strike column view. Refresh delayed Nasdaq option chains, then open a ticker for call and put walls and net gamma by strike.">
     <meta name="author" content="Manan Patel">
     <meta name="robots" content="index, follow">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mananpatel.info/tools/gex-dashboard.html">
     <meta property="og:title" content="GEX Dashboard">
-    <meta property="og:description" content="Gamma exposure, call and put walls, and a strike-by-strike column view. Delayed CBOE data.">
+    <meta property="og:description" content="Gamma exposure, call and put walls, and a strike-by-strike column view. Built from delayed Nasdaq option chains.">
     <meta property="og:site_name" content="Manan Patel">
     <link rel="canonical" href="https://mananpatel.info/tools/gex-dashboard.html">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -291,7 +291,7 @@
             var MAX = 20;
             var DEPTHS = [11, 21, 34, 61, 121];
             var KEY = "gex-watchlist";
-            var STORE = "gex-feed-v2";
+            var STORE = "gex-feed-v3";
             var DATA_TTL = 12 * 60 * 60 * 1000;
             var ERROR_TTL = 30 * 60 * 1000;
             var memJson = {};
@@ -542,8 +542,13 @@
                 }
                 var wrapped = await res.json();
                 var data = wrapped.data || {};
-                if (data.httpStatus >= 400 || !data.text) throw new Error("No data");
-                return JSON.parse(data.text);
+                var body = data.text || data.content;
+                if (!body && attempt < 2 && !(data.httpStatus >= 400)) {
+                    await new Promise(function (r) { setTimeout(r, 1500 * (attempt + 1)); });
+                    return fetchJsonNet(url, attempt + 1, tolerance);
+                }
+                if (data.httpStatus >= 400 || !body) throw new Error("No data");
+                return JSON.parse(body);
             }
             function fetchJson(url, force) {
                 var key = url;
@@ -587,10 +592,24 @@
                     asset: meta.instrumentType === "ETF" ? "etf" : "stocks"
                 };
             }
-            var INDEX_SYMBOLS = { SPX: 1, NDX: 1, RUT: 1, VIX: 1, DJX: 1, OEX: 1, XSP: 1 };
-            function cboeUrl(symbol) {
-                var endpoint = INDEX_SYMBOLS[symbol] ? "_" + symbol : symbol;
-                return "https://cdn.cboe.com/api/global/delayed_quotes/options/" + encodeURIComponent(endpoint) + ".json";
+            function nasdaqUrl(symbol, assetClass) {
+                var sym = symbol.replace(/\./g, "/");
+                var start = nyToday();
+                return "https://api.nasdaq.com/api/quote/" + encodeURIComponent(sym) + "/option-chain?assetclass=" + assetClass +
+                    "&limit=10000&fromdate=" + start + "&todate=" + addDaysISO(start, 92) +
+                    "&excode=oprac&callput=callput&money=all&type=all";
+            }
+            function nasdaqRows(payload) {
+                var rows = payload && payload.data && payload.data.table && payload.data.table.rows;
+                if (!rows || !rows.length) throw new Error("No chain");
+                return payload;
+            }
+            function fetchChain(symbol, force, assetHint) {
+                var first = assetHint === "etf" ? "etf" : "stocks";
+                var second = first === "etf" ? "stocks" : "etf";
+                return fetchJson(nasdaqUrl(symbol, first), force).then(nasdaqRows).catch(function () {
+                    return fetchJson(nasdaqUrl(symbol, second), force).then(nasdaqRows);
+                });
             }
             function quoteUrl(symbol) {
                 var sym = symbol.replace(/\./g, "-");
@@ -626,7 +645,8 @@
                     symbol: meta.symbol,
                     spot: price,
                     changePct: prev > 0 ? ((price - prev) / prev) * 100 : 0,
-                    priceTime: meta.regularMarketTime ? new Date(meta.regularMarketTime * 1000) : null
+                    priceTime: meta.regularMarketTime ? new Date(meta.regularMarketTime * 1000) : null,
+                    asset: meta.instrumentType === "ETF" ? "etf" : "stocks"
                 };
             }
             function addStrike(target, strike, side, exposure, oi) {
@@ -673,34 +693,109 @@
                 if (quote.symbol) snapshot.symbol = quote.symbol;
                 return snapshot;
             }
-            function buildFromCboe(root, quote) {
-                var data = root && root.data;
-                var options = data && data.options;
-                var gexSpot = data && Number(data.current_price);
-                var gexTime = parseCboeTime(root && root.timestamp);
-                if (!data || !options || !(gexSpot > 0) || !gexTime) throw new Error("No chain");
+            var RATE = 0.04;
+            function num(value) {
+                var n = parseFloat(String(value == null ? "" : value).replace(/[$,]/g, ""));
+                return isFinite(n) ? n : NaN;
+            }
+            function normCdf(x) {
+                var t = 1 / (1 + 0.2316419 * Math.abs(x));
+                var d = 0.3989422804014327 * Math.exp(-x * x / 2);
+                var p = d * t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+                return x > 0 ? 1 - p : p;
+            }
+            function bsPrice(isCall, S, K, T, v) {
+                var sq = v * Math.sqrt(T);
+                var d1 = (Math.log(S / K) + (RATE + v * v / 2) * T) / sq;
+                var d2 = d1 - sq;
+                var disc = K * Math.exp(-RATE * T);
+                return isCall ? S * normCdf(d1) - disc * normCdf(d2) : disc * normCdf(-d2) - S * normCdf(-d1);
+            }
+            function impliedVol(isCall, price, S, K, T) {
+                if (!(price > 0)) return null;
+                var lo = 0.01, hi = 5;
+                if (price <= bsPrice(isCall, S, K, T, lo) || price >= bsPrice(isCall, S, K, T, hi)) return null;
+                for (var i = 0; i < 60; i++) {
+                    var mid = (lo + hi) / 2;
+                    if (bsPrice(isCall, S, K, T, mid) > price) hi = mid; else lo = mid;
+                }
+                return (lo + hi) / 2;
+            }
+            function bsGamma(S, K, T, v) {
+                var sq = v * Math.sqrt(T);
+                var d1 = (Math.log(S / K) + (RATE + v * v / 2) * T) / sq;
+                return Math.exp(-d1 * d1 / 2) / (2.5066282746310002 * S * sq);
+            }
+            function optionMark(bid, ask, last) {
+                if (bid > 0 && ask > 0 && ask >= bid) return (bid + ask) / 2;
+                if (last > 0) return last;
+                return NaN;
+            }
+            function buildFromNasdaq(payload, quote) {
+                var data = payload.data;
+                var tradeMatch = String(data.lastTrade || "").match(/\$([\d,.]+)/);
+                var chainSpot = tradeMatch ? num(tradeMatch[1]) : NaN;
+                var gexSpot = quote && quote.spot > 0 ? quote.spot : chainSpot;
+                if (!(gexSpot > 0)) throw new Error("No spot");
+                var now = Date.now();
                 var start = nyToday();
                 var end = addDaysISO(start, 92);
+                var rowsByExpiry = new Map();
+                data.table.rows.forEach(function (row) {
+                    var match = String(row.drillDownURL || "").match(/(\d{6})[cp]\d{8}$/i);
+                    var strike = num(row.strike);
+                    if (!match || !(strike > 0)) return;
+                    var code = match[1];
+                    var expiry = "20" + code.slice(0, 2) + "-" + code.slice(2, 4) + "-" + code.slice(4, 6);
+                    if (expiry < start || expiry > end) return;
+                    var close = Date.UTC(Number(expiry.slice(0, 4)), Number(expiry.slice(5, 7)) - 1, Number(expiry.slice(8, 10)), 21, 0);
+                    var T = Math.max((close - now) / (365 * 864e5), 1 / (365 * 24));
+                    var list = rowsByExpiry.get(expiry);
+                    if (!list) { list = []; rowsByExpiry.set(expiry, list); }
+                    var callMark = optionMark(num(row.c_Bid), num(row.c_Ask), num(row.c_Last));
+                    var putMark = optionMark(num(row.p_Bid), num(row.p_Ask), num(row.p_Last));
+                    var otmCall = strike >= gexSpot;
+                    var iv = otmCall ? impliedVol(true, callMark, gexSpot, strike, T) : impliedVol(false, putMark, gexSpot, strike, T);
+                    if (iv == null) iv = otmCall ? impliedVol(false, putMark, gexSpot, strike, T) : impliedVol(true, callMark, gexSpot, strike, T);
+                    list.push({
+                        strike: strike, T: T, iv: iv,
+                        callOi: num(row.c_Openinterest) || 0,
+                        putOi: num(row.p_Openinterest) || 0
+                    });
+                });
                 var byExpiry = new Map();
                 var combined = new Map();
                 var nonzero = 0;
-                options.forEach(function (row) {
-                    var parsed = parseContract(row.option);
-                    var gamma = Number(row.gamma);
-                    var oi = Number(row.open_interest);
-                    if (!parsed || !(gamma > 0) || !(oi > 0)) return;
-                    if (parsed.expiry < start || parsed.expiry > end) return;
-                    var exposure = gamma * oi * 100 * gexSpot * gexSpot * 0.01;
-                    if (!(exposure > 0)) return;
-                    var bucket = byExpiry.get(parsed.expiry);
-                    if (!bucket) {
-                        bucket = { map: new Map(), count: 0 };
-                        byExpiry.set(parsed.expiry, bucket);
-                    }
-                    addStrike(bucket.map, parsed.strike, parsed.side, exposure, oi);
-                    bucket.count += 1;
-                    addStrike(combined, parsed.strike, parsed.side, exposure, oi);
-                    nonzero += 1;
+                rowsByExpiry.forEach(function (list, expiry) {
+                    list.sort(function (x, y) { return x.strike - y.strike; });
+                    var known = list.filter(function (r) { return r.iv != null; });
+                    if (!known.length) return;
+                    list.forEach(function (r) {
+                        if (r.iv != null) return;
+                        var best = known[0];
+                        known.forEach(function (k) { if (Math.abs(k.strike - r.strike) < Math.abs(best.strike - r.strike)) best = k; });
+                        r.iv = best.iv;
+                    });
+                    list.forEach(function (r) {
+                        if (!(r.callOi > 0) && !(r.putOi > 0)) return;
+                        var g = bsGamma(gexSpot, r.strike, r.T, r.iv);
+                        if (!(g > 0)) return;
+                        var bucket = byExpiry.get(expiry);
+                        if (!bucket) {
+                            bucket = { map: new Map(), count: 0 };
+                            byExpiry.set(expiry, bucket);
+                        }
+                        [["C", r.callOi], ["P", r.putOi]].forEach(function (pair) {
+                            var oi = pair[1];
+                            if (!(oi > 0)) return;
+                            var exposure = g * oi * 100 * gexSpot * gexSpot * 0.01;
+                            if (!(exposure > 0)) return;
+                            addStrike(bucket.map, r.strike, pair[0], exposure, oi);
+                            addStrike(combined, r.strike, pair[0], exposure, oi);
+                            bucket.count += 1;
+                            nonzero += 1;
+                        });
+                    });
                 });
                 if (!nonzero) throw new Error("No gamma");
                 var expiries = Array.from(byExpiry.keys()).sort();
@@ -709,16 +804,15 @@
                     var bucket = byExpiry.get(exp);
                     packed[exp] = profileFromMap(bucket.map, gexSpot, bucket.count);
                 });
-                var display = quote && quote.spot > 0 ? quote : null;
-                var cboePct = Number(data.price_change_percent);
+                var gexTime = (quote && quote.priceTime) || new Date(now);
                 return {
-                    symbol: (display && display.symbol) || data.symbol,
-                    spot: display ? display.spot : gexSpot,
+                    symbol: (quote && quote.symbol) || data.symbol,
+                    spot: gexSpot,
                     gexSpot: gexSpot,
-                    changePct: display ? display.changePct : (isFinite(cboePct) ? cboePct : 0),
-                    priceTime: display && display.priceTime ? display.priceTime : gexTime,
+                    changePct: quote ? quote.changePct : 0,
+                    priceTime: gexTime,
                     gexTime: gexTime,
-                    priceSource: display ? "Yahoo" : "CBOE",
+                    priceSource: "Yahoo",
                     nonzero: nonzero,
                     expiries: expiries,
                     byExpiry: packed,
@@ -764,9 +858,12 @@
                 var spec = intervalById(state.interval);
                 var quoteOk = false, optionsOk = false, quote = null;
                 try {
+                    var quoteTask = fetchJson(quoteUrl(symbol), force).then(parseQuote);
                     var results = await Promise.allSettled([
-                        fetchJson(quoteUrl(symbol), force).then(parseQuote),
-                        fetchJson(cboeUrl(symbol), force),
+                        quoteTask,
+                        quoteTask.then(function (q) { return q.asset; }, function () { return null; }).then(function (asset) {
+                            return fetchChain(symbol, force, asset);
+                        }),
                         fetchJson(yahooUrl(symbol, spec), force).then(parseYahoo)
                     ]);
                     if (results[0].status === "fulfilled") {
@@ -781,7 +878,7 @@
                     var snapshot = null;
                     if (results[1].status === "fulfilled") {
                         try {
-                            snapshot = buildFromCboe(results[1].value, quote);
+                            snapshot = buildFromNasdaq(results[1].value, quote);
                             optionsOk = true;
                         } catch (err) {}
                     }
@@ -1000,7 +1097,7 @@
                         ? "The option chain didn't load."
                         : (snapshot.optionsStale
                             ? "Last good GEX kept. The chain did not refresh."
-                            : "Gamma from CBOE delayed quotes, using that chain's spot. Open interest is the prior daily print."));
+                            : "Gamma computed from the Nasdaq delayed option chain at the Yahoo price. Open interest is the prior daily print."));
                 var priceLabel = snapshot.priceSource === "CBOE" ? "CBOE price " : "Stock data ";
                 var contractLine = !gammaReady
                     ? ""
@@ -1026,7 +1123,7 @@
                     '<div class="controls"><div class="expiry"><p class="control-label">Expiry window</p><button class="expiry-btn" type="button" data-act="menu">' + esc(expLabel) + ' ▾</button><div class="menu" id="expMenu" hidden>' + menu + '</div></div><div><p class="control-label">Strike depth</p><div class="depths">' + depths + '</div></div><button class="columns-btn" type="button" data-act="ladder" data-sym="' + esc(symbol) + '">Columns</button></div>' +
                     gammaHtml(snapshot, view) +
                     '<div class="legend"><span><i class="sw"></i> Positive gamma</span><span><i class="sw neg"></i> Negative gamma</span><span><i class="sw spot"></i> Nearest spot strike</span></div>' +
-                    '<details class="method"><summary>Method &amp; limitations</summary><p>Dollar gamma per 1% move = gamma × open interest × 100 × chain spot<sup>2</sup> × 0.01. Calls are positive and puts are negative. Gamma and open interest come from CBOE delayed quotes. Net gamma and the walls use every strike in the 92-day window. The chart and column view show strikes within ±20% of that chain spot. The price on screen is the Yahoo quote, so it can differ from the delayed chain. Stock time is Yahoo’s last print. GEX time is the CBOE chain timestamp. Opening the page reuses data for 12 hours. Refresh all asks for a new price and a new chain, and keeps the last good GEX if the chain does not come back. This is a structure map, not a trade signal.</p><p>' + esc(contractLine) + '</p></details>' +
+                    '<details class="method"><summary>Method &amp; limitations</summary><p>Dollar gamma per 1% move = gamma × open interest × 100 × chain spot<sup>2</sup> × 0.01. Calls are positive and puts are negative. Open interest and option prices come from Nasdaq’s delayed option chain. Gamma is Black-Scholes, using the implied volatility of the out-of-the-money option at each strike (4% rate, no dividend). Index options like SPX aren’t covered, so use the ETF. Net gamma and the walls use every strike in the 92-day window. The chart and column view show strikes within ±20% of the spot. Spot is the Yahoo quote, so it can differ from the delayed chain. Stock time is Yahoo’s last print. GEX time is the time of that Yahoo price. Opening the page reuses data for 12 hours. Refresh all asks for a new price and a new chain, and keeps the last good GEX if the chain does not come back. This is a structure map, not a trade signal.</p><p>' + esc(contractLine) + '</p></details>' +
                     '</div></div>';
                 var bars = (item.series && item.series[state.interval]) || [];
                 requestAnimationFrame(function () { bindChart(bars, view.callWall, view.putWall, view.strikes); });

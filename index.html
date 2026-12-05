@@ -780,6 +780,12 @@
           justify-content: flex-end;
           margin: 0 0 1.5rem;
         }
+        #all-projects .writing-grid {
+          grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+        }
+        #all-projects .writing-card .flex a {
+          white-space: nowrap;
+        }
         .writing-grid[hidden] {
           display: none;
         }
@@ -1012,7 +1018,7 @@
                 <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center"><img src="images/vaai.png" alt="VAAI" class="w-4 h-4 mr-2 rounded-sm"> VAAI <span class="text-red-500 ml-2">●</span></h3>
                 <p class="text-secondary-text-light dark:text-secondary-text-dark secondary-text">AI Texting & Lead Engagement For High-Touch Services</p>
 </a>
-<a href="https://rentplay.ca/" target="_blank" rel="noopener" class="block p-4 rounded-lg border border-border-light dark:border-border-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+<a href="https://web.archive.org/web/20260814034356/https://rentplay.ca/" target="_blank" rel="noopener" class="block p-4 rounded-lg border border-border-light dark:border-border-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
                 <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center"><img src="images/rentplay.png" alt="RentPlay" class="w-4 h-4 mr-2 rounded-sm"> RentPlay <span class="text-red-500 ml-2">●</span></h3>
                 <p class="text-secondary-text-light dark:text-secondary-text-dark secondary-text">Community Rewards Platform For Renters And For Shopping Local · 1,000+ Users, 100 Merchants</p>
 </a>
@@ -1109,7 +1115,7 @@
 <article class="writing-card">
 <h3 class="flex items-center"><img src="images/rentplay.png" alt="RentPlay" class="w-4 h-4 mr-2 rounded-sm"> RentPlay <span class="text-red-500 ml-2">●</span></h3>
 <p>Community Rewards Platform For Renters And For Shopping Local · 1,000+ Users, 100 Merchants</p>
-<a href="https://rentplay.ca/" target="_blank" rel="noopener">Visit</a>
+<a href="https://web.archive.org/web/20260814034356/https://rentplay.ca/" target="_blank" rel="noopener">Visit</a>
 </article>
 <article class="writing-card">
 <h3 class="flex items-center"><img src="images/try-everything.jpeg" alt="Try Everything" class="w-4 h-4 mr-2 rounded-sm"> Try Everything <span class="text-red-500 ml-2">●</span></h3>
@@ -1124,6 +1130,18 @@
 <p class="meta">Oct 2026</p>
 <p>A browser self-driving city sim to learn what cars see: camera-only vs lidar + HD map vs occupancy forecast. Three.js, Rust/WASM, PyTorch.</p>
 <div class="flex gap-4"><a href="autonomy-city/">▶ Play</a><a href="blog/autonomy-city-how-machines-see.html">Read the write-up</a></div>
+</article>
+<article class="writing-card">
+<h3>🐔 Tiny Factory Farm</h3>
+<p class="meta">Nov 2026</p>
+<p>A clickable miniature of how factory farming works end to end: corn and the feed mill, breeding and the hatchery, contract chicken barns, egg barns, sow and finishing barns, the manure lagoon, cattle on grass and in the feedlot, the packing plant, the store and who holds the power. Calculators for feed per pound of food, a century of chicken breeding, the contract grower tournament, CAFO size rules and packer concentration. Three.js.</p>
+<div class="flex gap-4"><a href="factory-farm/">▶ Explore</a><a href="blog/factory-farming-end-to-end.html">Read the write-up</a></div>
+</article>
+<article class="writing-card">
+<h3>🖥️ Tiny Data Center</h3>
+<p class="meta">Nov 2026</p>
+<p>A clickable miniature of an AI data center buildout: the land, power from the grid and from on-site gas, backup generators and batteries, construction, the data hall, racks of GPUs, liquid cooling, fiber and the bill. Calculators for sizing a gigawatt campus, picking a cooling system, racing the build schedule and whether one GPU pays for itself. Three.js.</p>
+<div class="flex gap-4"><a href="data-center/">▶ Explore</a><a href="blog/data-center-buildout.html">Read the write-up</a></div>
 </article>
 <article class="writing-card">
 <h3>🚢 Tiny Supply Chain</h3>
@@ -1232,8 +1250,41 @@
 </div>
 <div class="writing-grid" id="writingRecent"></div>
 <div id="writingTopics" hidden>
+<h3 class="page-heading">Data and research</h3>
+<div class="writing-grid">
+<article class="writing-card" data-date="2026-12-01">
+<h3>How does factory farming actually work?</h3>
+<p class="meta">Dec 1, 2026</p>
+<p>How a $4.99 rotisserie chicken gets made: feed, genetics, contract barns and the tournament, manure lagoons, feedlots, packing plants and the few companies that own the bottleneck. With a clickable miniature and a quiz.</p>
+<a href="blog/factory-farming-end-to-end.html">Read</a>
+</article>
+<article class="writing-card" data-date="2026-11-30">
+<h3>What's the safest seat on a bus?</h3>
+<p class="meta">Nov 30, 2026</p>
+<p>I hand-coded the seating charts from 38 NTSB bus crash investigations and added 30 years of US and UK crash data. The middle third of the bus is safest; window vs aisle makes no difference. With a 3D seat heat map.</p>
+<a href="blog/safest-seat-on-a-bus.html">Read</a>
+</article>
+<article class="writing-card" data-date="2026-11-30">
+<h3>Bus Seat Risk Map (3D)</h3>
+<p class="meta">Nov 30, 2026</p>
+<p>Rotate a 13-row coach and see, seat by seat, where passengers died in 38 NTSB-investigated bus crashes.</p>
+<a href="bus-safety/">Open</a>
+</article>
+</div>
 <h3 class="page-heading">AI / ML notes</h3>
 <div class="writing-grid">
+<article class="writing-card" data-date="2026-11-22">
+<h3>Building a support chat agent for Maybliss: what broke when it started calling Shopify, Gorgias and HubSpot</h3>
+<p class="meta">Nov 22, 2026</p>
+<p>Two weeks to launch, about 200 chats a week, around 50% resolved without a person. The order lookups and unapproved discount codes that broke along the way, and what I changed.</p>
+<a href="blog/maybliss-support-agent.html">Read</a>
+</article>
+<article class="writing-card" data-date="2026-11-17">
+<h3>What's actually inside a data center buildout?</h3>
+<p class="meta">Nov 17, 2026</p>
+<p>What $700B+ of AI capex actually buys: land, power, backup, a big box, chips, cooling and fiber, plus the cycle risk underneath. With a clickable miniature and a quiz.</p>
+<a href="blog/data-center-buildout.html">Read</a>
+</article>
 <article class="writing-card" data-date="2026-10-18">
 <h3>Autonomy City: learning how self-driving cars see</h3>
 <p class="meta">Oct 18, 2026</p>
@@ -1308,6 +1359,15 @@
 <p class="meta">Dec 22, 2023</p>
 <p>Best practices for testing iOS applications with mock objects.</p>
 <a href="blog/ios-unit-testing-mock-objects.html">Read</a>
+</article>
+</div>
+<h3 class="page-heading">Personal</h3>
+<div class="writing-grid">
+<article class="writing-card" data-date="2026-12-05">
+<h3>hobbies</h3>
+<p class="meta">Dec 5, 2026</p>
+<p>a running list of hobbies new and old to come back to when i'm lacking the spark.</p>
+<a href="blog/hobbies.html">Read</a>
 </article>
 </div>
 <h3 class="page-heading">Substack notes</h3>
@@ -2117,4 +2177,5 @@
 </div>
 </div>
 
+<script src="/js/chatbot.js" defer></script>
 </body></html>
