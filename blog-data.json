@@ -12,6 +12,17 @@
       "file": "blog/hobbies.html"
     },
     {
+      "id": "security-privacy-frameworks",
+      "title": "SOC 2, GDPR and PIPEDA, and how to explain what they're worth",
+      "description": "My notes on SOC 2, GDPR and PIPEDA: what each one is, who it applies to, and how I'd argue for paying for it. There's a quiz at the end.",
+      "date": "2026-12-01",
+      "category": "Security & Privacy",
+      "tags": ["Security", "Privacy", "SOC 2", "GDPR", "PIPEDA"],
+      "readTime": "14 min read",
+      "featured": false,
+      "file": "blog/security-privacy-frameworks.html"
+    },
+    {
       "id": "factory-farming-end-to-end",
       "title": "How does factory farming actually work?",
       "description": "How a $4.99 rotisserie chicken gets made: feed, genetics, contract barns and the tournament, manure lagoons, feedlots, packing plants and the few companies that own the bottleneck. With a clickable miniature and a quiz.",

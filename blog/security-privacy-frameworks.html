@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOC 2, GDPR and PIPEDA, and how to explain what they're worth | Manan Patel</title>
+    <meta name="description" content="My notes on SOC 2, GDPR and PIPEDA: what each one is, who it applies to, and how I'd argue for paying for it. There's a quiz at the end.">
+    <meta name="keywords" content="Manan Patel, SOC 2, GDPR, PIPEDA, Alberta PIPA, Quebec Law 25, ISO 27001, privacy, security compliance, business case">
+    <meta name="author" content="Manan Patel">
+    <link rel="canonical" href="https://mananpatel.info/blog/security-privacy-frameworks.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://mananpatel.info/blog/security-privacy-frameworks.html">
+    <meta property="og:title" content="SOC 2, GDPR and PIPEDA, and how to explain what they're worth | Manan Patel">
+    <meta property="og:description" content="My notes on SOC 2, GDPR and PIPEDA: what each one is, who it applies to, and how I'd argue for paying for it. There's a quiz at the end.">
+    <meta property="og:site_name" content="Manan Patel">
+    <meta property="article:published_time" content="2026-12-01">
+    <meta property="article:author" content="https://mananpatel.info/#manan-patel">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://mananpatel.info/blog/security-privacy-frameworks.html">
+    <meta name="twitter:title" content="SOC 2, GDPR and PIPEDA, and how to explain what they're worth | Manan Patel">
+    <meta name="twitter:description" content="My notes on SOC 2, GDPR and PIPEDA: what each one is, who it applies to, and how I'd argue for paying for it. There's a quiz at the end.">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": "SOC 2, GDPR and PIPEDA, and how to explain what they're worth",
+          "description": "My notes on SOC 2, GDPR and PIPEDA: what each one is, who it applies to, and how I'd argue for paying for it. There's a quiz at the end.",
+          "url": "https://mananpatel.info/blog/security-privacy-frameworks.html",
+          "datePublished": "2026-12-01",
+          "dateModified": "2026-12-01",
+          "author": { "@id": "https://mananpatel.info/#manan-patel" },
+          "publisher": { "@id": "https://mananpatel.info/#manan-patel" },
+          "mainEntityOfPage": { "@type": "WebPage", "@id": "https://mananpatel.info/blog/security-privacy-frameworks.html" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mananpatel.info/" },
+            { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://mananpatel.info/blog/" },
+            { "@type": "ListItem", "position": 3, "name": "SOC 2, GDPR and PIPEDA, and how to explain what they're worth", "item": "https://mananpatel.info/blog/security-privacy-frameworks.html" }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <script>
+        try { if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark'); } catch (e) {}
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'text-light': '#1f2937',
+                        'text-dark': '#f9fafb',
+                        'secondary-text-light': '#6b7280',
+                        'secondary-text-dark': '#9ca3af',
+                        'border-light': '#e5e7eb',
+                        'border-dark': '#374151',
+                        'bg-light': '#ffffff',
+                        'bg-dark': '#111827'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .blog-content { line-height: 1.7; }
+        .blog-content h2 { font-size: 1.5rem; font-weight: bold; margin-top: 2rem; margin-bottom: 1rem; }
+        .blog-content h3 { font-size: 1.25rem; font-weight: bold; margin-top: 1.5rem; margin-bottom: 0.75rem; }
+        .blog-content p { margin-bottom: 1rem; }
+        .blog-content ul, .blog-content ol { margin-left: 1.5rem; margin-bottom: 1rem; }
+        .blog-content ul { list-style: disc; }
+        .blog-content ol { list-style: decimal; }
+        .blog-content li { margin-bottom: 0.5rem; }
+        .blog-content a { color: #2563eb; text-decoration: underline; }
+        .dark .blog-content a { color: #60a5fa; }
+        .blog-content table { width: 100%; border-collapse: collapse; margin: 0 0 1.25rem; font-size: 0.95rem; }
+        .blog-content th, .blog-content td {
+            text-align: left; vertical-align: top; border-bottom: 1px solid #e5e7eb;
+            padding: 0.6rem 0.75rem 0.6rem 0; overflow-wrap: break-word;
+        }
+        .dark .blog-content th, .dark .blog-content td { border-bottom-color: #374151; }
+        .blog-content th { font-size: 0.8rem; letter-spacing: 0.02em; text-transform: uppercase; }
+        .blog-content .table-wrap { overflow-x: auto; margin: 0 0 1.25rem; }
+        .blog-content .table-wrap table { margin: 0; min-width: 560px; }
+        .worked { border-left: 3px solid #e11d48; padding: 0.15rem 0 0.15rem 1rem; margin: 0 0 1.25rem; }
+        .pitch { border-left: 3px solid #059669; padding: 0.15rem 0 0.15rem 1rem; margin: 0 0 1.25rem; }
+        .pitch .label, .worked .label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #6b7280; margin-bottom: 0.25rem; }
+        .dark .pitch .label, .dark .worked .label { color: #9ca3af; }
+        .note { font-size: 0.9rem; color: #6b7280; }
+        .dark .note { color: #9ca3af; }
+        .jump { display: inline-block; font-size: 0.9rem; border: 1px solid #e5e7eb; border-radius: 6px; padding: 0.35rem 0.75rem; text-decoration: none !important; }
+        .dark .jump { border-color: #374151; }
+
+        /* ---------- Socratic quiz ---------- */
+        .sq { border: 1px solid #e5e7eb; border-radius: 10px; padding: 1.25rem; margin: 1rem 0 2rem; background: #fafafa; line-height: 1.55; }
+        .dark .sq { border-color: #374151; background: #161e2e; }
+        .sq-map { font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace; font-size: 0.8rem; line-height: 1.45; background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 0.75rem; margin: 0 0 0.5rem; overflow-x: auto; white-space: pre; transition: box-shadow 0.3s; }
+        .dark .sq-map { background: #111827; border-color: #374151; }
+        .sq-map.flash { box-shadow: 0 0 0 3px #fbbf24; }
+        .sq-legend { font-size: 0.75rem; color: #6b7280; margin: 0 0 0.75rem; }
+        .dark .sq-legend { color: #9ca3af; }
+        .sq-bar { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0 0 1rem; }
+        .sq-bar button, .sq-bar select { font-size: 0.8rem; border: 1px solid #d1d5db; border-radius: 6px; padding: 0.3rem 0.6rem; background: #fff; color: inherit; cursor: pointer; }
+        .dark .sq-bar button, .dark .sq-bar select { background: #1f2937; border-color: #4b5563; }
+        .sq-bar button:hover { background: #f3f4f6; }
+        .dark .sq-bar button:hover { background: #374151; }
+        .sq-bar button:disabled { opacity: 0.45; cursor: default; }
+        .sq-flash { font-size: 0.85rem; background: #fef3c7; color: #78350f; border-radius: 6px; padding: 0.5rem 0.75rem; margin: 0 0 0.75rem; }
+        .dark .sq-flash { background: #422006; color: #fde68a; }
+        .sq-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem; }
+        .dark .sq-card { background: #111827; border-color: #374151; }
+        .sq-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.6rem; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; }
+        .sq-tag { background: #f3f4f6; color: #374151; border-radius: 4px; padding: 0.1rem 0.45rem; }
+        .dark .sq-tag { background: #1f2937; color: #d1d5db; }
+        .sq-q { font-weight: 600; margin: 0 0 0.9rem; }
+        .sq-opts { display: grid; gap: 0.5rem; margin: 0 0 0.5rem; }
+        .sq-opt { text-align: left; border: 1px solid #d1d5db; border-radius: 6px; padding: 0.6rem 0.75rem; background: #fff; color: inherit; cursor: pointer; font-size: 0.95rem; line-height: 1.45; }
+        .dark .sq-opt { background: #1f2937; border-color: #4b5563; }
+        .sq-opt:hover:not(:disabled) { border-color: #2563eb; }
+        .sq-opt:focus-visible, .sq-btn:focus-visible, .sq-bar button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+        .sq-opt:disabled { cursor: default; }
+        .sq-opt.is-wrong { text-decoration: line-through; opacity: 0.5; }
+        .sq-opt.is-right { border-color: #059669; background: #ecfdf5; }
+        .dark .sq-opt.is-right { background: #052e1f; border-color: #10b981; }
+        .sq-opt.is-skip { border-style: dashed; color: #6b7280; }
+        .sq-box { border-radius: 6px; padding: 0.75rem 0.9rem; margin: 0.75rem 0; font-size: 0.95rem; }
+        .sq-box p { margin: 0 0 0.4rem; }
+        .sq-box p:last-child { margin: 0; }
+        .sq-probe { background: #eff6ff; border-left: 3px solid #2563eb; }
+        .dark .sq-probe { background: #172554; }
+        .sq-good { background: #ecfdf5; border-left: 3px solid #059669; }
+        .dark .sq-good { background: #052e1f; }
+        .sq-bad { background: #fff1f2; border-left: 3px solid #e11d48; }
+        .dark .sq-bad { background: #3b0a14; }
+        .sq-warn { background: #fffbeb; border-left: 3px solid #d97706; }
+        .dark .sq-warn { background: #3a2304; }
+        .sq-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+        .sq-btn { border: 1px solid #1f2937; background: #1f2937; color: #fff; border-radius: 6px; padding: 0.5rem 0.9rem; font-size: 0.9rem; cursor: pointer; }
+        .dark .sq-btn { background: #f9fafb; color: #111827; border-color: #f9fafb; }
+        .sq-btn.ghost { background: transparent; color: inherit; border-color: #d1d5db; }
+        .dark .sq-btn.ghost { border-color: #4b5563; }
+        .sq textarea { width: 100%; min-height: 7rem; border: 1px solid #d1d5db; border-radius: 6px; padding: 0.6rem; font: inherit; font-size: 0.9rem; background: #fff; color: inherit; }
+        .dark .sq textarea { background: #1f2937; border-color: #4b5563; }
+        .sq-check { display: flex; gap: 0.5rem; align-items: flex-start; margin: 0.4rem 0; font-size: 0.92rem; }
+        .sq-check input { margin-top: 0.3rem; flex: none; }
+        .sq-radio { display: flex; gap: 0.5rem; align-items: flex-start; margin: 0.35rem 0; font-size: 0.92rem; }
+        .sq-radio input { margin-top: 0.3rem; }
+        .sq ul.sq-list { list-style: disc; margin: 0.25rem 0 0.5rem 1.25rem; font-size: 0.92rem; }
+        @media (max-width: 480px) {
+            .sq { padding: 0.85rem; }
+            .sq-map { font-size: 0.68rem; padding: 0.5rem; }
+        }
+    </style>
+    <link rel="stylesheet" href="../css/post.css">
+</head>
+<body class="bg-bg-light dark:bg-bg-dark text-text-light dark:text-text-dark transition-colors">
+    <div class="min-h-screen">
+        <header class="border-b border-border-light dark:border-border-dark">
+            <div class="max-w-4xl mx-auto px-4 py-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <a href="../" class="text-xl font-bold text-text-light dark:text-text-dark hover:opacity-80 transition-opacity">Manan Patel</a>
+                        <p class="text-xs text-secondary-text-light dark:text-secondary-text-dark mt-0.5">Tinkering and Sharing</p>
+                    </div>
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <a href="../#writing" class="text-sm text-secondary-text-light dark:text-secondary-text-dark hover:text-text-light dark:hover:text-text-dark transition-colors">← Back to Writing</a>
+                        <a href="../" class="text-sm text-secondary-text-light dark:text-secondary-text-dark hover:text-text-light dark:hover:text-text-dark transition-colors">Home</a>
+                        <a class="w-8 h-8 border border-border-light dark:border-border-dark rounded flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors" href="https://x.com/mananthekid" target="_blank" rel="noopener" aria-label="X">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+                        </a>
+                        <a class="w-8 h-8 border border-border-light dark:border-border-dark rounded flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors" href="https://www.linkedin.com/in/mananpatel123/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"></path></svg>
+                        </a>
+                        <a class="w-8 h-8 border border-border-light dark:border-border-dark rounded flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors" href="https://github.com/MananPatel95" target="_blank" rel="noopener" aria-label="GitHub">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path clip-rule="evenodd" fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.285 2.866 7.92 6.737 9.208.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.942.359.308.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <article class="max-w-4xl mx-auto px-4 py-8">
+            <header class="mb-8">
+                <div class="flex items-center gap-2 mb-4 flex-wrap">
+                    <span class="px-2 py-1 bg-rose-100 dark:bg-rose-900 text-rose-800 dark:text-rose-200 text-xs font-medium rounded">Security &amp; Privacy</span>
+                    <span class="text-secondary-text-light dark:text-secondary-text-dark text-sm">Dec 1, 2026</span>
+                    <span class="text-secondary-text-light dark:text-secondary-text-dark text-sm">•</span>
+                    <span class="text-secondary-text-light dark:text-secondary-text-dark text-sm">14 min read + quiz</span>
+                </div>
+                <h1 class="text-3xl font-bold text-text-light dark:text-text-dark mb-4">SOC 2, GDPR and PIPEDA, and how to explain what they're worth</h1>
+                <p class="text-lg text-secondary-text-light dark:text-secondary-text-dark">
+                    Notes on what SOC 2, GDPR and PIPEDA each are, who they apply to, where they overlap, and how to argue for paying for them. There's a quiz at the end that keeps asking until you can explain it back.
+                </p>
+            </header>
+
+            <div class="blog-content prose prose-lg max-w-none">
+                <p><a class="jump" href="#quiz">Skip to the quiz →</a></p>
+
+                <!-- TODO(Manan): if there's a real reason you wrote this (a security review, a DPA, a SOC 2 project), a sentence or two about it would fit here. -->
+                <p>In May 2023 the Irish Data Protection Commission fined Meta €1.2 billion under GDPR for the way it moved Facebook users' data to the US. That's the number people remember. Most companies will never see a fine at all, though. They run into these frameworks in more ordinary ways: a prospect sends a 250-row security spreadsheet, a customer's lawyer returns the data processing agreement covered in redlines, or someone in leadership says "we need SOC 2 by Q3" and an engineer has to work out what that means.</p>
+                <p>The names also get used loosely. "GDPR certified" and "SOC 2 compliant" are said as if they were the same kind of thing, and I think the mix-up is expensive: teams pick the wrong project first, and a buyer's lawyer will notice the wording. These are my notes on what SOC 2, GDPR and PIPEDA each are, who they apply to, and how I'd explain what they're worth to whoever is paying for them.</p>
+                <p class="note">I'm not a lawyer and this isn't legal advice. Laws change, and how they apply depends on the facts. The primary sources are linked at the bottom.</p>
+
+                <h2>Three kinds of framework</h2>
+                <p>Laws apply because of what data you handle and where, whether or not anyone asks. GDPR, PIPEDA, Alberta's PIPA and Quebec's Law 25 are laws, and a regulator enforces them with investigations, orders and, for some of them, fines. Sector laws follow the customer, too. A vendor handling patient data for a US hospital falls under HIPAA through a business associate agreement, even if the vendor is in Toronto.</p>
+                <p>Attestations and certifications are voluntary. SOC 2 and ISO 27001 are in this group. You get one because customers want proof that your security works, and an independent auditor checks you and writes a report (SOC 2) or issues a certificate (ISO 27001). Nobody fines you for not having one. You just lose some deals.</p>
+                <p>Then there are standards you agree to by contract. PCI DSS is the usual example. No statute requires it, but if you handle card data your merchant agreement does, and the bank or processor can fine you or stop processing your cards.</p>
+                <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Kind</th><th>Examples</th><th>Why it applies</th><th>Who checks</th><th>Cost of ignoring it</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Law</td><td>GDPR, PIPEDA, Alberta PIPA, Quebec Law 25, HIPAA</td><td>You handle personal data in scope</td><td>Regulator</td><td>Orders, fines, lawsuits, lost deals</td></tr>
+                        <tr><td>Attestation</td><td>SOC 2, ISO 27001</td><td>Customers ask for it</td><td>Independent auditor</td><td>Lost and stalled deals</td></tr>
+                        <tr><td>Contract</td><td>PCI DSS</td><td>You signed a merchant agreement</td><td>Assessor, acquiring bank</td><td>Fines from the bank, losing card processing</td></tr>
+                    </tbody>
+                </table>
+                </div>
+                <p>The part I'd underline is that passing one kind proves very little about the other. A clean SOC 2 report says your security controls work. It doesn't say whether you had a lawful reason to collect each piece of data, or whether you answer access requests on time.</p>
+
+                <h2>SOC 2</h2>
+                <p>SOC 2 is a report from a licensed CPA firm, written under standards set by the AICPA (the American Institute of Certified Public Accountants). The auditor gives an opinion on whether your controls meet the Trust Services Criteria, which come in five categories:</p>
+                <ul>
+                    <li>Security, which is about protecting systems against unauthorized access. It's always in scope, and gets called the "common criteria".</li>
+                    <li>Availability: the system is up and usable as promised.</li>
+                    <li>Processing integrity: processing is complete, accurate and authorized.</li>
+                    <li>Confidentiality: information marked confidential stays protected.</li>
+                    <li>Privacy: personal information is handled the way you said it would be.</li>
+                </ul>
+                <p>You pick the optional ones based on what your customers care about. Most SaaS companies start with Security alone, or Security plus Availability.</p>
+
+                <h3>Type I and Type II</h3>
+                <p>A Type I report checks whether your controls are designed properly on a single date. A Type II tests whether they actually worked over a period, usually somewhere between 3 and 12 months. Enterprise buyers want the Type II. The Type I is still a reasonable first step, since you can have it months sooner and it shows a buyer you're on the way.</p>
+                <p>There are siblings. SOC 1 covers controls that affect a client's financial reporting, so it's what payroll and billing companies get asked for. SOC 3 is a short public summary of a SOC 2 that you're allowed to put on your website.</p>
+
+                <h3>Reading a report</h3>
+                <p>A SOC 2 report goes to customers and prospects under NDA, often through a trust portal. When a security reviewer gets one, these are the parts they read closely:</p>
+                <ul>
+                    <li>The opinion. You want an unqualified (clean) one. A clean opinion can still list exceptions, meaning specific tests that failed, like two quarterly access reviews that happened late. Exceptions are common, and reviewers mostly want to see that you know why they happened and fixed them.</li>
+                    <li>Subservice organizations. Your cloud provider usually shows up under the "carve-out method", which means your auditor didn't test its controls, so the reviewer goes off and reads the provider's own SOC report.</li>
+                    <li>Complementary user entity controls (CUECs). These are things the customer has to do for your controls to work, such as removing their own users when people leave. They mark where your responsibility ends.</li>
+                    <li>The period. A report only covers the past. If a prospect asks in August about a period that ended in March, management writes a bridge letter saying nothing material has changed, which covers the gap until the next report.</li>
+                </ul>
+
+                <h3>Cost and time</h3>
+                <p>From a standing start, a first Type II commonly arrives six to twelve months later: a few months of readiness work (writing policies, closing gaps, setting up evidence collection), then the observation window, then the audit. The money goes to the audit firm, usually a compliance automation tool, sometimes a readiness consultant, and mostly to staff time. For a small company the audit fees alone tend to run into the tens of thousands of dollars, and they come back every year.</p>
+
+                <h3>What it does for the business</h3>
+                <p>I think of SOC 2 as a sales tool. Its main job is to shorten the security review in enterprise deals, because a buyer who would otherwise send a few hundred questions will often accept the report plus a short follow-up call. If deals are stalling at security review, or there's a group of buyers who won't talk to you without one, the payoff is easy to measure. If neither is true, I'd probably wait.</p>
+
+                <h2>GDPR</h2>
+                <p>The General Data Protection Regulation (Regulation 2016/679) has applied across the EU since 25 May 2018. It covers personal data, which is any information about a person who can be identified.</p>
+
+                <h3>Who it applies to</h3>
+                <p>Article 3 has two hooks. GDPR applies if you have an establishment in the EU. It also applies if you have no EU presence at all but you offer goods or services to people in the EU, or monitor their behaviour there (ad tracking and profiling count). It protects people in the EU whatever their citizenship, and there's no minimum company size or customer count.</p>
+                <p>It also splits companies into two roles. The controller decides why and how data is used, and the processor handles the data on the controller's behalf, following their instructions. Most B2B SaaS companies are a processor for their customers' data and a controller for their own marketing and billing data. Article 28 requires a contract between the two, the data processing agreement (DPA).</p>
+
+                <h3>What it asks of you</h3>
+                <ul>
+                    <li>Article 5 sets out the principles: lawfulness, fairness and transparency, purpose limitation, data minimization, accuracy, storage limitation, integrity and confidentiality, and accountability (being able to show that you comply).</li>
+                    <li>Every use of personal data needs a lawful basis under Article 6. There are six: consent, contract, legal obligation, vital interests, public task and legitimate interests. Consent is only one of them, and leaning on it where another basis fits causes trouble later, because people can withdraw consent.</li>
+                    <li>People can ask to access, correct, erase, restrict, move or object to the processing of their data, and they have rights around automated decisions. You have one month to answer, extendable by two more for complex requests.</li>
+                    <li>Under Article 33, a breach has to be reported to the supervisory authority within 72 hours of becoming aware of it, where feasible, unless it's unlikely to put anyone at risk. High-risk breaches also mean telling the people affected.</li>
+                    <li>Article 32 asks for appropriate technical and organizational security measures. This is where GDPR and SOC 2 overlap most.</li>
+                    <li>Depending on what you do, you may also need records of processing, impact assessments for high-risk processing, and a data protection officer.</li>
+                    <li>Sending data outside the EU needs a legal mechanism: an adequacy decision for the destination country, Standard Contractual Clauses, or binding corporate rules.</li>
+                </ul>
+                <p>Fines go up to €20 million or 4% of total worldwide annual turnover, whichever is higher, for the most serious infringements, and up to €10 million or 2% for the rest.</p>
+                <p>One phrase I'd stop using is "we're GDPR certified." Article 42 does allow approved certification schemes, but there are very few of them and they're narrow, and a buyer's lawyer will ask which one you mean.</p>
+
+                <h3>What it does for the business</h3>
+                <p>The fines get the headlines. I think the everyday reason to do GDPR work properly is access to EU customers. An EU enterprise buyer will send its DPA early in the deal, and if you can't sign it on terms you can actually meet, the deal stops there. The other reason is that the principles push you to collect and keep less. Data you never stored can't leak, doesn't need searching when someone files an access request, and costs nothing to keep.</p>
+
+                <h2>PIPEDA, and the provinces</h2>
+                <p>The Personal Information Protection and Electronic Documents Act has been Canada's federal private-sector privacy law since the early 2000s. It covers personal information that organizations collect, use or disclose in the course of commercial activity, plus employee data at federally regulated businesses like banks, airlines and telecoms. The Office of the Privacy Commissioner of Canada (OPC) oversees it.</p>
+
+                <h3>Where the provinces take over</h3>
+                <p>Alberta, British Columbia and Quebec each have their own private-sector privacy law, deemed substantially similar to PIPEDA. Inside those provinces, the provincial law governs data that stays in the province. PIPEDA still covers federally regulated businesses everywhere, and personal information that crosses provincial or national borders. So a Calgary business collecting data from Albertans answers mostly to Alberta's PIPA, and once that data goes to a US-hosted CRM or a customer in Ontario, PIPEDA comes in as well.</p>
+                <p>Quebec is the one to watch. Law 25 passed in 2021, phased in through 2024, and moved Quebec a long way toward GDPR: a named person in charge of privacy, privacy impact assessments before data leaves the province, and penalties of up to C$25 million or 4% of worldwide turnover.</p>
+
+                <h3>What it asks of you</h3>
+                <p>PIPEDA is built on ten fair information principles in Schedule 1: accountability, identifying purposes, consent, limiting collection, limiting use, disclosure and retention, accuracy, safeguards, openness, individual access, and challenging compliance. Consent sits in the middle of it and has to be meaningful, which in practice means people understand what they agreed to, with express consent for sensitive information.</p>
+                <p>Breach rules arrived in November 2018. If a breach creates a "real risk of significant harm" (usually shortened to RROSH), you report it to the OPC and notify the people affected as soon as feasible. Separately, you keep a record of every breach of security safeguards for 24 months, including the ones that don't meet that bar.</p>
+
+                <h3>Enforcement</h3>
+                <p>PIPEDA is lighter than GDPR. The OPC investigates complaints, publishes its findings and can enter compliance agreements, but it can't issue general fines. A complainant can take the case to Federal Court. Fines of up to $100,000 do exist, but only for specific offences such as knowingly failing to report a breach or keep breach records.</p>
+                <p>There has been an attempt to replace it. Bill C-27 would have swapped PIPEDA's private-sector rules for a new Consumer Privacy Protection Act with real fines, but it died when Parliament was prorogued in January 2025. I'd check the OPC's site for where things stand before relying on any of this.</p>
+
+                <h3>What it does for the business</h3>
+                <p>The obvious benefit is trust with Canadian customers, and staying out of a published OPC finding. The less obvious one is in Europe. The European Commission treats PIPEDA as "adequate" for commercial organizations, and reaffirmed that in its 2024 review, so an EU customer can send personal data to a Canadian vendor under PIPEDA without signing extra transfer clauses. For a Canadian SaaS company selling into Europe, that's one less document in every deal.</p>
+
+                <h2>Side by side</h2>
+                <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th></th><th>SOC 2</th><th>GDPR</th><th>PIPEDA</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>What it is</td><td>Auditor's attestation report</td><td>EU regulation</td><td>Canadian federal law</td></tr>
+                        <tr><td>Set by</td><td>AICPA</td><td>European Union</td><td>Parliament of Canada</td></tr>
+                        <tr><td>Applies when</td><td>You choose to get one</td><td>EU establishment, or offering to or monitoring people in the EU</td><td>Commercial activity, outside in-province data in AB, BC and QC</td></tr>
+                        <tr><td>Focus</td><td>Security controls, plus chosen categories</td><td>Lawful, minimal, transparent use of personal data</td><td>Consent and fair information principles</td></tr>
+                        <tr><td>Breach rule</td><td>Tests that you follow your own process</td><td>72 hours to the authority if there's risk</td><td>Report if real risk of significant harm; record all for 24 months</td></tr>
+                        <tr><td>Proof</td><td>Type I or Type II report</td><td>Your own records, DPAs, policies</td><td>Your own records and policies</td></tr>
+                        <tr><td>Penalty</td><td>None; lost deals</td><td>Up to €20M or 4% of global turnover</td><td>Limited fines (up to $100K) for specific offences</td></tr>
+                        <tr><td>Main business payoff</td><td>Shorter enterprise sales cycles</td><td>Access to EU customers, less stored data</td><td>Canadian trust, EU adequacy for transfers</td></tr>
+                    </tbody>
+                </table>
+                </div>
+
+                <h2>Where they overlap</h2>
+                <p>A few common controls, and what each one counts toward:</p>
+                <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Control</th><th>SOC 2</th><th>GDPR</th><th>PIPEDA</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Access reviews, prompt offboarding, MFA</td><td>CC6 (logical access)</td><td>Art. 32 security</td><td>Principle 4.7 Safeguards</td></tr>
+                        <tr><td>Incident response process</td><td>CC7 (system operations)</td><td>Art. 33–34 breach notice</td><td>Breach reporting and records</td></tr>
+                        <tr><td>Vendor inventory and contracts</td><td>CC9 (vendor risk)</td><td>Art. 28 DPAs, sub-processor lists</td><td>Principle 4.1.3, third-party processing</td></tr>
+                        <tr><td>Change management</td><td>CC8</td><td>Art. 25 data protection by design</td><td>Safeguards</td></tr>
+                        <tr><td>Data map and retention schedule</td><td>Confidentiality and Privacy categories</td><td>Art. 5 minimization and storage limits, Art. 30 records</td><td>Principle 4.5 Limiting retention</td></tr>
+                    </tbody>
+                </table>
+                </div>
+                <p>So I'd write one set of controls and map each control to the frameworks it covers, rather than keeping a policy binder per framework. Separate binders drift apart within a year, and auditors notice when your documents disagree with each other.</p>
+
+                <h3>What to do first</h3>
+                <p>The laws already apply, so there's nothing to sequence there; get the basics in place now. For the voluntary ones, go by what your buyers ask for. US enterprise buyers mostly ask for SOC 2, and European buyers ask for ISO 27001 more often. Whichever one you do second is cheaper, since the controls overlap and the remaining work is mostly about how the program is run.</p>
+
+                <h2>Explaining what they're worth</h2>
+                <p>The people who approve budgets don't buy "security is important". They buy an outcome, at a price, that someone can measure. A template that helps:</p>
+                <div class="pitch">
+                    <p class="label">Template</p>
+                    <p>Because <em>[who is asking]</em> requires <em>[framework]</em>, doing it lets us <em>[revenue gained, cost avoided, or risk reduced]</em>, which we'll measure by <em>[metric]</em>, for about <em>[money and time]</em>.</p>
+                </div>
+
+                <h3>A weak pitch and a better one</h3>
+                <div class="worked">
+                    <p class="label">Weak</p>
+                    <p>"We need SOC 2. Security is a priority and our competitors have it."</p>
+                </div>
+                <div class="pitch">
+                    <p class="label">Better</p>
+                    <p>"Four enterprise deals worth $600K in ARR are stuck at security review, and two of those prospects told us they won't continue without a SOC 2 report. A Type I in about four months and a Type II about six months after that should cut our time in review roughly in half. It'll cost around $60K in the first year between the audit, a compliance tool and part of an engineer's time. We'll track days in security review and deals lost at that stage."</p>
+                </div>
+                <p>The numbers in the second one are made up for the example. What makes it work is that every blank in the template is filled in, and the CFO can check each one.</p>
+
+                <h3>Different people care about different things</h3>
+                <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Audience</th><th>What they care about</th><th>Lead with</th><th>Metric</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>CFO</td><td>Return on spend, downside risk</td><td>Revenue unlocked versus total cost; breach and fine exposure as the tail; insurance premiums</td><td>Cost per deal unblocked, premium change</td></tr>
+                        <tr><td>Head of sales</td><td>Win rate, cycle time</td><td>Deals stalled at security review; segments you can't sell into today</td><td>Days in security review, questionnaire hours</td></tr>
+                        <tr><td>CEO or board</td><td>Risk, valuation, reputation</td><td>Due diligence in a fundraise or acquisition; headline risk</td><td>Open findings, time to answer diligence</td></tr>
+                        <tr><td>Engineering</td><td>Speed, focus</td><td>Admit the overhead, shrink it with tight scope and automated evidence, and point to fewer incidents</td><td>Hours per quarter on evidence</td></tr>
+                        <tr><td>Customer</td><td>Is my data safe with you?</td><td>The report, its scope and period, the DPA, sub-processors, how you handle breaches</td><td>Time to close their review</td></tr>
+                    </tbody>
+                </table>
+                </div>
+
+                <h3>Benefits people forget</h3>
+                <ul>
+                    <li>Cyber insurance. Insurers ask about MFA, backups and incident response before they quote, and those are the same controls a SOC 2 auditor tests.</li>
+                    <li>Fundraising and acquisitions. Due diligence prices in privacy and security risk, and gaps turn into indemnities, escrow and price cuts. A data map, breach records and a current report make that part of diligence much shorter.</li>
+                    <li>Running costs. Keeping less data shrinks storage, the audit's scope and the work behind each access request.</li>
+                    <li>Fewer incidents. Reviewed changes and regular access reviews head off a set of outages and leaks that would otherwise happen.</li>
+                </ul>
+
+                <h3>Things that undercut the case</h3>
+                <ul>
+                    <li>Saying "SOC 2 certified" or "GDPR certified". Say "we have a SOC 2 Type II report covering Security and Availability for the 12 months ending June 30," and "here's our DPA."</li>
+                    <li>Treating a SOC 2 report as proof of GDPR or PIPEDA compliance.</li>
+                    <li>Leading with fines. A CFO will discount a scary number that has never hit a company your size, so lead with the revenue and cost that show up this year.</li>
+                    <li>Claiming SOC 2 costs nothing, or that it's legally required. Both are false, and the first person who checks will stop trusting the rest of the pitch.</li>
+                </ul>
+
+                <h2>What I'd keep</h2>
+                <p>If I kept one habit from writing this, it would be asking which kind of framework I'm looking at before anything else: a law we already owe, a report customers want, or a contract we signed. I'm sure some details here will go out of date, especially on the Canadian side where the law is still moving, so if you spot one, I'd like to hear about it.</p>
+
+                <h2 id="quiz">Quiz</h2>
+                <p>The quiz below asks one question at a time. It starts with six questions to see where you are and doesn't say whether you got them right until all six are done. After that it works through each topic. A wrong answer gets a narrower question back instead of the answer, and the explanation only shows up after a second miss. A right answer sometimes gets an "are you sure?", and then you have to pick the reason you're right.</p>
+                <p>Levels go up slowly. Each step needs two clean answers in a row at the right difficulty, and earlier topics come back without warning (miss one and that level drops). Progress saves in your browser, and "Save state" gives you a code to carry it to another device.</p>
+
+                <div class="sq" data-socratic="privacy-frameworks">
+                    <noscript><p>The quiz needs JavaScript.</p></noscript>
+                </div>
+
+                <h2>Sources</h2>
+                <ul>
+                    <li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">GDPR, Regulation (EU) 2016/679 (EUR-Lex)</a></li>
+                    <li><a href="https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/" target="_blank" rel="noopener">PIPEDA overview, Office of the Privacy Commissioner of Canada</a></li>
+                    <li><a href="https://www.priv.gc.ca/en/privacy-topics/business-privacy/breaches-and-safeguards/privacy-breaches-at-your-business/gd_pb_201810/" target="_blank" rel="noopener">What you need to know about mandatory reporting of breaches (OPC)</a></li>
+                    <li><a href="https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en" target="_blank" rel="noopener">EU adequacy decisions, European Commission</a></li>
+                    <li><a href="https://www.oipc.ab.ca/" target="_blank" rel="noopener">Office of the Information and Privacy Commissioner of Alberta (PIPA)</a></li>
+                    <li><a href="https://www.cai.gouv.qc.ca/" target="_blank" rel="noopener">Commission d'accès à l'information du Québec (Law 25)</a></li>
+                    <li><a href="https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2" target="_blank" rel="noopener">SOC 2, AICPA &amp; CIMA</a></li>
+                </ul>
+            </div>
+
+            <footer class="mt-12 pt-8 border-t border-border-light dark:border-border-dark">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div class="flex items-center gap-4 flex-wrap">
+                        <span class="text-sm text-secondary-text-light dark:text-secondary-text-dark">Tags:</span>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="px-2 py-1 bg-rose-100 dark:bg-rose-900 text-rose-800 dark:text-rose-200 text-xs font-medium rounded">Security &amp; Privacy</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 text-xs font-medium rounded">SOC 2</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 text-xs font-medium rounded">GDPR</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 text-xs font-medium rounded">PIPEDA</span>
+                        </div>
+                    </div>
+                    <div class="text-sm text-secondary-text-light dark:text-secondary-text-dark">
+                        Published Dec 1, 2026
+                    </div>
+                </div>
+            </footer>
+        </article>
+
+        <footer class="border-t border-border-light dark:border-border-dark mt-12">
+            <div class="max-w-4xl mx-auto px-4 py-8">
+                <div class="text-center text-secondary-text-light dark:text-secondary-text-dark text-sm">
+                    <p>&copy; 2026 Manan Patel. All rights reserved.</p>
+                    <p class="mt-2">
+                        <a href="/" class="hover:text-text-light dark:hover:text-text-dark transition-colors">Home</a>
+                        <span class="mx-2">•</span>
+                        <a href="./" class="hover:text-text-light dark:hover:text-text-dark transition-colors">Blog</a>
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="security-privacy-frameworks/quiz-bank.js"></script>
+    <script src="../js/socratic-quiz.js"></script>
+</body>
+</html>
