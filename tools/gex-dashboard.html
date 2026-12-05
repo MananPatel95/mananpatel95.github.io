@@ -277,6 +277,14 @@
             flex: 0 0 auto; padding: 7px 12px calc(7px + env(safe-area-inset-bottom));
             border-top: 1px solid #303250; color: #858aa8; font-size: 0.62rem; text-align: right;
         }
+        .notice-dialog {
+            max-width: 440px; width: calc(100% - 32px); padding: 24px; border: 1px solid #23272e;
+            border-radius: 14px; background: #111318; color: #f3f4f6;
+        }
+        .notice-dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
+        .notice-dialog h2 { margin: 0 0 10px; font-size: 1.1rem; letter-spacing: -0.02em; }
+        .notice-dialog p { margin: 0 0 12px; color: #c5cad1; font-size: 0.92rem; line-height: 1.5; }
+        .notice-dialog .refresh { margin-top: 6px; width: 100%; justify-content: center; }
     </style>
 </head>
 <body>
@@ -285,6 +293,31 @@
         <section id="main"></section>
         <div id="ladder"></div>
     </div>
+    <dialog class="notice-dialog" id="noticeDialog" aria-labelledby="noticeTitle">
+        <h2 id="noticeTitle">Before you use this</h2>
+        <p>Prices and option chains are delayed, and open interest is from the prior trading day. Gamma figures are estimates and can be wrong or out of date.</p>
+        <p>This is not financial advice. It’s a personal tool shared for information only. Do your own research before you trade.</p>
+        <button class="refresh" type="button" id="noticeClose">I understand</button>
+    </dialog>
+    <script>
+        (function () {
+            var dialog = document.getElementById("noticeDialog");
+            var KEY = "gex-notice-ack";
+            try { if (sessionStorage.getItem(KEY)) return; } catch (err) {}
+            if (!dialog || typeof dialog.showModal !== "function") return;
+            dialog.addEventListener("cancel", function (e) { e.preventDefault(); });
+            document.getElementById("noticeClose").addEventListener("click", function () {
+                try { sessionStorage.setItem(KEY, "1"); } catch (err) {}
+                dialog.close();
+            });
+            function show() {
+                if (dialog.open) return;
+                try { dialog.showModal(); } catch (err) { dialog.setAttribute("open", ""); }
+            }
+            if (document.readyState === "complete") show();
+            else window.addEventListener("load", show);
+        })();
+    </script>
     <script>
         (function () {
             var DEFAULTS = ["SPY", "QQQ", "SMH", "IGV", "INTC", "AMD", "META", "AAPL", "NKE", "LULU"];
