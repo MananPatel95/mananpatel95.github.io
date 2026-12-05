@@ -44,6 +44,7 @@ Base URL: https://mananpatel.info
 - /blog/swift-concurrency-multithreading.html
 - /blog/rentplay-lessons-first-startup.html
 - /blog/maybliss-support-agent.html (case study: AI support chat agent for Maybliss on Shopify, Gorgias and HubSpot; ~200 chats/week, ~50% resolved, 20+ hours/week saved)
+- /blog/kevins-rule.html (personal: Kevin's Rule, one new adventure every other month in 2026)
 - /blog/hobbies.html (personal: running list of hobbies to try and ones already tried)
 - /blog/factory-farming-end-to-end.html (explainer: how US factory farming works end to end, feed conversion, contract growers and the tournament, manure, feedlots, packer concentration, and the policy levers; with a Socratic quiz)
 - /blog/safest-seat-on-a-bus.html (data analysis: safest seat on a bus from hand-coded NTSB seating charts, FARS, CRSS and UK STATS19; middle third safest, front third 2.7x odds of death)
