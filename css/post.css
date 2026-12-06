@@ -98,3 +98,46 @@ html.dark body .blog-content [class*="bg-purple-50"],
 html.dark body .blog-content [class*="bg-gray-50"] {
   border-color: #9CA3AF;
 }
+
+/* Dark mode for older posts that only set light Tailwind colors.
+   Each rule skips elements that already carry their own dark: class. */
+html.dark body .bg-white:not([class*="dark:bg-"]) { background-color: #121212; }
+html.dark body .text-gray-900:not([class*="dark:text-"]),
+html.dark body .text-gray-800:not([class*="dark:text-"]),
+html.dark body .text-gray-700:not([class*="dark:text-"]),
+html.dark body .text-black:not([class*="dark:text-"]) { color: #E5E7EB; }
+html.dark body .text-gray-600:not([class*="dark:text-"]),
+html.dark body .text-gray-500:not([class*="dark:text-"]) { color: #9CA3AF; }
+html.dark body .border-gray-200:not([class*="dark:border-"]),
+html.dark body .border-gray-300:not([class*="dark:border-"]) { border-color: #374151; }
+html.dark body .hover\:text-gray-900:not([class*="dark:hover:text-"]):hover { color: #fff; }
+html.dark body .hover\:bg-gray-50:not([class*="dark:hover:bg-"]):hover { background-color: #1F2937; }
+html.dark body .text-blue-600:not([class*="dark:text-"]),
+html.dark body .hover\:text-blue-600:not([class*="dark:hover:text-"]):hover { color: #6cb4ff; }
+html.dark body .bg-blue-100:not([class*="dark:bg-"]),
+html.dark body .bg-emerald-100:not([class*="dark:bg-"]),
+html.dark body .bg-purple-100:not([class*="dark:bg-"]),
+html.dark body .bg-gray-100:not([class*="dark:bg-"]) { background-color: #1F2937; }
+html.dark body .text-blue-800:not([class*="dark:text-"]),
+html.dark body .text-blue-700:not([class*="dark:text-"]) { color: #93C5FD; }
+html.dark body .text-emerald-800:not([class*="dark:text-"]) { color: #6EE7B7; }
+html.dark body .text-purple-800:not([class*="dark:text-"]) { color: #D8B4FE; }
+html.dark body .bg-green-50:not([class*="dark:bg-"]) { background-color: rgba(34, 197, 94, 0.10); }
+html.dark body .bg-red-50:not([class*="dark:bg-"]) { background-color: rgba(239, 68, 68, 0.12); }
+html.dark body .bg-yellow-50:not([class*="dark:bg-"]) { background-color: rgba(234, 179, 8, 0.12); }
+html.dark body .bg-blue-50:not([class*="dark:bg-"]) { background-color: rgba(59, 130, 246, 0.12); }
+html.dark body .text-green-800:not([class*="dark:text-"]),
+html.dark body .text-green-700:not([class*="dark:text-"]) { color: #86EFAC; }
+html.dark body .text-red-800:not([class*="dark:text-"]),
+html.dark body .text-red-700:not([class*="dark:text-"]) { color: #FCA5A5; }
+html.dark body .text-yellow-800:not([class*="dark:text-"]),
+html.dark body .text-yellow-700:not([class*="dark:text-"]) { color: #FDE047; }
+
+/* code blocks */
+html.dark body pre { background-color: #1A1A1A; border-color: #2E2E2E; color: #E5E7EB; }
+html.dark body :not(pre) > code { color: #E5E7EB; }
+/* callouts inside .blog-content keep the plain outlined style in dark mode too */
+html.dark body .blog-content [class*="bg-blue-50"],
+html.dark body .blog-content [class*="bg-yellow-50"],
+html.dark body .blog-content [class*="bg-green-50"],
+html.dark body .blog-content [class*="bg-gray-50"] { background: transparent; }

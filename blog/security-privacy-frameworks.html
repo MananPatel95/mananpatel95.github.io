@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="../js/theme.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SOC 2, GDPR and PIPEDA, and how to explain what they're worth | Manan Patel</title>
@@ -50,7 +51,7 @@
     </script>
 
     <script>
-        try { if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark'); } catch (e) {}
+        try { if (document.documentElement.classList.contains('dark')) document.documentElement.classList.add('dark'); } catch (e) {}
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>

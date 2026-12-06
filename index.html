@@ -789,6 +789,9 @@
         .writing-grid[hidden] {
           display: none;
         }
+        .writing-card.is-clickable { cursor: pointer; transition: background-color 0.15s ease; }
+        .writing-card.is-clickable:hover { background-color: #F9FAFB; }
+        .dark .writing-card.is-clickable:hover { background-color: #1F2937; }
         .writing-card {
           border: 1px solid #000;
           border-radius: 0.75rem;
@@ -2212,5 +2215,6 @@
 </div>
 </div>
 
+<script src="/js/card-links.js" defer></script>
 <script src="/js/chatbot.js" defer></script>
 </body></html>

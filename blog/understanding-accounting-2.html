@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="../js/theme.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Understanding Accounting 2 - Assets, liabilities, and equity | Manan Patel</title>
@@ -633,9 +634,9 @@ Credit Cash                            100,000</pre>
     <script>
         const toggleDarkMode = () => {
             document.documentElement.classList.toggle('dark');
-            localStorage.setItem('darkMode', document.documentElement.classList.contains('dark'));
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
         };
-        if (localStorage.getItem('darkMode') === 'true') {
+        if (document.documentElement.classList.contains('dark')) {
             document.documentElement.classList.add('dark');
         }
     </script>
