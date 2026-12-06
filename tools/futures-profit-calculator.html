@@ -149,9 +149,44 @@
         .method { margin-top: 18px; border-top: 1px solid #2a2f36; }
         .method summary { cursor: pointer; font-weight: 700; padding: 14px 0; }
         .method p { margin: 0 0 12px; color: #b7bdc6; line-height: 1.5; font-size: 0.92rem; }
+        .search { position: relative; margin: 0 0 10px; }
+        .search input { padding: 9px 12px; font-size: 0.9rem; }
+        .list-label { margin: 14px 0 4px; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #9aa1ab; }
+        .row { display: flex; align-items: center; gap: 2px; margin: 0 -8px; }
+        .row .ticker { margin: 0; flex: 1; min-width: 0; }
+        .row .rm { border: 0; background: none; color: #6b7280; font-size: 1rem; line-height: 1; padding: 6px; border-radius: 8px; }
+        .row .rm:hover { color: #ff6b6b; background: #171b20; }
+        .ticker .add { color: #c6f135; font-weight: 650; font-size: 0.85rem; white-space: nowrap; }
+        .ticker:hover { background: #13161a; }
+        .ticker.on:hover { background: #171b20; }
+        .note { margin: 6px 0; color: #9aa1ab; font-size: 0.82rem; line-height: 1.45; }
+        .lookup {
+            display: block; width: 100%; text-align: left; border: 1px solid #2a2f36; background: none; color: #d5d8de;
+            border-radius: 10px; padding: 9px 12px; margin-top: 6px; font-size: 0.88rem;
+        }
+        .lookup:hover { border-color: #4b5563; color: #fff; }
+        .custom { margin: 4px 0 14px; padding: 12px; border: 1px solid #2a2f36; border-radius: 12px; background: #101317; }
+        .custom[hidden] { display: none; }
+        .custom h3 { margin: 0 0 4px; font-size: 0.95rem; }
+        .custom .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+        .custom .grid .wide { grid-column: 1 / -1; }
+        .custom label { margin-bottom: 4px; }
+        .custom input { padding: 8px 10px; font-size: 0.9rem; }
+        .custom .actions { display: flex; gap: 6px; margin-top: 10px; }
+        .custom .actions button { flex: 1; border: 0; border-radius: 10px; padding: 9px; font-weight: 650; background: #171b20; }
+        .custom .actions .go { background: #c6f135; color: #111; }
+        .custom .err { color: #ff6b6b; }
+        .notice-dialog {
+            max-width: 440px; width: calc(100% - 32px); padding: 24px; border: 1px solid #23272e;
+            border-radius: 14px; background: #111318; color: #f3f4f6;
+        }
+        .notice-dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
+        .notice-dialog h2 { margin: 0 0 10px; font-size: 1.1rem; letter-spacing: -0.02em; }
+        .notice-dialog p { margin: 0 0 12px; color: #c5cad1; font-size: 0.92rem; line-height: 1.5; }
+        .notice-dialog .refresh { margin-top: 6px; width: 100%; justify-content: center; }
         @media (max-width: 980px) {
             .app { grid-template-columns: 1fr; height: auto; }
-            aside { border-right: 0; border-bottom: 1px solid #23272e; max-height: 280px; }
+            aside { border-right: 0; border-bottom: 1px solid #23272e; max-height: 340px; }
             main { overflow: auto; }
             .stage { grid-template-columns: 1fr; }
             .chart-box { height: 420px; flex: none; }
@@ -167,6 +202,10 @@
                 <p class="kicker">Contracts</p>
                 <button class="refresh" type="button" id="refreshPrices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 12a8 8 0 1 1-2.2-5.5"/><path d="M20 4v5h-5"/></svg> Refresh</button>
             </div>
+            <div class="search">
+                <input type="search" id="contractSearch" placeholder="Search: silver, ZN, 6E, lumber…" aria-label="Search futures contracts" autocomplete="off" spellcheck="false">
+            </div>
+            <form class="custom" id="customBox" hidden novalidate></form>
             <div id="contractList"></div>
         </aside>
         <main>
@@ -255,12 +294,41 @@
                     <p class="summary" id="tradeSummary"></p>
                     <details class="method">
                         <summary>Method</summary>
-                        <p>P&L is the point difference times the contract multiplier times the number of contracts. Commission is $1 per contract per side, $2 round trip. Entry and exit are the lines on the chart. Prices in the list are a delayed weekday snapshot until you refresh. Candles come from Yahoo and are kept for 12 hours so reloading does not ask again. Refresh asks for a new price on every contract and a new chart. This is a calculator, not a live quote or a trade signal.</p>
+                        <p>P&L is the point difference times the contract multiplier times the number of contracts. Commission is $1 per contract per side, $2 round trip. Entry and exit are the lines on the chart. Prices in the list are a delayed weekday snapshot until you refresh. Candles come from Yahoo and are kept for 12 hours so reloading does not ask again. Refresh asks for a new price on every contract and a new chart. Use the search box to add more contracts. About 40 common ones have their specs built in; anything else can be found on Yahoo or entered by hand, and added contracts are saved in this browser. This is a calculator, not a live quote or a trade signal.</p>
                     </details>
                 </div>
                 </div>
         </main>
                 </div>
+    <dialog class="notice-dialog" id="noticeDialog" aria-labelledby="noticeTitle">
+        <h2 id="noticeTitle">Before you use this</h2>
+        <p>Prices and charts are delayed and come from Yahoo through a public proxy, so they can be late, missing or wrong. Contract sizes, tick values and the $1 per side commission are my assumptions. Check them against your broker and the exchange before you rely on a number.</p>
+        <p>This is not financial advice. It’s a personal tool shared for information only. Do your own research before you trade.</p>
+        <button class="refresh" type="button" id="noticeClose">I understand</button>
+    </dialog>
+    <script>
+        (function () {
+            var dialog = document.getElementById("noticeDialog");
+            var KEY = "futures-notice-ack";
+            try { if (sessionStorage.getItem(KEY)) return; } catch (err) {}
+            if (!dialog || typeof dialog.showModal !== "function") return;
+            var acked = false;
+            dialog.addEventListener("cancel", function (e) { e.preventDefault(); });
+            dialog.addEventListener("keydown", function (e) { if (e.key === "Escape") e.preventDefault(); });
+            dialog.addEventListener("close", function () { if (!acked) setTimeout(show, 0); });
+            document.getElementById("noticeClose").addEventListener("click", function () {
+                acked = true;
+                try { sessionStorage.setItem(KEY, "1"); } catch (err) {}
+                dialog.close();
+            });
+            function show() {
+                if (dialog.open) return;
+                try { dialog.showModal(); } catch (err) { dialog.setAttribute("open", ""); }
+            }
+            if (document.readyState === "complete") show();
+            else window.addEventListener("load", show);
+        })();
+    </script>
     <script>
         var contractSpecs = {
             ES: { name: 'E-mini S&P 500', multiplier: 50, tickSize: 0.25, tickValue: 12.50, yahoo: 'ES=F' },
@@ -276,6 +344,63 @@
             GC: { name: 'Gold', multiplier: 100, tickSize: 0.10, tickValue: 10.00, yahoo: 'GC=F' },
             MGC: { name: 'Micro Gold', multiplier: 10, tickSize: 0.10, tickValue: 1.00, yahoo: 'MGC=F' }
         };
+        var PINNED = Object.keys(contractSpecs);
+        /* Extra contracts you can search for and add. Grains, meats and softs are
+           quoted in cents, so the multiplier is dollars per 1 cent move. */
+        var CATALOG = {
+            EMD: { name: 'E-mini S&P MidCap 400', multiplier: 100, tickSize: 0.10, yahoo: 'EMD=F' },
+            NKD: { name: 'Nikkei 225 (USD)', multiplier: 5, tickSize: 5, yahoo: 'NKD=F' },
+            SI: { name: 'Silver', multiplier: 5000, tickSize: 0.005, yahoo: 'SI=F' },
+            SIL: { name: 'Micro Silver', multiplier: 1000, tickSize: 0.005, yahoo: 'SIL=F' },
+            HG: { name: 'Copper', multiplier: 25000, tickSize: 0.0005, yahoo: 'HG=F' },
+            PL: { name: 'Platinum', multiplier: 50, tickSize: 0.10, yahoo: 'PL=F' },
+            PA: { name: 'Palladium', multiplier: 100, tickSize: 0.50, yahoo: 'PA=F' },
+            NG: { name: 'Natural Gas (Henry Hub)', multiplier: 10000, tickSize: 0.001, yahoo: 'NG=F' },
+            BZ: { name: 'Brent Crude Oil', multiplier: 1000, tickSize: 0.01, yahoo: 'BZ=F' },
+            RB: { name: 'RBOB Gasoline', multiplier: 42000, tickSize: 0.0001, yahoo: 'RB=F' },
+            HO: { name: 'Heating Oil (ULSD)', multiplier: 42000, tickSize: 0.0001, yahoo: 'HO=F' },
+            ZC: { name: 'Corn', multiplier: 50, tickSize: 0.25, yahoo: 'ZC=F', note: 'cents per bushel' },
+            ZS: { name: 'Soybeans', multiplier: 50, tickSize: 0.25, yahoo: 'ZS=F', note: 'cents per bushel' },
+            ZW: { name: 'Wheat (Chicago SRW)', multiplier: 50, tickSize: 0.25, yahoo: 'ZW=F', note: 'cents per bushel' },
+            ZM: { name: 'Soybean Meal', multiplier: 100, tickSize: 0.10, yahoo: 'ZM=F', note: 'dollars per short ton' },
+            ZL: { name: 'Soybean Oil', multiplier: 600, tickSize: 0.01, yahoo: 'ZL=F', note: 'cents per pound' },
+            LE: { name: 'Live Cattle', multiplier: 400, tickSize: 0.025, yahoo: 'LE=F', note: 'cents per pound' },
+            GF: { name: 'Feeder Cattle', multiplier: 500, tickSize: 0.025, yahoo: 'GF=F', note: 'cents per pound' },
+            HE: { name: 'Lean Hogs', multiplier: 400, tickSize: 0.025, yahoo: 'HE=F', note: 'cents per pound' },
+            KC: { name: 'Coffee', multiplier: 375, tickSize: 0.05, yahoo: 'KC=F', note: 'cents per pound' },
+            SB: { name: 'Sugar No. 11', multiplier: 1120, tickSize: 0.01, yahoo: 'SB=F', note: 'cents per pound' },
+            CC: { name: 'Cocoa', multiplier: 10, tickSize: 1, yahoo: 'CC=F', note: 'dollars per tonne' },
+            CT: { name: 'Cotton No. 2', multiplier: 500, tickSize: 0.01, yahoo: 'CT=F', note: 'cents per pound' },
+            ZT: { name: '2-Year T-Note', multiplier: 2000, tickSize: 0.00390625, yahoo: 'ZT=F', note: 'points, decimal not 32nds' },
+            ZF: { name: '5-Year T-Note', multiplier: 1000, tickSize: 0.0078125, yahoo: 'ZF=F', note: 'points, decimal not 32nds' },
+            ZN: { name: '10-Year T-Note', multiplier: 1000, tickSize: 0.015625, yahoo: 'ZN=F', note: 'points, decimal not 32nds' },
+            ZB: { name: '30-Year T-Bond', multiplier: 1000, tickSize: 0.03125, yahoo: 'ZB=F', note: 'points, decimal not 32nds' },
+            UB: { name: 'Ultra T-Bond', multiplier: 1000, tickSize: 0.03125, yahoo: 'UB=F', note: 'points, decimal not 32nds' },
+            '6E': { name: 'Euro FX', multiplier: 125000, tickSize: 0.00005, yahoo: '6E=F' },
+            M6E: { name: 'Micro EUR/USD', multiplier: 12500, tickSize: 0.0001, yahoo: 'M6E=F' },
+            '6B': { name: 'British Pound', multiplier: 62500, tickSize: 0.0001, yahoo: '6B=F' },
+            '6J': { name: 'Japanese Yen', multiplier: 12500000, tickSize: 0.0000005, yahoo: '6J=F' },
+            '6C': { name: 'Canadian Dollar', multiplier: 100000, tickSize: 0.00005, yahoo: '6C=F' },
+            '6A': { name: 'Australian Dollar', multiplier: 100000, tickSize: 0.00005, yahoo: '6A=F' },
+            '6S': { name: 'Swiss Franc', multiplier: 125000, tickSize: 0.00005, yahoo: '6S=F' },
+            BTC: { name: 'Bitcoin', multiplier: 5, tickSize: 5, yahoo: 'BTC=F' },
+            MBT: { name: 'Micro Bitcoin', multiplier: 0.1, tickSize: 5, yahoo: 'MBT=F' },
+            ETH: { name: 'Ether', multiplier: 50, tickSize: 0.25, yahoo: 'ETH=F' }
+        };
+        Object.keys(CATALOG).forEach(function (k) {
+            CATALOG[k].tickValue = CATALOG[k].multiplier * CATALOG[k].tickSize;
+        });
+        var ADDED_KEY = 'futures-added-v1';
+        (function loadAdded() {
+            try {
+                var saved = JSON.parse(localStorage.getItem(ADDED_KEY)) || {};
+                Object.keys(saved).forEach(function (k) {
+                    var sp = saved[k];
+                    if (contractSpecs[k] || !sp || !(sp.multiplier > 0) || !(sp.tickSize > 0)) return;
+                    contractSpecs[k] = { name: String(sp.name || k), multiplier: +sp.multiplier, tickSize: +sp.tickSize, tickValue: sp.multiplier * sp.tickSize, yahoo: String(sp.yahoo || k + '=F'), note: sp.note ? String(sp.note) : '' };
+                });
+            } catch (e) {}
+        })();
         var INTERVALS = {
             '5m': { yahoo: '5m', range: '5d', window: 78 },
             '15m': { yahoo: '15m', range: '1mo', window: 160 },
@@ -298,7 +423,7 @@
 
         function priceDecimals(tickSize) {
             if (!tickSize || tickSize >= 1) return 0;
-            var parts = String(tickSize).split('.');
+            var parts = Number(tickSize).toFixed(10).replace(/0+$/, '').split('.');
             return parts[1] ? parts[1].length : 0;
         }
         function formatContractPrice(symbol, price) {
@@ -378,7 +503,7 @@
             if (!result) return;
             var symbol = selectedSymbol();
             var spec = contractSpecs[symbol];
-            document.getElementById('specLine').textContent = 'Multiplier $' + spec.multiplier + ' · tick $' + spec.tickValue.toFixed(2);
+            document.getElementById('specLine').textContent = 'Multiplier $' + spec.multiplier.toLocaleString('en-US') + ' · tick ' + Number(spec.tickSize).toFixed(priceDecimals(spec.tickSize)) + ' = $' + spec.tickValue.toFixed(2) + (spec.note ? ' · quoted in ' + spec.note : '');
             if (!result.ready) {
                 ['netProfit', 'grossProfit', 'netProfitPerContract', 'totalCommission', 'pointDifference', 'ticks'].forEach(paintBlank);
                 document.getElementById('tradeSummary').textContent = 'Enter an entry and an exit.';
@@ -414,22 +539,217 @@
             renderList();
             chartDraw();
         }
+        function esc(v) {
+            return String(v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+        }
+        var searchQ = '';
+        var lookup = { q: '', status: 'idle', results: [] };
+        function matchesQuery(sym, spec, q) {
+            if (!q) return true;
+            return sym.toLowerCase().indexOf(q) >= 0 || spec.name.toLowerCase().indexOf(q) >= 0 || String(spec.yahoo || '').toLowerCase().indexOf(q) >= 0;
+        }
+        function label(text) {
+            var el = document.createElement('p');
+            el.className = 'list-label';
+            el.textContent = text;
+            return el;
+        }
+        function note(text) {
+            var el = document.createElement('p');
+            el.className = 'note';
+            el.textContent = text;
+            return el;
+        }
+        function addRow(list, sym, name, onClick) {
+            var row = document.createElement('div');
+            row.className = 'row';
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'ticker';
+            btn.innerHTML = '<div><div class="t-sym">' + esc(sym) + '</div><div class="t-sub">' + esc(name) + '</div></div><div class="add">+ Add</div>';
+            btn.addEventListener('click', onClick);
+            row.appendChild(btn);
+            list.appendChild(row);
+        }
+        function inListByYahoo(yahoo) {
+            return Object.keys(contractSpecs).some(function (k) { return contractSpecs[k].yahoo === yahoo; });
+        }
         function renderList() {
             var list = document.getElementById('contractList');
             var selected = selectedSymbol();
             var y = list.scrollTop;
+            var q = searchQ.trim().toLowerCase();
             list.innerHTML = '';
-            Object.keys(contractSpecs).forEach(function (symbol) {
+            var mine = Object.keys(contractSpecs).filter(function (symbol) { return matchesQuery(symbol, contractSpecs[symbol], q); });
+            if (q && !mine.length) list.appendChild(note('Nothing in your list matches.'));
+            mine.forEach(function (symbol) {
                 var quote = getQuote(symbol);
+                var row = document.createElement('div');
+                row.className = 'row';
                 var btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'ticker' + (symbol === selected ? ' on' : '');
                 var cls = quote && quote.change > 0 ? 'up' : quote && quote.change < 0 ? 'down' : 'muted';
-                btn.innerHTML = '<div><div class="t-sym">' + symbol + '</div><div class="t-sub">' + contractSpecs[symbol].name + '</div></div><div class="t-quote"><div class="t-px">' + (quote ? formatContractPrice(symbol, quote.price) : '—') + '</div><div class="' + cls + '">' + (quote ? formatSignedPrice(symbol, quote.change) : '') + '</div></div>';
+                btn.innerHTML = '<div><div class="t-sym">' + esc(symbol) + '</div><div class="t-sub">' + esc(contractSpecs[symbol].name) + '</div></div><div class="t-quote"><div class="t-px">' + (quote ? formatContractPrice(symbol, quote.price) : '—') + '</div><div class="' + cls + '">' + (quote ? formatSignedPrice(symbol, quote.change) : '') + '</div></div>';
                 btn.addEventListener('click', function () { selectSymbol(symbol); });
-                list.appendChild(btn);
+                row.appendChild(btn);
+                if (PINNED.indexOf(symbol) < 0) {
+                    var rm = document.createElement('button');
+                    rm.type = 'button';
+                    rm.className = 'rm';
+                    rm.title = 'Remove ' + symbol;
+                    rm.setAttribute('aria-label', 'Remove ' + symbol);
+                    rm.textContent = '×';
+                    rm.addEventListener('click', function () { removeContract(symbol); });
+                    row.appendChild(rm);
+                }
+                list.appendChild(row);
             });
+            if (q) {
+                var more = Object.keys(CATALOG).filter(function (sym) { return !contractSpecs[sym] && matchesQuery(sym, CATALOG[sym], q); });
+                if (more.length) {
+                    list.appendChild(label('More contracts'));
+                    more.forEach(function (sym) {
+                        addRow(list, sym, CATALOG[sym].name, function () { addContract(sym, CATALOG[sym]); });
+                    });
+                }
+                list.appendChild(label('Not listed?'));
+                if (lookup.q === q && lookup.status === 'loading') {
+                    list.appendChild(note('Searching Yahoo…'));
+                } else if (lookup.q === q && lookup.status === 'error') {
+                    list.appendChild(note('The search didn’t load. Try again in a moment.'));
+                } else if (lookup.q === q && lookup.status === 'done') {
+                    var found = lookup.results.filter(function (r) { return !inListByYahoo(r.yahoo); });
+                    if (!found.length) list.appendChild(note(lookup.results.length ? 'Everything Yahoo found is already in your list.' : 'Yahoo has no futures matching that.'));
+                    found.forEach(function (r) {
+                        addRow(list, r.yahoo, r.name, function () {
+                            if (CATALOG[r.base] && CATALOG[r.base].yahoo === r.yahoo) addContract(r.base, CATALOG[r.base]);
+                            else openCustom({ sym: r.base, name: r.name, yahoo: r.yahoo });
+                        });
+                    });
+                }
+                if (!(lookup.q === q && lookup.status !== 'idle' && lookup.status !== 'error')) {
+                    var go = document.createElement('button');
+                    go.type = 'button';
+                    go.className = 'lookup';
+                    go.textContent = 'Search Yahoo for “' + searchQ.trim() + '”';
+                    go.addEventListener('click', function () { runLookup(searchQ.trim()); });
+                    list.appendChild(go);
+                }
+                var own = document.createElement('button');
+                own.type = 'button';
+                own.className = 'lookup';
+                own.textContent = 'Enter the contract specs yourself';
+                own.addEventListener('click', function () { openCustom({ sym: searchQ.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10) }); });
+                list.appendChild(own);
+            }
             list.scrollTop = y;
+        }
+        async function runLookup(raw) {
+            var q = raw.toLowerCase();
+            if (!q) return;
+            lookup = { q: q, status: 'loading', results: [] };
+            renderList();
+            try {
+                var url = 'https://query1.finance.yahoo.com/v1/finance/search?q=' + encodeURIComponent(raw) + '&quotesCount=15&newsCount=0';
+                var data = await fetchJsonNet(url, 0, '3600');
+                if (lookup.q !== q) return;
+                var seen = {};
+                var results = (data.quotes || []).filter(function (r) {
+                    return r.quoteType === 'FUTURE' && r.symbol && !seen[r.symbol] && (seen[r.symbol] = true);
+                }).slice(0, 8).map(function (r) {
+                    var yahoo = String(r.symbol);
+                    return { yahoo: yahoo, base: yahoo.replace(/=F$/, '').replace(/\.[A-Z]+$/, '').toUpperCase(), name: String(r.longname || r.shortname || yahoo) };
+                });
+                lookup = { q: q, status: 'done', results: results };
+            } catch (e) {
+                if (lookup.q === q) lookup = { q: q, status: 'error', results: [] };
+            }
+            renderList();
+        }
+        function saveAdded() {
+            var out = {};
+            Object.keys(contractSpecs).forEach(function (k) {
+                if (PINNED.indexOf(k) >= 0) return;
+                var sp = contractSpecs[k];
+                out[k] = { name: sp.name, multiplier: sp.multiplier, tickSize: sp.tickSize, yahoo: sp.yahoo, note: sp.note || '' };
+            });
+            try { localStorage.setItem(ADDED_KEY, JSON.stringify(out)); } catch (e) {}
+        }
+        function addContract(sym, spec) {
+            if (!contractSpecs[sym]) {
+                contractSpecs[sym] = { name: spec.name, multiplier: spec.multiplier, tickSize: spec.tickSize, tickValue: spec.multiplier * spec.tickSize, yahoo: spec.yahoo, note: spec.note || '' };
+                saveAdded();
+            }
+            closeCustom();
+            searchQ = '';
+            document.getElementById('contractSearch').value = '';
+            selectSymbol(sym);
+            document.getElementById('contractList').scrollTop = 1e6;
+        }
+        function removeContract(sym) {
+            if (PINNED.indexOf(sym) >= 0) return;
+            delete contractSpecs[sym];
+            delete liveQuote[sym];
+            saveAdded();
+            if (selectedSymbol() === sym) selectSymbol('MNQ');
+            else renderList();
+        }
+        function closeCustom() {
+            var box = document.getElementById('customBox');
+            box.hidden = true;
+            box.innerHTML = '';
+        }
+        function openCustom(pre) {
+            var box = document.getElementById('customBox');
+            box.hidden = false;
+            box.innerHTML =
+                '<h3>Add a contract</h3>' +
+                '<p class="note">Get the contract size and tick size from the exchange’s spec page. The multiplier is dollars per 1.00 move in the quoted price.</p>' +
+                '<div class="grid">' +
+                '<div><label for="cSym">Symbol</label><input id="cSym" maxlength="10"></div>' +
+                '<div><label for="cYahoo">Yahoo symbol</label><input id="cYahoo" maxlength="24"></div>' +
+                '<div class="wide"><label for="cName">Name</label><input id="cName" maxlength="60"></div>' +
+                '<div><label for="cMult">Multiplier ($)</label><input id="cMult" type="number" min="0" step="any" inputmode="decimal"></div>' +
+                '<div><label for="cTick">Tick size</label><input id="cTick" type="number" min="0" step="any" inputmode="decimal"></div>' +
+                '</div>' +
+                '<p class="note" id="cOut">Tick value: —</p>' +
+                '<div class="actions"><button type="button" id="cCancel">Cancel</button><button type="submit" class="go">Add</button></div>';
+            var f = function (id) { return document.getElementById(id); };
+            f('cSym').value = pre.sym || '';
+            f('cName').value = pre.name || '';
+            f('cYahoo').value = pre.yahoo || (pre.sym ? pre.sym + '=F' : '');
+            function preview() {
+                var m = parseFloat(f('cMult').value), t = parseFloat(f('cTick').value);
+                var out = f('cOut');
+                out.className = 'note';
+                out.textContent = m > 0 && t > 0 ? 'Tick value: $' + (m * t).toLocaleString('en-US', { maximumFractionDigits: 4 }) + ' per contract' : 'Tick value: —';
+            }
+            f('cMult').addEventListener('input', preview);
+            f('cTick').addEventListener('input', preview);
+            f('cSym').addEventListener('input', function () {
+                var v = f('cSym').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+                if (v !== f('cSym').value) f('cSym').value = v;
+            });
+            f('cCancel').addEventListener('click', closeCustom);
+            box.onsubmit = function (e) {
+                e.preventDefault();
+                var sym = f('cSym').value.trim().toUpperCase();
+                var m = parseFloat(f('cMult').value), t = parseFloat(f('cTick').value);
+                var out = f('cOut');
+                var problem = !/^[A-Z0-9]{1,10}$/.test(sym) ? 'Give it a symbol, letters and numbers only.'
+                    : !(m > 0) ? 'The multiplier needs to be a positive number.'
+                    : !(t > 0) ? 'The tick size needs to be a positive number.'
+                    : contractSpecs[sym] ? sym + ' is already in your list.' : '';
+                if (problem) {
+                    out.className = 'note err';
+                    out.textContent = problem;
+                    return;
+                }
+                addContract(sym, { name: f('cName').value.trim() || sym, multiplier: m, tickSize: t, yahoo: f('cYahoo').value.trim() || sym + '=F' });
+            };
+            (pre.sym ? f(pre.name ? 'cMult' : 'cName') : f('cSym')).focus();
+            box.scrollIntoView({ block: 'nearest' });
         }
         function selectSymbol(symbol) {
             document.getElementById('symTitle').textContent = symbol;
@@ -993,6 +1313,32 @@
             updateDisplay();
         }
         document.getElementById('clearTrade').addEventListener('click', clearTrade);
+        var searchEl = document.getElementById('contractSearch');
+        searchEl.addEventListener('input', function () {
+            searchQ = searchEl.value;
+            renderList();
+        });
+        searchEl.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                searchEl.value = '';
+                searchQ = '';
+                renderList();
+                return;
+            }
+            if (e.key !== 'Enter') return;
+            e.preventDefault();
+            var q = searchQ.trim().toLowerCase();
+            if (!q) return;
+            var mine = Object.keys(contractSpecs).filter(function (k) { return matchesQuery(k, contractSpecs[k], q); });
+            var more = Object.keys(CATALOG).filter(function (k) { return !contractSpecs[k] && matchesQuery(k, CATALOG[k], q); });
+            if (mine.length === 1 && !more.length) {
+                selectSymbol(mine[0]);
+                searchEl.value = '';
+                searchQ = '';
+                renderList();
+            } else if (!mine.length && more.length === 1) addContract(more[0], CATALOG[more[0]]);
+            else if (!mine.length && !more.length) runLookup(searchQ.trim());
+        });
         document.getElementById('refreshPrices').addEventListener('click', refreshAllPrices);
         document.getElementById('useAsEntry').addEventListener('click', function () { applyLastPrice('entry'); });
         document.getElementById('useAsExit').addEventListener('click', function () { applyLastPrice('exit'); });
