@@ -25,11 +25,11 @@
     {
       "id": "factory-farming-end-to-end",
       "title": "How does factory farming actually work?",
-      "description": "How a $4.99 rotisserie chicken gets made: feed, genetics, contract barns and the tournament, manure lagoons, feedlots, packing plants and the few companies that own the bottleneck. With a clickable miniature and a quiz.",
+      "description": "Following a $4.99 rotisserie chicken back to the cornfield, Michael Pollan style: cheap corn, a century of breeding, contract barns and the tournament, manure lagoons, feedlots and the few companies that own the packing plants. With a clickable miniature and a quiz.",
       "date": "2026-12-01",
       "category": "Data",
       "tags": ["Data", "Food", "Agriculture", "Supply chains"],
-      "readTime": "12 min read",
+      "readTime": "14 min read",
       "featured": false,
       "file": "blog/factory-farming-end-to-end.html"
     },
