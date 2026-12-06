@@ -851,11 +851,11 @@
             justify-self: start;
           }
         }
-        #notesList {
+        #memosList {
           grid-template-columns: 1fr;
           gap: 0.75rem;
         }
-        #notesList .writing-card {
+        #memosList .writing-card {
           min-height: 0;
           display: grid;
           grid-template-columns: minmax(0, 1fr) auto;
@@ -866,22 +866,22 @@
           row-gap: 0.35rem;
           align-items: baseline;
         }
-        #notesList .writing-card h3 { grid-area: title; margin: 0; }
-        #notesList .writing-card .meta { grid-area: meta; justify-self: end; margin: 0; white-space: nowrap; }
-        #notesList .writing-card p:not(.meta) { grid-area: desc; margin: 0; }
-        #notesList .writing-card a { grid-area: read; justify-self: end; white-space: nowrap; }
+        #memosList .writing-card h3 { grid-area: title; margin: 0; }
+        #memosList .writing-card .meta { grid-area: meta; justify-self: end; margin: 0; white-space: nowrap; }
+        #memosList .writing-card p:not(.meta) { grid-area: desc; margin: 0; }
+        #memosList .writing-card a { grid-area: read; justify-self: end; white-space: nowrap; }
         @media (max-width: 520px) {
-          #notesList .writing-card {
+          #memosList .writing-card {
             grid-template-columns: 1fr;
             grid-template-areas: "title" "meta" "desc" "read";
           }
-          #notesList .writing-card .meta,
-          #notesList .writing-card a {
+          #memosList .writing-card .meta,
+          #memosList .writing-card a {
             justify-self: start;
           }
         }
-        .notes-intro { margin: 0 0 1.5rem; color: #6B7280; }
-        .dark .notes-intro { color: #9CA3AF; }
+        .memos-intro { margin: 0 0 1.5rem; color: #6B7280; }
+        .dark .memos-intro { color: #9CA3AF; }
         .notes-group {
           margin: 0 0 2rem;
         }
@@ -971,7 +971,7 @@
 <a href="#tools" data-section="tools">tools</a>
 <a href="#teams" data-section="teams" data-page="true">teams I've worked with</a>
 <a href="#writing" data-section="writing" data-page="true">writing</a>
-<a href="#public-notes" data-section="public-notes" data-page="true">public notes</a>
+<a href="#memos" data-section="memos" data-page="true">memos</a>
 <a href="#travel" data-section="travel" data-page="true">travel</a>
 </nav>
 <div class="site-sidebar-footer">
@@ -1429,9 +1429,9 @@
 })();
 </script>
 
-<div id="public-notes" class="page-view" hidden>
-<p class="notes-intro">running notes i keep coming back to and adding to.</p>
-<div class="writing-grid" id="notesList">
+<div id="memos" class="page-view" hidden>
+<p class="memos-intro">running notes i keep coming back to and adding to.</p>
+<div class="writing-grid" id="memosList">
 <article class="writing-card">
 <h3>hobbies</h3>
 <p class="meta">updated Dec 5, 2026</p>
@@ -2111,10 +2111,10 @@
         teams: 'Teams I\'ve worked with',
         tools: 'Tools',
         writing: 'Writing',
-        'public-notes': 'Public notes',
+        memos: 'Memos',
         travel: 'Travel'
     };
-    var pageIds = { 'all-projects': true, teams: true, writing: true, 'public-notes': true, travel: true };
+    var pageIds = { 'all-projects': true, teams: true, writing: true, memos: true, travel: true };
     var nav = document.getElementById('siteNav');
     var indicator = document.getElementById('sectionIndicator');
     var sidebar = document.getElementById('siteSidebar');
