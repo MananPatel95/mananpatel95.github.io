@@ -93,38 +93,19 @@
         .blog-content a { color: #2563eb; text-decoration: underline; }
         .dark .blog-content a { color: #60a5fa; }
         .pull { border-left: 4px solid var(--blue); padding: .25rem 0 .25rem 1rem; margin: 1.5rem 0; font-size: 1.15rem; font-weight: 600; }
-        figure { margin: 2rem 0; }
-        figcaption { margin-top: 0.75rem; text-align: center; font-size: 0.95rem; font-style: italic; color: #6b7280; }
+        figure { margin: 2.25rem 0; }
+        figcaption { margin-top: 0.6rem; font-size: 0.85rem; line-height: 1.5; color: #6b7280; }
         .dark figcaption { color: #9ca3af; }
 
-        .dia { border: 1px solid var(--line); border-radius: 14px; padding: 18px; background: var(--card); color: var(--ink); margin: 1.5rem 0; }
-        .dia-title { font-size: .8rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
-        .legend { font-size: .8rem; color: var(--muted); }
         .tldr { border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 12px; padding: 16px 18px 6px; background: var(--card); margin: 1.5rem 0 2rem; }
         .tldr-t { font-size: .8rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
-        .src-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
-        .src { border-radius: 10px; padding: 10px 12px; background: var(--blue-soft); font-size: .85rem; line-height: 1.4; }
-        .src b { display: block; font-size: .95rem; }
-        .src span { display: block; color: var(--muted); }
-        .src .v { color: var(--ink); font-weight: 700; margin: 2px 0 4px; }
-        .bar-row { display: grid; grid-template-columns: 120px 1fr 64px; gap: 10px; align-items: center; margin: 8px 0; font-size: .88rem; }
-        .bar-track { position: relative; height: 18px; border-radius: 6px; background: color-mix(in srgb, var(--line) 45%, transparent); }
-        .bar-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; }
-        .bar-ci { position: absolute; top: 50%; height: 2px; background: var(--ink); opacity: .55; }
-        .bar-ci::before, .bar-ci::after { content: ''; position: absolute; top: -4px; width: 2px; height: 10px; background: var(--ink); }
-        .bar-ci::before { left: 0; } .bar-ci::after { right: 0; }
-        .bar-v { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
-        .grp { margin: 10px 0 14px; }
-        .grp-t { font-weight: 700; font-size: .9rem; margin-bottom: 2px; }
-        .axis { display: grid; grid-template-columns: 120px 1fr 64px; gap: 10px; font-size: .72rem; color: var(--muted); }
-        .axis div { display: flex; justify-content: space-between; }
-        @media (max-width: 560px) { .bar-row, .axis { grid-template-columns: 84px 1fr 52px; font-size: .78rem; } }
         .mini { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #f3f1ec; }
         .mini iframe { display: block; width: 100%; height: 640px; border: 0; }
         @media (max-width: 720px) { .mini iframe { height: 600px; } }
         .mini-bar { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 14px; font-size: .85rem; background: var(--card); color: var(--muted); border-top: 1px solid var(--line); }
     </style>
     <link rel="stylesheet" href="../css/post.css">
+    <link rel="stylesheet" href="../css/figures.css">
 </head>
 <body class="bg-bg-light dark:bg-bg-dark text-text-light dark:text-text-dark transition-colors">
     <div class="min-h-screen">
@@ -206,26 +187,37 @@
                 <p>The UK's <a href="https://www.data.gov.uk/dataset/cb7ae6f0-4be6-4935-9277-47e5ce24a11f/road-safety-data">STATS19</a> database goes back to 1979 and has 319,711 injured bus and coach passengers. It records whether each one was seated, standing, boarding or getting off. It has no seat position.</p>
                 <p>The seat-level data does exist, just not in a table. When the <a href="https://www.ntsb.gov/">National Transportation Safety Board</a> investigates a serious bus crash, its report usually includes a seating chart: a floor plan of the bus with every passenger's age, sex and injury level drawn in their seat.</p>
 
-                <div class="dia">
-                    <div class="dia-title">What each source can and can't tell you</div>
-                    <div class="src-grid">
-                        <div class="src"><b>NTSB seating charts</b><span class="v">1,143 occupants · 38 crashes · 1999–2024</span><span>Exact row, side and seat. Small and skewed to the worst crashes.</span></div>
-                        <div class="src"><b>FARS (US)</b><span class="v">29,872 bus occupants · 8,718 fatal crashes · 1991–2024</span><span>Everyone in every fatal crash. Seat only as driver / front row / everyone else.</span></div>
-                        <div class="src"><b>CRSS (US)</b><span class="v">5,162 records · 2016–2024</span><span>All crash severities. Uninjured passengers mostly missing.</span></div>
-                        <div class="src"><b>STATS19 (UK)</b><span class="v">319,711 injured passengers · 1979–2025</span><span>Seated vs standing vs boarding. Injured people only.</span></div>
+                <figure>
+                    <div class="fig">
+                        <div class="fig-h">Only the NTSB charts say who sat where</div>
+                        <div class="fig-sub">The four datasets I used, and what each can and can't tell you</div>
+                        <div class="fig-scroll">
+                        <table>
+                            <thead><tr><th>Source</th><th>Coverage</th><th>Seat detail</th><th>The catch</th></tr></thead>
+                            <tbody>
+                                <tr class="hi"><td>NTSB seating charts</td><td class="num">1,143 occupants<br><span class="mut">38 crashes, 1999–2024</span></td><td>Exact row, side and seat</td><td>Small, and skewed to the worst crashes</td></tr>
+                                <tr><td>FARS (US)</td><td class="num">29,872 bus occupants<br><span class="mut">8,718 fatal crashes, 1991–2024</span></td><td>Driver, front row or "everyone else"</td><td>Fatal crashes only</td></tr>
+                                <tr><td>CRSS (US)</td><td class="num">5,162 records<br><span class="mut">2016–2024</span></td><td>Same codes as FARS</td><td>Uninjured passengers mostly missing</td></tr>
+                                <tr><td>STATS19 (UK)</td><td class="num">319,711 injured passengers<br><span class="mut">1979–2025</span></td><td>Seated, standing, boarding or getting off</td><td>Injured people only</td></tr>
+                            </tbody>
+                        </table>
+                        </div>
                     </div>
-                </div>
+                </figure>
 
                 <p>So I downloaded all 180 highway reports the NTSB has published as PDFs since 1990, found the ones involving a bus, and transcribed every seating chart into a dataset by hand. That gave me 39 buses from 38 crashes with 1,104 passengers, 39 drivers and 157 deaths. It's small next to FARS, but it's the only data I found that says which seat each person was in, including the people who were fine.</p>
 
                 <h2>Result 1: the middle of the bus is safest</h2>
                 <p>I split every bus into thirds by row: front, middle and rear. A 15-row coach and a 5-row shuttle both get the same three zones.</p>
 
-                <div class="dia">
-                    <div class="dia-title">Share of passengers who died, by section of the bus (95% CI)</div>
-                    <div id="zone-chart"></div>
-                    <div class="legend" style="margin-top:6px">NTSB seating charts, 1,104 passengers on 39 buses. Thin line = 95% confidence interval.</div>
-                </div>
+                <figure>
+                    <div class="fig">
+                        <div class="fig-h">The middle third of the bus had the lowest death rate</div>
+                        <div class="fig-sub">Share of passengers who died, by section of the bus. Lines show 95% confidence intervals.</div>
+                        <div id="zone-chart"></div>
+                    </div>
+                    <figcaption>NTSB seating charts, 1,104 passengers and 39 drivers on 39 buses.</figcaption>
+                </figure>
 
                 <p>The middle third had the lowest death rate, 7.6%. The front third had 20.4%. To check whether that could be luck, I used a logistic regression that treats each crash as a cluster (generalized estimating equations, for anyone who wants the details). That matters because passengers on the same bus share the same crash, so you can't count them as independent coin flips.</p>
                 <p>Front-third passengers had 2.7 times the odds of dying compared with the middle third (95% CI 1.6 to 4.6, p = 0.0002).</p>
@@ -237,10 +229,14 @@
                 <h2>Why the front, and why it depends on the crash</h2>
                 <p>Splitting the crashes by type shows why.</p>
 
-                <div class="dia">
-                    <div class="dia-title">Share of passengers who died, by crash type and section</div>
-                    <div id="mode-chart"></div>
-                </div>
+                <figure>
+                    <div class="fig">
+                        <div class="fig-h">Deaths cluster at whichever end of the bus gets hit</div>
+                        <div class="fig-sub">Share of passengers who died, by crash type and section. The deadliest section in each crash type is in orange.</div>
+                        <div id="mode-chart"></div>
+                    </div>
+                    <figcaption>NTSB seating charts. Bus and passenger counts are for each crash type.</figcaption>
+                </figure>
 
                 <ul>
                     <li><b>Frontal crashes</b> (9 buses): the bus hits a truck, a pole or another vehicle head-on. The front of the bus crushes and the front rows take it. 38% of front-third passengers died, 6% of middle-third and 4% of rear-third. Odds ratio for front vs middle: 6.1 (p = 0.0002).</li>
@@ -274,11 +270,14 @@
 
                 <h2>On a city bus: sit down, and be careful at the door</h2>
                 <p>City buses rarely crash hard enough for the NTSB to investigate, but people still get hurt on them, mostly from hard braking and from getting on or off. The UK data covers this best. Among 319,711 injured bus and coach passengers since 1979:</p>
-                <div class="dia">
-                    <div class="dia-title">Injured UK bus passengers who were killed or seriously injured</div>
-                    <div id="uk-chart"></div>
-                    <div class="legend" style="margin-top:6px">STATS19, 1979–2025. Share of injured passengers in each situation whose injury was fatal or serious.</div>
-                </div>
+                <figure>
+                    <div class="fig">
+                        <div class="fig-h">Getting off is the riskiest moment on a city bus</div>
+                        <div class="fig-sub">Share of injured UK bus passengers whose injury was fatal or serious, by what they were doing</div>
+                        <div id="uk-chart"></div>
+                    </div>
+                    <figcaption>STATS19, 1979–2025, 319,711 injured bus and coach passengers.</figcaption>
+                </figure>
                 <p>Injured standing passengers were 1.6 times as likely to have a fatal or serious injury as injured seated ones (95% CI 1.5 to 1.6). Getting off was the most dangerous moment: 14.5% of people hurt while alighting were killed or seriously injured.</p>
 
                 <h2>So where should you sit?</h2>
@@ -349,49 +348,44 @@
 
     <script>
     (function () {
-        var STOPS = [[0, [47, 158, 98]], [0.5, [232, 163, 61]], [1, [224, 83, 61]]];
-        function col(t) {
-            t = Math.max(0, Math.min(1, t));
-            var a = t <= .5 ? STOPS[0] : STOPS[1], b = t <= .5 ? STOPS[1] : STOPS[2], k = (t - a[0]) / (b[0] - a[0]);
-            return 'rgb(' + a[1].map(function (x, i) { return Math.round(x + (b[1][i] - x) * k); }).join(',') + ')';
-        }
-        function bars(el, rows, max, opts) {
-            opts = opts || {};
+        function bars(el, rows, max, step) {
             var html = '';
             rows.forEach(function (r) {
-                if (r.group) { html += '<div class="grp-t">' + r.group + '</div>'; return; }
+                if (r.group) { html += '<div class="hb-group">' + r.group + (r.note ? ' <span>' + r.note + '</span>' : '') + '</div>'; return; }
                 var w = Math.min(100, r.v / max * 100);
-                html += '<div class="bar-row"><span>' + r.label + '</span><div class="bar-track">' +
-                    '<div class="bar-fill" style="width:' + w + '%;background:' + col(r.v / (opts.colorMax || max)) + '"></div>' +
-                    (r.ci ? '<div class="bar-ci" style="left:' + (r.ci[0] / max * 100) + '%;width:' + ((Math.min(r.ci[1], max) - r.ci[0]) / max * 100) + '%"></div>' : '') +
-                    '</div><span class="bar-v">' + r.v.toFixed(1) + '%</span></div>';
+                var tip = r.label + ': ' + r.v.toFixed(1) + '%' + (r.ci ? ' (95% CI ' + r.ci[0] + ' to ' + r.ci[1] + '%)' : '');
+                html += '<div class="hb-row' + (r.hi ? ' hi' : '') + '" title="' + tip + '"><span>' + r.label + '</span><div class="hb-track">' +
+                    '<div class="hb-fill" style="width:' + w + '%"></div>' +
+                    (r.ci ? '<div class="hb-ci" style="left:' + (r.ci[0] / max * 100) + '%;width:' + ((Math.min(r.ci[1], max) - r.ci[0]) / max * 100) + '%"></div>' : '') +
+                    '</div><span class="hb-v">' + r.v.toFixed(1) + '%</span></div>';
             });
-            var ticks = [0, .25, .5, .75, 1].map(function (t) { return '<span>' + Math.round(max * t) + '%</span>'; }).join('');
-            html += '<div class="axis"><span></span><div>' + ticks + '</div><span></span></div>';
+            var ticks = [];
+            for (var t = 0; t <= max; t += step) ticks.push('<span>' + t + '%</span>');
+            html += '<div class="hb-axis"><span></span><div>' + ticks.join('') + '</div><span></span></div>';
             el.innerHTML = html;
         }
         bars(document.getElementById('zone-chart'), [
             { label: 'Front third', v: 20.4, ci: [16.7, 24.6] },
-            { label: 'Middle third', v: 7.6, ci: [5.3, 10.8] },
+            { label: 'Middle third', v: 7.6, ci: [5.3, 10.8], hi: true },
             { label: 'Rear third', v: 11.7, ci: [8.7, 15.5] },
             { label: 'Driver', v: 17.9, ci: [9.0, 32.7] }
-        ], 40);
+        ], 40, 10);
         bars(document.getElementById('mode-chart'), [
-            { group: 'Frontal (9 buses, 282 passengers)' },
-            { label: 'Front third', v: 37.7 }, { label: 'Middle third', v: 5.9 }, { label: 'Rear third', v: 4.5 },
-            { group: 'Rollover (13 buses, 466 passengers)' },
-            { label: 'Front third', v: 14.9 }, { label: 'Middle third', v: 9.5 }, { label: 'Rear third', v: 11.5 },
-            { group: 'Side impact (9 buses, 153 passengers)' },
-            { label: 'Front third', v: 6.8 }, { label: 'Middle third', v: 10.8 }, { label: 'Rear third', v: 17.5 },
-            { group: 'Rear-ended (4 buses, 106 passengers)' },
-            { label: 'Front third', v: 0 }, { label: 'Middle third', v: 0 }, { label: 'Rear third', v: 17.1 }
-        ], 40);
+            { group: 'Frontal', note: '9 buses, 282 passengers' },
+            { label: 'Front third', v: 37.7, hi: true }, { label: 'Middle third', v: 5.9 }, { label: 'Rear third', v: 4.5 },
+            { group: 'Rollover', note: '13 buses, 466 passengers' },
+            { label: 'Front third', v: 14.9, hi: true }, { label: 'Middle third', v: 9.5 }, { label: 'Rear third', v: 11.5 },
+            { group: 'Side impact', note: '9 buses, 153 passengers' },
+            { label: 'Front third', v: 6.8 }, { label: 'Middle third', v: 10.8 }, { label: 'Rear third', v: 17.5, hi: true },
+            { group: 'Rear-ended', note: '4 buses, 106 passengers' },
+            { label: 'Front third', v: 0 }, { label: 'Middle third', v: 0 }, { label: 'Rear third', v: 17.1, hi: true }
+        ], 40, 10);
         bars(document.getElementById('uk-chart'), [
             { label: 'Seated', v: 5.7 },
             { label: 'Standing', v: 8.6 },
             { label: 'Boarding', v: 10.2 },
-            { label: 'Getting off', v: 14.5 }
-        ], 20, { colorMax: 30 });
+            { label: 'Getting off', v: 14.5, hi: true }
+        ], 20, 5);
     })();
     </script>
 </body>

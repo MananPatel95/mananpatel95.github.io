@@ -1,0 +1,63 @@
+/* Shared chart and diagram style for blog posts. Newspaper style: a rule on
+   top, a headline that says what the chart shows, gray marks and one accent
+   color for the thing the paragraph is about. Works in light and dark mode. */
+
+.fig {
+  --fg-ink: #111827; --fg-muted: #6b7280; --fg-rule: #d1d5db; --fg-hair: #e5e7eb;
+  --fg-bar: #c3c7cd; --fg-acc: #b4540a; --fg-acc-soft: #f6e7d8; --fg-cold: #2f6fb3;
+  border-top: 1.5px solid var(--fg-ink);
+  padding-top: 10px;
+  color: var(--fg-ink);
+}
+html.dark .fig {
+  --fg-ink: #e5e7eb; --fg-muted: #9ca3af; --fg-rule: #3f4652; --fg-hair: #2a2f37;
+  --fg-bar: #505865; --fg-acc: #f0a05a; --fg-acc-soft: #3a2a1b; --fg-cold: #7db3ec;
+}
+.fig-h { font-weight: 600; font-size: 1rem; line-height: 1.35; }
+.fig-sub { font-size: .85rem; line-height: 1.45; color: var(--fg-muted); margin-top: 2px; margin-bottom: 14px; }
+.fig-note { font-size: .8rem; color: var(--fg-muted); margin-top: 10px; }
+.fig-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.fig svg { display: block; width: 100%; height: auto; overflow: visible; }
+.fig svg text { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+
+/* SVG paint helpers */
+.fig .ink { fill: var(--fg-ink); } .fig .mut { fill: var(--fg-muted); } .fig .acc { fill: var(--fg-acc); } .fig .cold { fill: var(--fg-cold); }
+.fig .s-ink { stroke: var(--fg-ink); } .fig .s-rule { stroke: var(--fg-rule); } .fig .s-hair { stroke: var(--fg-hair); }
+.fig .s-bar { stroke: var(--fg-bar); } .fig .s-acc { stroke: var(--fg-acc); } .fig .s-cold { stroke: var(--fg-cold); }
+.fig .f-bar { fill: var(--fg-bar); } .fig .f-acc { fill: var(--fg-acc); } .fig .f-soft { fill: var(--fg-acc-soft); }
+.fig .f-none { fill: none; } .fig .f-bg { fill: var(--fg-bg, transparent); }
+
+/* Paired bar panels in plain HTML (factory farming feed chart) */
+.fig .bars { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+@media (max-width: 620px) { .fig .bars { grid-template-columns: 1fr; } }
+.fig .bars h4 { font-size: .85rem; font-weight: 600; margin-bottom: 8px; }
+.fig .bar-row { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 8px; font-size: .85rem; margin: 5px 0; }
+.fig .bar-row .tr { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; border-left: 1px solid var(--fg-ink); min-height: 18px; }
+.fig .bar-row .b { height: 10px; background: var(--fg-bar); border-radius: 0 2px 2px 0; flex: none; }
+.fig .bar-row.hi { font-weight: 600; }
+.fig .bar-row.hi .b { background: var(--fg-acc); }
+
+/* Horizontal bars with optional confidence intervals, built by script */
+.fig .hb-group { font-size: .85rem; font-weight: 600; margin: 14px 0 2px; }
+.fig .hb-group:first-child { margin-top: 0; }
+.fig .hb-group span { font-weight: 400; color: var(--fg-muted); }
+.fig .hb-row { display: grid; grid-template-columns: 104px 1fr 48px; gap: 10px; align-items: center; font-size: .85rem; margin: 5px 0; }
+.fig .hb-track { position: relative; height: 18px; border-left: 1px solid var(--fg-ink); }
+.fig .hb-fill { position: absolute; left: 0; top: 4px; height: 10px; background: var(--fg-bar); border-radius: 0 2px 2px 0; }
+.fig .hb-row.hi { font-weight: 600; }
+.fig .hb-row.hi .hb-fill { background: var(--fg-acc); }
+.fig .hb-ci { position: absolute; top: 8px; height: 2px; background: var(--fg-ink); opacity: .7; }
+.fig .hb-ci::before, .fig .hb-ci::after { content: ''; position: absolute; top: -3px; width: 1.5px; height: 8px; background: var(--fg-ink); }
+.fig .hb-ci::before { left: 0; } .fig .hb-ci::after { right: 0; }
+.fig .hb-v { text-align: right; font-variant-numeric: tabular-nums; }
+.fig .hb-axis { display: grid; grid-template-columns: 104px 1fr 48px; gap: 10px; font-size: .72rem; color: var(--fg-muted); margin-top: 4px; }
+.fig .hb-axis div { display: flex; justify-content: space-between; }
+@media (max-width: 560px) { .fig .hb-row, .fig .hb-axis { grid-template-columns: 84px 1fr 42px; font-size: .78rem; } }
+
+/* Plain comparison table */
+.fig table { width: 100%; border-collapse: collapse; font-size: .85rem; line-height: 1.45; }
+.fig th { text-align: left; font-weight: 600; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--fg-ink); vertical-align: bottom; }
+.fig td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--fg-hair); vertical-align: top; }
+.fig td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fig tr.hi td:first-child { font-weight: 600; color: var(--fg-acc); }
+.fig td .mut { color: var(--fg-muted); }
