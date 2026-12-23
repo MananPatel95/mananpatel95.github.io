@@ -3,9 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tiny Data Center</title>
-<meta name="description" content="A clickable miniature of an AI data center buildout: the land, power from the grid and from on-site gas, backup generators and batteries, construction, the data hall, the racks and chips, liquid cooling, fiber, and who pays for it all.">
+<title>Tiny Data Center: who gets paid at each step, and what 2027 could bring</title>
+<meta name="description" content="A clickable miniature of an AI data center buildout: the land, power from the grid and from on-site gas, backup generators and batteries, construction, the data hall, the racks and chips, liquid cooling, fiber, and who pays for it all. Each step lists the public companies that get paid, the 2027 bull case and risk, and a prediction you can check.">
 <link rel="canonical" href="https://mananpatel.info/data-center/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mananpatel.info/data-center/">
+<meta property="og:title" content="Click through an AI data center and see who gets paid">
+<meta property="og:description" content="Ten stops from empty lot to the bill. The stocks at each step, the 2027 bull case and risk, and ten predictions you can check.">
+<meta property="og:image" content="https://mananpatel.info/images/data-center-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Screenshot of a miniature 3D AI data center campus with labeled steps">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@mananthekid">
+<meta name="twitter:creator" content="@mananthekid">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
@@ -192,6 +203,7 @@
     #intro .sub, #intro .date, #intro .keys { display: none; }
     .btn-row { margin-top: 10px; }
     .btn { padding: 7px 12px; font-size: 13px; }
+    #reset-btn { display: none; }
     #flow { bottom: 12px; }
     .chip { padding: 7px 9px; font-size: 12px; }
     .chip .lbl { display: none; }
@@ -220,6 +232,30 @@
   .pl-row b { font-weight: 900; }
   .pl-row.neg span:last-child { color: #c2412d; }
   .pl-row.tot { border-bottom: 0; font-size: 15px; font-weight: 900; padding-top: 6px; }
+  .tabs { display: flex; gap: 4px; padding: 4px; margin-bottom: 16px; border-radius: 999px; background: #eef0ef; }
+  .tabs button { flex: 1; padding: 7px 6px; border-radius: 999px; font-weight: 800; font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .tabs button:hover { color: var(--ink); }
+  .tabs button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(35,48,58,.16); }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .co { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; font-size: 14px; line-height: 1.5; }
+  .co-h { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 15px; font-weight: 900; }
+  .tk { padding: 2px 8px; border-radius: 6px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 900; letter-spacing: .03em; }
+  .co .num { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); }
+  .case { border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; font-size: 14px; line-height: 1.5; }
+  .case .h { font-size: 12px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 4px; }
+  .case.bull { background: #e6f4ea; } .case.bull .h { color: #1f6b3d; }
+  .case.risk { background: #fcebe7; } .case.risk .h { color: #a33322; }
+  .case.pred { background: var(--accent-soft); } .case.pred .h { color: #3448b5; }
+  .case .call { font-size: 17px; font-weight: 900; line-height: 1.3; margin-bottom: 6px; }
+  .case .chk { margin-top: 6px; }
+  .fine { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 4px 0 14px; }
+  .share { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 16px; }
+  .share .btn { font-size: 13px; padding: 8px 13px; text-decoration: none; }
+  .score { display: grid; gap: 6px; margin: 0 0 14px; }
+  .score button { display: grid; grid-template-columns: 28px 1fr auto; gap: 8px; align-items: center; text-align: left; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; font-size: 14px; font-weight: 700; line-height: 1.35; }
+  .score button:hover { background: #f6f8f7; }
+  .score .go { color: var(--muted); font-weight: 900; }
+  .sec-h { font-size: 15px; font-weight: 900; margin: 16px 0 8px; }
   #full { display: none; }
   body.embed #intro .back, body.embed #intro .date, body.embed #credit { display: none; }
   body.embed #full { display: inline-flex; }
@@ -244,14 +280,15 @@
 <header id="intro" class="card">
   <a class="back" href="/">← Manan Patel</a>
   <h1>What's inside a data center buildout</h1>
-  <p class="sub">A tiny AI campus you can click. Follow it from an empty lot through power, backup, construction, the racks of chips, cooling and fiber, to the bill and who pays it.</p>
+  <p class="sub">A tiny AI campus you can click. Follow it from an empty lot through power, backup, construction, the racks of chips, cooling and fiber, to the bill and who pays it. Each stop has the stocks that get paid and a 2027 prediction.</p>
   <div class="btn-row">
     <button class="btn" id="tour-btn">▶ Take the tour</button>
+    <button class="btn ghost" id="outlook-btn">📈 2027 scoreboard</button>
     <button class="btn ghost" id="reset-btn">Reset view</button>
     <a class="btn ghost" id="full" href="/data-center/" target="_top">Full screen ↗</a>
   </div>
   <p class="keys"><kbd>Drag</kbd> or <kbd>WASD</kbd> <kbd>←↑↓→</kbd> to move · <kbd>Right-drag</kbd> to turn · <kbd>Scroll</kbd> to zoom</p>
-  <p class="date">Nov 17, 2026 · <a class="src" href="/blog/data-center-buildout.html">Read the write-up</a> · Sources: <a class="src" href="https://www.theregister.com/2025/05/27/oracle_openai_40b/" target="_blank" rel="noopener">The Register</a>, <a class="src" href="https://irei.com/news/cushman-wakefield-releases-2026-data-center-development-cost-guide-citing-21-rise-in-per-mw-construction-costs/" target="_blank" rel="noopener">Cushman &amp; Wakefield</a>, <a class="src" href="https://intelligence.uptimeinstitute.com/resource/uptime-institute-global-data-center-survey-2025" target="_blank" rel="noopener">Uptime Institute</a></p>
+  <p class="date">Updated Dec 23, 2026 · <a class="src" href="/blog/data-center-buildout.html">Read the write-up</a> · Sources: <a class="src" href="https://www.theregister.com/2025/05/27/oracle_openai_40b/" target="_blank" rel="noopener">The Register</a>, <a class="src" href="https://irei.com/news/cushman-wakefield-releases-2026-data-center-development-cost-guide-citing-21-rise-in-per-mw-construction-costs/" target="_blank" rel="noopener">Cushman &amp; Wakefield</a>, <a class="src" href="https://intelligence.uptimeinstitute.com/resource/uptime-institute-global-data-center-survey-2025" target="_blank" rel="noopener">Uptime Institute</a></p>
 </header>
 
 <nav id="flow" class="card" aria-label="Steps of a data center buildout"></nav>
@@ -285,7 +322,7 @@ if (EMBED) document.body.classList.add('embed');
 const SRC = {
   oncor: { url: 'https://publications.scottmadden.com/energy-industry-update-v26-i1/large-loads-and-the-speed-to-power-challenge', name: 'ScottMadden' },
   transformers: { url: 'https://thenextweb.com/news/us-power-companies-scramble-data-centre-equipment', name: 'The Next Web' },
-  turbines: { url: 'https://www.power-eng.com/gas/turbines/data-centers-drive-record-surge-in-ge-vernova-power-equipment-orders-as-turbine-slots-tighten-through-2030/', name: 'Power Engineering' },
+  turbines: { url: 'https://gasturbineworld.com/ge-vernova-gas-contracts-reach-122-gw-as-turbine-prices-climb/', name: 'Gas Turbine World' },
   abilene: { url: 'https://www.datacenterfrontier.com/hyperscale/article/55276169/crusoe-adds-45-gw-natural-gas-to-fuel-ai-expands-abilene-data-center-to-12-gw', name: 'Data Center Frontier' },
   cushman: { url: 'https://irei.com/news/cushman-wakefield-releases-2026-data-center-development-cost-guide-citing-21-rise-in-per-mw-construction-costs/', name: 'Cushman & Wakefield via IREI' },
   register: { url: 'https://www.theregister.com/2025/05/27/oracle_openai_40b/', name: 'The Register' },
@@ -315,7 +352,7 @@ const INFO = {
       "Then come the deals: zoning, tax breaks, a power contract. More towns now push back on noise, water use and the fear that everyone's power bill goes up.",
     ],
     facts: [
-      "One Texas utility, <b>Oncor</b>, has received about <b>103 GW</b> of requests for new load. About <b>82 GW</b> of that is data centers.",
+      "In early 2026 one Texas utility, <b>Oncor</b>, had received about <b>103 GW</b> of requests for new load. About <b>82 GW</b> of that is data centers.",
       "For scale, Texas's all-time peak demand is in the mid-80s of GW.",
     ],
     src: SRC.oncor,
@@ -345,8 +382,8 @@ const INFO = {
       "The catch: you need air permits, you carry gas price risk, and turbines are sold out too. You're now in the power plant business.",
     ],
     facts: [
-      "GE Vernova's gas turbine backlog hit about <b>100 GW</b> in early 2026, and it expected at least <b>110 GW</b> by year end.",
-      "New heavy-duty turbine orders were quoted at about <b>three years</b> of lead time.",
+      "GE Vernova's gas turbine backlog and reserved slots reached <b>122 GW</b> in the third quarter of 2026, up from about <b>100 GW</b> early in the year.",
+      "Customers are reserving slots as far out as <b>2032</b>.",
     ],
     src: SRC.turbines,
   },
@@ -449,6 +486,145 @@ const INFO = {
     ],
     src: SRC.capex,
     widget: 'bill',
+  },
+};
+
+/* Who gets paid, and the 2027 view. Figures checked Dec 23, 2026.        */
+/* num/bull/risk/pred.why are HTML; call and wrong are plain text.        */
+const AS_OF = 'Dec 23, 2026';
+const SEC = 'https://www.sec.gov/Archives/edgar/data/';
+const a = (url, text) => `<a class="src" href="${url}" target="_blank" rel="noopener">${text}</a>`;
+const GOLDMAN = 'https://www.goldmansachs.com/insights/articles/us-data-center-power-demand-projected-to-double-by-2027';
+
+const INVEST = {
+  site: {
+    stocks: [
+      { t: 'LB', name: 'LandBridge', role: 'Owns land in the Permian Basin in West Texas and collects fees from whoever uses it.',
+        num: `Revenue was <b>$70.9M</b> last quarter, up 39%. PowerBridge turned its option into a lease and started building a powered campus on LandBridge acreage. ${a(SEC + '1995807/000119312526447285/lb-ex99_1.htm', 'Q3 2026 release')}` },
+      { t: 'TPL', name: 'Texas Pacific Land', role: 'One of the biggest landowners in West Texas. Most of its money comes from oil, gas and water. Data centers are still mostly a plan.' },
+    ],
+    watch: 'Signed leases with a power date. An "option" or a "letter of intent" pays very little.',
+    bull: 'Power gets scarcer, so land that already has a power date gets more valuable. The owner collects rent and somebody else pays for the building.',
+    risk: `Many requests are duplicates: one developer asks several utilities and builds once. Texas had about <b>474 GW</b> of large-load requests in mid-2026, over five times its record peak demand. ${a('https://theloadatlas.com/power/ercot-large-load-queue/', 'LoadAtlas')}`,
+    pred: { call: "Texas's line for power gets shorter in 2027.", why: 'Nobody is building 474 GW. As Texas audits requests, the speculative ones should drop out. A shorter line would be a sign of a healthier market.', chk: "ERCOT's large-load queue at the end of 2027.", wrong: 'the queue is above 474 GW.' },
+  },
+  power: {
+    stocks: [
+      { t: 'ETN', name: 'Eaton', role: 'Makes switchgear, transformers, busways and UPS systems: most of the electrical path from substation to rack.',
+        num: `Electrical backlog passed <b>$20B</b>, up 46% in a year. ${a('https://www.eaton.com/content/dam/eaton/company/investor-relations/quarterly-earnings/filings/2026/q3/q3-2026-analyst-presentation.pdf', 'Q3 2026 slides')}` },
+      { t: 'PWR', name: 'Quanta Services', role: 'The crews that build transmission lines and substations.',
+        num: `Backlog hit a record <b>$63.7B</b>, up about 45% since the end of 2025. ${a(SEC + '1050915/000105091526000041/pwr-20260930.htm', 'Q3 2026 10-Q')}` },
+    ],
+    watch: 'Backlog growth next to sales growth. When sales grow faster than backlog, the line is getting shorter.',
+    bull: 'Utilities, factories and data centers all need the same gear. If AI slows down, the grid still needs rebuilding, so this step has a second customer.',
+    risk: 'New factories open just as orders cool. Then lead times shrink, prices follow, and a big backlog stops looking special.',
+    pred: { call: "Eaton's electrical backlog is still above $20B at the end of 2027.", why: 'It takes time to add transformer and switchgear capacity, and orders are still running ahead of sales.', chk: "Eaton's fourth-quarter 2027 results, early 2028.", wrong: 'it ends the year at $20B or less.' },
+  },
+  gas: {
+    stocks: [
+      { t: 'GEV', name: 'GE Vernova', role: 'Makes the big gas turbines, plus grid equipment.',
+        num: `<b>64 GW</b> of firm turbine orders and another <b>58 GW</b> of reserved slots. ${a(SEC + '1996810/000199681026000162/gevpressrelease3q26.htm', 'Q3 2026 release')}` },
+      { t: 'CAT', name: 'Caterpillar', role: 'Makes large engines and, through Solar Turbines, smaller gas turbines used for on-site power.',
+        num: `Company-wide backlog was about <b>$78.1B</b>. Power & Energy grew the most. ${a(SEC + '18230/000001823026000057/cat-20260930.htm', 'Q3 2026 10-Q')}` },
+      { t: 'BE', name: 'Bloom Energy', role: 'Makes fuel cells that turn gas into electricity on site without burning it.',
+        num: `Revenue was <b>$1.24B</b> last quarter, up 138%. ${a(SEC + '1664703/000162828026066890/ex991_q326financialresults.htm', 'Q3 2026 release')}` },
+    ],
+    watch: 'Reserved slots turning into firm orders. A reservation is a place in line, and people can leave a line.',
+    bull: 'Grid waits stay long, so "bring your own power" goes from a stopgap to the normal way to build.',
+    risk: "Nearly half of GE Vernova's total is reservations. If a few big campuses get canceled, those slots go back on the market.",
+    pred: { call: "GE Vernova's turbine orders plus reservations reach 150 GW by the end of 2027.", why: 'It expects at least 130 GW by the end of 2026. Last quarter it signed 11 GW and shipped 5, so the pile grew by 6. Four more quarters like that lands around 154.', chk: "GE Vernova's fourth-quarter 2027 results, January 2028.", wrong: 'the total is under 150 GW.' },
+  },
+  backup: {
+    stocks: [
+      { t: 'GNRC', name: 'Generac', role: 'Known for home generators. Now sells big diesel units to data centers.',
+        num: `An Amazon deal should bring <b>$2.4B</b> of deliveries across 2027 and 2028. ${a(SEC + '1474735/000143774926033685/ex_1032565.htm', 'Q3 2026 release')} Data center backlog is about $4.5B.` },
+      { t: 'CMI', name: 'Cummins', role: 'Makes large diesel generators, alongside its truck engine business.',
+        num: `Power Systems sales rose <b>15%</b>, mostly on power generation demand. ${a(SEC + '26172/000002617226000037/cmi-20260930.htm', 'Q3 2026 10-Q')}` },
+      { t: 'VRT', name: 'Vertiv', role: 'Makes the UPS systems that carry the load until the generators start. Also a big name in cooling.' },
+    ],
+    watch: 'How much of the backlog comes from one customer. A single giant order can make a year, and its absence can break the next one.',
+    bull: 'Every new hall needs its generators before it opens, so orders come early and are hard to skip.',
+    risk: 'Some AI training sites accept less backup, and large batteries can do part of the job. Generac also has a lot riding on one buyer.',
+    pred: { call: 'Generac sells more than $2B to data centers in 2027.', why: 'It expected nearly $500M for 2026, so this means about four times as much in one year. The orders are there. The hard part is building them.', chk: "Generac's fourth-quarter 2027 results, February 2028.", wrong: 'data center sales are $2B or less.' },
+  },
+  build: {
+    stocks: [
+      { t: 'FIX', name: 'Comfort Systems', role: 'Mechanical and electrical contractor. Also builds modules in a factory and ships them to the site.',
+        num: `Backlog was <b>$17.8B</b>, up 90% in a year, with most of the latest jump from tech customers. ${a(SEC + '1035983/000110465926118159/fix-20260930x10q.htm', 'Q3 2026 10-Q')}` },
+      { t: 'EME', name: 'EMCOR', role: 'Electrical and mechanical contractor working across data centers, hospitals and factories.',
+        num: `Record quarterly revenue of <b>$5.54B</b>, up 29%. ${a(SEC + '105634/000010563426000130/eme-20260930.htm', 'Q3 2026 10-Q')}` },
+    ],
+    watch: 'Profit margins. Backlog tells you there is work. Margins tell you whether skilled labor is eating the profit.',
+    bull: 'Electricians are the bottleneck, and the contractors who already employ them get to pick their jobs.',
+    risk: `Late power means late buildings, and crews can't bill for a stalled site. In May, Goldman expected only <b>50 to 60%</b> of US capacity planned for the next one to two years to open on time. ${a(GOLDMAN, 'Goldman Sachs')}`,
+    pred: { call: 'At least a third of the US data center capacity planned for 2027 opens late.', why: 'A site needs power, transformers, chips and electricians at once. The slowest one sets the date.', chk: 'Year-end 2027 trackers comparing planned and opened capacity.', wrong: 'more than two thirds opens on time.' },
+  },
+  shell: {
+    stocks: [
+      { t: 'DLR', name: 'Digital Realty', role: 'Builds and owns data centers, then rents them out, including whole halls to the giants.',
+        num: `Its share of leases signed but not started is a record <b>$1.8B</b> a year in rent. ${a(SEC + '1297996/000110465926120212/dlr-ex99d1.htm', 'Q3 2026 release')}` },
+      { t: 'EQIX', name: 'Equinix', role: 'Rents smaller spaces to thousands of companies that want to plug into each other. Less tied to giant AI campuses.',
+        num: `Record annualized bookings of <b>$533M</b>, up 35%. ${a(SEC + '1101239/000110123926000178/a991eqix-q326xpr.htm', 'Q3 2026 release')}` },
+    ],
+    watch: 'What new rent comes in at when old leases renew, and how long signed tenants take to move in.',
+    bull: "Space with power is scarce, so landlords can raise rent. They also don't own the chips, so they skip the part that ages fastest.",
+    risk: 'These companies borrow to build, so high interest rates hurt. And a few giant tenants have a lot of bargaining power.',
+    pred: { call: "Digital Realty's waiting-to-start rent is still above $1.8B at the end of 2027.", why: 'New leases took about 17 months to start last quarter, so plenty of it begins in 2027. Staying above $1.8B means new signings keep refilling the pile.', chk: "Digital Realty's fourth-quarter 2027 results, February 2028.", wrong: 'its share of the backlog is $1.8B or less.' },
+  },
+  racks: {
+    stocks: [
+      { t: 'NVDA', name: 'Nvidia', role: 'Sells the GPUs, and more and more the whole rack: chips, switches and cables.',
+        num: `Data center revenue was <b>$107.6B</b> in one quarter, up 110%. ${a(SEC + '1045810/000104581026000088/q3fy27pr.htm', 'Q3 fiscal 2027 release')}` },
+      { t: 'AVGO', name: 'Broadcom', role: 'Helps giants design their own AI chips, and makes the switch chips that connect them.',
+        num: `Raised its fiscal 2027 AI revenue forecast to <b>$125B</b> from $115B. ${a('https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html', 'CNBC')}` },
+      { t: 'TSM', name: 'TSMC', role: 'Makes the most advanced chips for both of them. It gets paid whichever design wins.' },
+    ],
+    watch: 'How few buyers there are. Three direct customers made up 36% of Nvidia\'s revenue last quarter.',
+    bull: 'The next generation does more work per watt. When power is the limit, that alone is a reason to buy new chips.',
+    risk: 'This step falls first if the giants cut back. A factory with a three-year backlog has a cushion. A chip order can be pushed out much faster.',
+    pred: { call: 'Nvidia\'s data center revenue passes $500B in its next fiscal year.', why: 'Last quarter times four is about $430B, so it needs roughly 16% more than that pace. Its next fiscal year covers most of calendar 2027.', chk: "Nvidia's fiscal 2028 results, early 2028.", wrong: 'data center revenue is $500B or less.' },
+  },
+  cooling: {
+    stocks: [
+      { t: 'VRT', name: 'Vertiv', role: 'Sells both halves: power gear and cooling, including the CDUs that feed liquid-cooled racks.',
+        num: `Guided to about <b>50%</b> organic sales growth for the fourth quarter. ${a(SEC + '1674101/000162828026067707/q32026exhibit991vrt10282026.htm', 'Q3 2026 release')}` },
+      { t: 'MOD', name: 'Modine', role: 'A century-old radiator company that now makes chillers for data centers.',
+        num: `Data center sales grew <b>95%</b>, with over $1B of new orders in the quarter. ${a(SEC + '67347/000110465926122032/mod-ex99d2.htm', 'Q2 fiscal 2027 slides')}` },
+      { t: 'NVT', name: 'nVent', role: 'Makes liquid cooling gear, enclosures and electrical connections.',
+        num: `Sales rose <b>44%</b> to $1.5B. ${a('https://www.fool.com/earnings/call-transcripts/2026/10/30/nvent-electric-nvt-q3-2026-earnings-call-transcript/', 'Q3 2026 call')}` },
+    ],
+    watch: 'Whether new factories fill up. These companies are spending ahead of demand to add production lines.',
+    bull: "Air can't cool these racks, so liquid cooling comes with every new AI hall. Hotter chips mean more of it per building.",
+    risk: "Pumps and heat exchangers are easier to copy than GPUs. More suppliers could mean lower prices, and a chip that accepts warmer water needs fewer chillers.",
+    pred: { call: "Modine's data center sales top $2.5B in calendar 2027.", why: `Last quarter's $440M is a pace of about $1.76B a year. It also has a deal worth over $4B across 2027 to 2029. ${a(SEC + '67347/000110465926066291/mod-20260526xex99d1.htm', 'May 2026 release')}`, chk: 'Add up its four quarterly reports covering January to December 2027.', wrong: 'the four quarters total $2.5B or less.' },
+  },
+  network: {
+    stocks: [
+      { t: 'ANET', name: 'Arista', role: 'Makes the switches that tie racks into one big computer.',
+        num: `Expects AI network sales to double to about <b>$7B</b> in 2027. ${a('https://convergedigest.com/arista-q3-2026-ai-networking-2027-outlook/', 'Converge Digest')}` },
+      { t: 'GLW', name: 'Corning', role: 'Makes the glass fiber and cable, inside the hall and between cities.',
+        num: `Optical sales rose <b>44%</b> to $2.38B. ${a(SEC + '24741/000002474126000273/glw-20261027xex99xq32026.htm', 'Q3 2026 release')}` },
+      { t: 'LITE', name: 'Lumentum', role: 'Makes the tiny lasers that turn electrical signals into light.',
+        num: `A new customer win came with over <b>$5B</b> of purchase commitments. ${a(SEC + '1633978/000162828026068655/lite_ex991xq1fy27.htm', 'Q1 fiscal 2027 release')}` },
+    ],
+    watch: 'Laser supply. A missing part that costs a tiny share of the rack can still hold up the whole rack.',
+    bull: 'Clusters keep growing, and connections grow with them. Copper only reaches a few meters at these speeds, so more links move to light.',
+    risk: 'Optics has a history of shortage, then overbuilding, then falling prices. Everyone is adding capacity right now.',
+    pred: { call: 'AI lasers are still in short supply at the end of 2027.', why: `Lumentum's CEO has said its optical parts are sold out into early 2029. ${a('https://cloudnews.tech/ai-optics-laser-shortage-2029-lumentum-coherent/', 'CloudNews')} New laser factories take years.`, chk: "What Lumentum and Coherent say about supply on their early 2028 calls.", wrong: 'either one says supply has caught up with demand.' },
+  },
+  money: {
+    stocks: [
+      { t: 'AMZN', name: 'Amazon', role: 'The biggest single spender. Microsoft (MSFT), Alphabet (GOOGL) and Meta (META) are the other three.',
+        num: `Expects about <b>$220B</b> of capex in 2026. ${a(SEC + '1018724/000101872426000038/amzn-20260930xex991.htm', 'Q3 2026 release')}` },
+      { t: 'ORCL', name: 'Oracle', role: 'Rents AI computing to customers such as OpenAI, and borrows heavily to build it.',
+        num: `Signed future contracts total <b>$638B</b>, down from $664B a quarter earlier. ${a('https://stockanalysis.com/news/orcl-q2-fy2027-earnings-beat/', 'StockAnalysis')}` },
+      { t: 'CRWV', name: 'CoreWeave', role: 'The largest pure GPU landlord. The clearest bet on the calculator below.',
+        num: `Last quarter it made <b>$207M</b> from operations and paid <b>$846M</b> in interest. Its backlog is $132.5B. ${a(SEC + '1769628/000176962826000461/coreweave3q26earningspress.htm', 'Q3 2026 release')}` },
+    ],
+    watch: 'Free cash flow, then who is lending. When spending outruns the cash coming in, the lender decides how long it lasts.',
+    bull: 'AI revenue grows into the buildings. Old chips keep renting for smaller jobs, so they last six years and the math works.',
+    risk: 'Rent falls faster than the loans get paid down. The debt is fixed, the price of a GPU hour is not, and the weakest borrower finds out first.',
+    pred: { call: 'Amazon, Microsoft, Alphabet and Meta spend over $1 trillion on capex in 2027.', why: `That is up from roughly $730B in 2026. All four have signaled more spending, but none has given a 2027 total. Stifel's forecast is $1.1 trillion. ${a('https://cryptobriefing.com/stifel-hyperscaler-capex-1-1-trillion-2027/', 'Crypto Briefing')}`, chk: 'Their fourth-quarter 2027 results, late January 2028.', wrong: 'the four add up to $1 trillion or less.' },
   },
 };
 
@@ -1068,7 +1244,8 @@ halo.position.y = 0.11;
 halo.visible = false;
 scene.add(halo);
 
-let selected = null, hovered = null;
+let selected = null, hovered = null, outlookOpen = false;
+let tab = 'how';   // stays put as you move between steps
 
 function applyLook() {
   for (const s of Object.values(sections)) {
@@ -1087,7 +1264,7 @@ function applyLook() {
     el.classList.toggle('on', id === selected);
     el.classList.toggle('dim', !!selected && id !== selected);
   }
-  const step = selected ? INFO[selected].step : null;
+  const step = selected ? INFO[selected].step : outlookOpen ? 'outlook' : null;
   document.querySelectorAll('.chip').forEach((c) => c.classList.toggle('on', c.dataset.step === step));
 }
 
@@ -1119,8 +1296,10 @@ function placeHalo(s) {
   halo.userData.rx = s.size.x / 2 + 0.8;
   halo.userData.rz = s.size.z / 2 + 0.8;
 }
-function select(id) {
+function select(id, toTab) {
+  if (toTab) tab = toTab;
   selected = id;
+  outlookOpen = false;
   if (id === 'gas') { gasOn = true; gasFlow.on = true; }
   const s = sections[id];
   halo.visible = true;
@@ -1130,8 +1309,19 @@ function select(id) {
   document.body.classList.add('focused');
   applyLook();
 }
+function showOutlook() {
+  selected = null;
+  outlookOpen = true;
+  halo.visible = false;
+  document.body.classList.add('focused');
+  renderOutlook();
+  applyLook();
+  flyTo(homeTarget(), HOME_ZOOM);
+}
 function clearSelection(resetCam = true) {
   selected = null;
+  outlookOpen = false;
+  setHash('');
   halo.visible = false;
   panel.classList.remove('open');
   document.body.classList.remove('focused');
@@ -1154,6 +1344,15 @@ STEPS.forEach((st, i) => {
   b.addEventListener('click', () => select(ORDER.find((id) => INFO[id].step === st.key)));
   flowEl.appendChild(b);
 });
+{
+  const b = document.createElement('button');
+  b.className = 'chip';
+  b.dataset.step = 'outlook';
+  b.innerHTML = '<span class="n">📈</span><span class="lbl">2027</span>';
+  b.setAttribute('aria-label', '2027 scoreboard');
+  b.addEventListener('click', () => showOutlook());
+  flowEl.appendChild(b);
+}
 
 const pinsEl = document.getElementById('pins');
 const pinEls = {};
@@ -1189,27 +1388,107 @@ const WIDGETS = {
   bill: [billHTML, bindBill],
 };
 
+/* Links like #racks/stocks open a step on a given tab, so a post can point at one */
+const TABS = [['how', 'How it works'], ['stocks', 'Stocks'], ['2027', '2027']];
+const PAGE = 'https://mananpatel.info/data-center/';
+function setHash(h) {
+  if (!EMBED) history.replaceState(null, '', h ? '#' + h : location.pathname + location.search);
+}
+function openHash() {
+  const [id, t] = location.hash.slice(1).split('/');
+  if (id === 'outlook') showOutlook();
+  else if (Object.hasOwn(INFO, id)) select(id, TABS.some(([k]) => k === t) ? t : 'how');
+}
+window.addEventListener('hashchange', openHash);
+
+const FINE = `<p class="fine">Examples of who gets paid, not picks. Not financial advice. Figures are the latest reported as of ${AS_OF}.</p>`;
+const shareHTML = (text, hash) => `<div class="share">
+  <a class="btn" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(PAGE + '#' + hash)}">Post on X</a>
+  <button class="btn ghost" data-copy="${PAGE}#${hash}">Copy link</button>
+</div>`;
+
+function howHTML(info, w) {
+  return `<ul class="body-list">${info.body.map((b) => `<li>${b}</li>`).join('')}</ul>
+    ${w ? w[0]() : ''}
+    ${info.facts ? `<div class="facts"><div class="facts-h">📊 From <a class="src" href="${info.src.url}" target="_blank" rel="noopener">${info.src.name}</a></div><ul>${info.facts.map((b) => `<li>${b}</li>`).join('')}</ul></div>` : ''}`;
+}
+function stocksHTML(iv) {
+  return iv.stocks.map((c) => `<div class="co">
+      <div class="co-h"><span class="tk">${c.t}</span>${c.name}</div>
+      <p>${c.role}</p>${c.num ? `<p class="num">${c.num}</p>` : ''}
+    </div>`).join('') +
+    `<div class="facts"><div class="facts-h">👀 What to watch</div><p class="status">${iv.watch}</p></div>${FINE}`;
+}
+function outlookHTML(id, iv, w) {
+  const p = iv.pred;
+  return `<div class="case pred"><div class="h">🎯 2027 prediction</div>
+      <p class="call">${p.call}</p><p>${p.why}</p>
+      <p class="chk"><b>Check it:</b> ${p.chk}</p><p class="chk"><b>Wrong if</b> ${p.wrong}</p></div>
+    <div class="case bull"><div class="h">🐂 Bull case</div><p>${iv.bull}</p></div>
+    <div class="case risk"><div class="h">⚠️ Risk</div><p>${iv.risk}</p></div>
+    ${w ? w[0]() : ''}
+    ${shareHTML(`2027 prediction: ${p.call} Agree?`, id + '/2027')}${FINE}`;
+}
+
 function renderPanel(id) {
-  const info = INFO[id];
+  const info = INFO[id], iv = INVEST[id];
   const st = STEPS.find((s) => s.key === info.step);
   const idx = ORDER.indexOf(id);
-  const w = WIDGETS[info.widget];
+  // The GPU payback calculator is the 2027 debate in miniature, so it shows on every tab of the bill
+  const w = tab === 'how' || info.widget === 'bill' ? WIDGETS[info.widget] : null;
   panelBody.innerHTML = `
     <span class="step-tag">${st.key === 'bill' ? '💵 Whole campus' : 'Step ' + st.n} · ${st.label}</span>
     <h2><span class="e">${info.emoji}</span>${info.title}</h2>
     <p class="tagline">${info.tagline}</p>
-    <ul class="body-list">${info.body.map((b) => `<li>${b}</li>`).join('')}</ul>
-    ${w ? w[0]() : ''}
-    ${info.facts ? `<div class="facts"><div class="facts-h">📊 From <a class="src" href="${info.src.url}" target="_blank" rel="noopener">${info.src.name}</a></div><ul>${info.facts.map((b) => `<li>${b}</li>`).join('')}</ul></div>` : ''}
+    <div class="tabs" role="group" aria-label="View">${TABS.map(([k, label]) => `<button data-tab="${k}" aria-pressed="${k === tab}" class="${k === tab ? 'on' : ''}">${label}</button>`).join('')}</div>
+    ${tab === 'stocks' ? stocksHTML(iv) + (w ? w[0]() : '') : tab === '2027' ? outlookHTML(id, iv, w) : howHTML(info, w)}
   `;
   panelBody.scrollTop = 0;
   document.getElementById('count').textContent = `${idx + 1} / ${ORDER.length}`;
-  document.getElementById('prev-btn').disabled = idx === 0;
-  document.getElementById('prev-btn').style.opacity = idx === 0 ? 0.4 : 1;
-  document.getElementById('next-btn').textContent = idx === ORDER.length - 1 ? 'Done ✓' : 'Next →';
+  setNav(idx === 0, idx === ORDER.length - 1 ? '2027 →' : 'Next →');
   panel.classList.add('open');
+  setHash(tab === 'how' ? id : `${id}/${tab}`);
   if (w) w[1]();
 }
+function setNav(noPrev, nextLabel) {
+  const prev = document.getElementById('prev-btn');
+  prev.disabled = noPrev;
+  prev.style.opacity = noPrev ? 0.4 : 1;
+  document.getElementById('next-btn').textContent = nextLabel;
+}
+
+function renderOutlook() {
+  panelBody.innerHTML = `
+    <span class="step-tag">📈 Whole campus · 2027</span>
+    <h2><span class="e">🎯</span>The 2027 scoreboard</h2>
+    <p class="tagline">Ten predictions, one per stop. Each can turn out wrong.</p>
+    <div class="case bull"><div class="h">🐂 If the bulls are right</div><p>Power stays the limit, chips stay rented and AI revenue grows into the buildings. Suppliers with long backlogs keep shipping even if new orders slow.</p></div>
+    <div class="case risk"><div class="h">⚠️ If the bears are right</div><p>One giant cuts its budget or one big borrower can't refinance. Chip orders fall first, builders and equipment makers follow as backlogs run down, and the debt stays.</p></div>
+    <h3 class="sec-h">The predictions, by step</h3>
+    <div class="score">${ORDER.map((id) => `<button data-go="${id}"><span>${INFO[id].emoji}</span><span>${INVEST[id].pred.call}</span><span class="go">›</span></button>`).join('')}</div>
+    <p class="fine">Made ${AS_OF}. Tap one for the reasoning and what would prove it wrong.</p>
+    ${shareHTML('Ten checkable 2027 predictions for the AI data center buildout, one for each step from the land to the bill. Which one is wrong?', 'outlook')}
+    ${FINE}`;
+  panelBody.scrollTop = 0;
+  document.getElementById('count').textContent = '2027';
+  setNav(false, 'Done ✓');
+  panel.classList.add('open');
+  setHash('outlook');
+}
+
+panelBody.addEventListener('click', async (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.tab) {
+    tab = b.dataset.tab;
+    renderPanel(selected);
+    panelBody.querySelector(`[data-tab="${tab}"]`).focus({ preventScroll: true });
+  } else if (b.dataset.go) select(b.dataset.go, '2027');
+  else if (b.dataset.copy) {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied ✓'; }
+    catch { window.prompt('Copy this link', b.dataset.copy); }
+  }
+});
 
 const segHTML = (name, items, on) => `<div class="seg" data-seg="${name}">${items.map(([k, label]) => `<button data-k="${k}" class="${k === on ? 'on' : ''}">${label}</button>`).join('')}</div>`;
 function bindSeg(root, name, onPick) {
@@ -1366,10 +1645,18 @@ function bindSched() {
 
 /* Widget: the bill, per GPU */
 const billState = { price: 2.9, util: 70, life: 5 };
+// Made-up settings to show how the same GPU swings, not forecasts
+const SCENARIOS = {
+  bear: { name: '🐻 Bear', price: 2, util: 60, life: 3 },
+  base: { name: '😐 Middle', price: 2.9, util: 70, life: 5 },
+  bull: { name: '🐂 Bull', price: 3.5, util: 85, life: 6 },
+};
+const scenarioKey = () => Object.keys(SCENARIOS).find((k) => ['price', 'util', 'life'].every((f) => SCENARIOS[k][f] === billState[f]));
 function billHTML() {
   return `<div class="widget" id="w-bill">
     <h3>Does one GPU pay for itself?</h3>
-    <p class="hint">One GPU's share of the campus: about $${fmt(RACK_COST / GPU_PER_RACK / 1000)}k of chip and network gear, plus $${fmt(SHELL_PER_MW / (1000 / RACK_KW * GPU_PER_RACK) / 1000)}k of building spread over ${BUILDING_LIFE} years. Power at ${Math.round(POWER_PRICE * 100)}¢/kWh, plus $${fmt(OTHER_OPEX)} a year for staff and repairs.</p>
+    <p class="hint">One GPU's share of the campus: about $${fmt(RACK_COST / GPU_PER_RACK / 1000)}k of chip and network gear, plus $${fmt(SHELL_PER_MW / (1000 / RACK_KW * GPU_PER_RACK) / 1000)}k of building spread over ${BUILDING_LIFE} years. Power at ${Math.round(POWER_PRICE * 100)}¢/kWh, plus $${fmt(OTHER_OPEX)} a year for staff and repairs. Try a made-up scenario, then drag.</p>
+    ${segHTML('s', Object.entries(SCENARIOS).map(([k, c]) => [k, c.name]), scenarioKey())}
     <div class="lbl-row"><span>Rental price per GPU-hour</span><span id="bl-pv"></span></div>
     <input type="range" id="bl-p" min="1" max="6" step="0.1" value="${billState.price}" aria-label="Rental price per GPU hour">
     <div class="lbl-row"><span>Hours actually rented</span><span id="bl-uv"></span></div>
@@ -1381,11 +1668,13 @@ function billHTML() {
   </div>`;
 }
 function bindBill() {
+  const root = document.getElementById('w-bill');
   const pEl = document.getElementById('bl-p'), uEl = document.getElementById('bl-u'), lEl = document.getElementById('bl-l');
   const chip = RACK_COST / GPU_PER_RACK;
   const shell = SHELL_PER_MW / ((1000 / RACK_KW) * GPU_PER_RACK);
   const update = () => {
     billState.price = +pEl.value; billState.util = +uEl.value; billState.life = +lEl.value;
+    root.querySelectorAll('[data-seg="s"] button').forEach((b) => b.classList.toggle('on', b.dataset.k === scenarioKey()));
     const hours = 8760 * billState.util / 100;
     const rev = billState.price * hours;
     const power = (RACK_KW / GPU_PER_RACK) * 1.2 * hours * POWER_PRICE;
@@ -1411,22 +1700,25 @@ function bindBill() {
           (payback > billState.life
             ? `That's longer than the chip stays useful. <b>It wears out before it pays you back.</b>`
             : `That's inside the chip's life, so this one works, if the price holds.`)) +
-      ` Across a 1 GW campus that's about <b>${campusProfit < 0 ? '−' : ''}${bil(Math.abs(campusProfit))}</b> a year of ${campusProfit < 0 ? 'losses' : 'profit'}. Now drag the chip life from 6 years to 3 and watch the same campus change.`;
+      ` Across a 1 GW campus that's about <b>${campusProfit < 0 ? '−' : ''}${bil(Math.abs(campusProfit))}</b> a year of ${campusProfit < 0 ? 'losses' : 'profit'}.${billState.life > 3 ? ' Now drag the chip life down to 3 years and watch the same campus change.' : ''}`;
   };
   [pEl, uEl, lEl].forEach((e) => e.addEventListener('input', update));
+  bindSeg(root, 's', (k) => { const c = SCENARIOS[k]; pEl.value = c.price; uEl.value = c.util; lEl.value = c.life; update(); });
   update();
 }
 
 function step(dir) {
   const idx = selected ? ORDER.indexOf(selected) : -1;
+  if (outlookOpen) { if (dir > 0) clearSelection(); else select(ORDER[ORDER.length - 1]); return; }
   const next = idx + dir;
-  if (next >= ORDER.length) { clearSelection(); return; }
+  if (next >= ORDER.length) { showOutlook(); return; }
   if (next >= 0) select(ORDER[next]);
 }
 document.getElementById('next-btn').addEventListener('click', () => step(1));
 document.getElementById('prev-btn').addEventListener('click', () => step(-1));
 document.getElementById('close-btn').addEventListener('click', () => clearSelection());
-document.getElementById('tour-btn').addEventListener('click', () => select(ORDER[0]));
+document.getElementById('tour-btn').addEventListener('click', () => select(ORDER[0], 'how'));
+document.getElementById('outlook-btn').addEventListener('click', () => showOutlook());
 document.getElementById('reset-btn').addEventListener('click', () => clearSelection());
 
 const MOVE_KEYS = {
@@ -1557,6 +1849,7 @@ function frame() {
 
 applyLook();
 renderer.domElement.style.cursor = 'grab';
+openHash();
 frame();
 requestAnimationFrame(() => document.getElementById('loading').classList.add('gone'));
 </script>
