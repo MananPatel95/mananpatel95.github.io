@@ -962,6 +962,20 @@
             padding: 1.25rem 1rem 2.5rem;
           }
         }
+        .tool-mark {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 38px;
+          height: 22px;
+          margin-right: 10px;
+          flex-shrink: 0;
+          border: 1px solid currentColor;
+          font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+          font-size: 12px;
+          font-weight: 500;
+          line-height: 1;
+        }
       </style>
 </head>
 <body class="bg-background-light dark:bg-background-dark font-sans text-text-light dark:text-text-dark transition-colors duration-300">
@@ -1070,31 +1084,31 @@
     <h2 class="text-xl font-bold text-text-light dark:text-text-dark mb-6">Tools</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <a href="tools/gex-dashboard.html" class="block p-4 rounded-lg border border-border-light dark:border-border-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center">GEX Dashboard <span class="text-green-500 ml-2">●</span></h3>
+            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center"><span class="tool-mark" aria-hidden="true">γ</span>GEX Dashboard <span class="text-green-500 ml-2">●</span></h3>
             <p class="text-secondary-text-light dark:text-secondary-text-dark secondary-text">Watchlist of gamma exposure, call and put walls, and a strike-by-strike column view. Delayed CBOE data.</p>
         </a>
         <a href="tools/futures-profit-calculator.html" class="block p-4 rounded-lg border border-border-light dark:border-border-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center">📈 Futures Profit Calculator <span class="text-green-500 ml-2">●</span></h3>
+            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center"><span class="tool-mark" aria-hidden="true">/ES</span>Futures Profit Calculator <span class="text-green-500 ml-2">●</span></h3>
             <p class="text-secondary-text-light dark:text-secondary-text-dark secondary-text">Calculate P&L for ES, NQ, MNQ, CL, MCL, GC, MGC and more futures contracts</p>
         </a>
         <a href="tools/investment-calculator.html" class="block p-4 rounded-lg border border-border-light dark:border-border-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center">📊 Investment Calculator <span class="text-green-500 ml-2">●</span></h3>
+            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center"><span class="tool-mark" aria-hidden="true">1+r</span>Investment Calculator <span class="text-green-500 ml-2">●</span></h3>
             <p class="text-secondary-text-light dark:text-secondary-text-dark secondary-text">Compound interest calculator with fixed or variable annual rates</p>
         </a>
         <a href="tools/stripe-fee-calculator.html" class="block p-4 rounded-lg border border-border-light dark:border-border-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center">💸 Stripe Fee Calculator <span class="text-green-500 ml-2">●</span></h3>
+            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center"><span class="tool-mark" aria-hidden="true">2.9%</span>Stripe Fee Calculator <span class="text-green-500 ml-2">●</span></h3>
             <p class="text-secondary-text-light dark:text-secondary-text-dark secondary-text">100% Free, Multiple Currencies Supported</p>
         </a>
         <a href="tools/tax-suite.html" class="block p-4 rounded-lg border border-border-light dark:border-border-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center">🧮 Tax Suite — Return Estimator <span class="text-green-500 ml-2">●</span></h3>
+            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center"><span class="tool-mark" aria-hidden="true">T1</span>Tax Suite — Return Estimator <span class="text-green-500 ml-2">●</span></h3>
             <p class="text-secondary-text-light dark:text-secondary-text-dark secondary-text">T4, pension, RDSP, T5008/trading, RRSP, WFH — approximate tax owed or refund (AB · BC · ON)</p>
         </a>
         <a href="tools/rdsp-calculator.html" class="block p-4 rounded-lg border border-border-light dark:border-border-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center">💰 RDSP Calculator <span class="text-green-500 ml-2">●</span></h3>
+            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center"><span class="tool-mark" aria-hidden="true">3:1</span>RDSP Calculator <span class="text-green-500 ml-2">●</span></h3>
             <p class="text-secondary-text-light dark:text-secondary-text-dark secondary-text">Enhanced RDSP calculator with advanced withdrawal planning and CRA rules</p>
         </a>
         <a href="tools/retirement-calculator.html" class="block p-4 rounded-lg border border-border-light dark:border-border-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center">🏖️ Retirement Calculator <span class="text-green-500 ml-2">●</span></h3>
+            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center"><span class="tool-mark" aria-hidden="true">65</span>Retirement Calculator <span class="text-green-500 ml-2">●</span></h3>
             <p class="text-secondary-text-light dark:text-secondary-text-dark secondary-text">Plan TFSA, RRSP &amp; Taxable growth with CPP/OAS and compare withdrawal strategies</p>
         </a>
     </div>
