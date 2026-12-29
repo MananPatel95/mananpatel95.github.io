@@ -180,9 +180,11 @@ expenses, grow sales, and be careful who you hire.
   shopping local; 1,000+ users, 100 merchants. See Experience.
 - **VAAI** (https://vaai.ca/): AI texting and lead engagement for high-touch
   services. (No further details are available here; point to the site.)
-- **PsychDirectory** (https://psychdirectory.ca/), in progress: connects people
+- **PsychDirectory** (https://psychdirectory.ca/), live: connects people
   with qualified mental health professionals across Canada. (No further
   details here.)
+- **Stratford Weekender** (https://stratfordweekender.ca/), live: things to do in
+  Stratford, Ontario, plus a free weekly newsletter.
 - **Try Everything** (https://tryeverything.ca/): try everything on the menu at
   new restaurants. (No further details here.)
 
