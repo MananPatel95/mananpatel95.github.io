@@ -56,7 +56,7 @@ small and medium businesses.
   rollout to live customer traffic, and ongoing monitoring of resolution and
   escalation rates.
 
-### Team Lead and Software Engineer (iOS and Full Stack), Environment and Climate Change Canada (Calgary, remote), Mar 2023 to present
+### Software Engineer, Environment and Climate Change Canada (Calgary, remote), Mar 2023 to present
 - Engineer on WeatherCAN, Canada's #3 weather app, with 5M+ monthly active users.
 - Leads a team of 4 engineers delivering weather dissemination modernization
   goals across Weather.gc.ca, iOS and Android.
@@ -76,7 +76,8 @@ receipt-to-cash redemption.
   two-sided marketplace matching.
 - Architecture: React Native, Node.js (Express), TypeScript, MongoDB,
   PostgreSQL, CI/CD. Grew to 1,000+ users and 100 merchants.
-- Raised a $100K SAFE plus $50K in grants (Alberta Innovates, SR&ED), and
+- Raised a $100K SAFE plus $50K in non-dilutive funding (Alberta Innovates
+  and SR&ED tax credits), and
   returned 90% of investor capital when the company wound down.
 - Lessons he wrote up (https://mananpatel.info/blog/rentplay-lessons-first-startup.html):
   find co-founders who complement you; validate before you build; distribution
@@ -84,7 +85,7 @@ receipt-to-cash redemption.
 
 ### iOS Engineer, Wattpad (Toronto, remote), Aug 2021 to Mar 2023
 - Lead engineer for the new Wattpad Comments experience, in an app with 90M+
-  users. Engagement went up 300% (tripled).
+  users. Engagement increased by 300%.
 - Managed bi-monthly releases at a 99.9% crash-free rate, and did 100+ code
   reviews.
 - Also shipped experiments, including speech-to-text and early AI video
@@ -246,7 +247,8 @@ For details beyond what's below, suggest asking him directly.
 - Built investor-focused explainers: Tiny Mine (Lassonde Curve, mine
   economics) and Tiny Oilfield (wildcat odds, shale-well NPV, decline curves),
   each showing who gets paid at each step and what moves the stock.
-- Startup funding experience: raised a $100K SAFE and $50K in grants for
+- Startup funding experience: raised a $100K SAFE and $50K in non-dilutive
+  funding (Alberta Innovates and SR&ED tax credits) for
   RentPlay. His takeaway: cashflow beats VC money for most early companies.
 - Personal finance tools: tax estimator, RDSP, retirement and investment
   calculators.

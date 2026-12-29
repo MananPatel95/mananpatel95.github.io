@@ -6,7 +6,7 @@
 
 (function () {
   // Paste your Worker URL here after `npx wrangler deploy` (ends in /chat).
-  const DEFAULT_ENDPOINT = "https://manan-chatbot.manan-patel-962.workers.dev/chat";
+  const DEFAULT_ENDPOINT = "https://manan-chatbot.flowboard-7k2x.workers.dev/chat";
 
   const script = document.currentScript;
   const ENDPOINT = (script && script.dataset.endpoint) || DEFAULT_ENDPOINT;
