@@ -962,6 +962,12 @@
             padding: 1.25rem 1rem 2.5rem;
           }
         }
+        .tool-icon {
+          width: 24px;
+          height: 24px;
+          margin-right: 9px;
+          flex-shrink: 0;
+        }
       </style>
 </head>
 <body class="bg-background-light dark:bg-background-dark font-sans text-text-light dark:text-text-dark transition-colors duration-300">
@@ -1074,31 +1080,31 @@
     <h2 class="text-xl font-bold text-text-light dark:text-text-dark mb-6">Tools</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <a href="tools/gex-dashboard.html" class="block p-4 rounded-lg border border-border-light dark:border-border-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center">GEX Dashboard <span class="text-green-500 ml-2">●</span></h3>
+            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center"><svg class="tool-icon" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="9" fill="#0b0c0e"/><path fill="#c6f135" d="M25 8h9v6h-9zM25 17h17v6H25zM25 26h11v6H25zM25 35h5v6h-5z"/><path fill="#f0524f" d="M18 8h5v6h-5zM15 17h8v6h-8zM6 26h17v6H6zM12 35h11v6H12z"/></svg>GEX Dashboard <span class="text-green-500 ml-2">●</span></h3>
             <p class="text-secondary-text-light dark:text-secondary-text-dark secondary-text">Watchlist of gamma exposure, call and put walls, and a strike-by-strike column view. Delayed CBOE data.</p>
         </a>
         <a href="tools/futures-profit-calculator.html" class="block p-4 rounded-lg border border-border-light dark:border-border-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center">📈 Futures Profit Calculator <span class="text-green-500 ml-2">●</span></h3>
+            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center"><svg class="tool-icon" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="9" fill="#0b0c0e"/><path stroke="#f0524f" stroke-width="2.5" d="M12 15v26"/><path fill="#f0524f" d="M7 21h10v14H7z"/><path stroke="#c6f135" stroke-width="2.5" d="M24 17v24M36 5v26"/><path fill="#c6f135" d="M19 22h10v14H19zM31 10h10v16H31z"/></svg>Futures Profit Calculator <span class="text-green-500 ml-2">●</span></h3>
             <p class="text-secondary-text-light dark:text-secondary-text-dark secondary-text">Calculate P&L for ES, NQ, MNQ, CL, MCL, GC, MGC and more futures contracts</p>
         </a>
         <a href="tools/investment-calculator.html" class="block p-4 rounded-lg border border-border-light dark:border-border-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center">📊 Investment Calculator <span class="text-green-500 ml-2">●</span></h3>
+            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center"><svg class="tool-icon" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="9" fill="#0b0c0e"/><path fill="#c6f135" fill-opacity=".28" d="M5 40C22 38 34 30 42 7v33z"/><path fill="#8b9099" d="M5 40l37-7v7z"/><path fill="none" stroke="#c6f135" stroke-width="4" stroke-linecap="round" d="M6 39C22 37 34 29 42 8"/></svg>Investment Calculator <span class="text-green-500 ml-2">●</span></h3>
             <p class="text-secondary-text-light dark:text-secondary-text-dark secondary-text">Compound interest calculator with fixed or variable annual rates</p>
         </a>
         <a href="tools/stripe-fee-calculator.html" class="block p-4 rounded-lg border border-border-light dark:border-border-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center">💸 Stripe Fee Calculator <span class="text-green-500 ml-2">●</span></h3>
+            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center"><svg class="tool-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x=".75" y=".75" width="46.5" height="46.5" rx="8.5" fill="#f5f3ee" stroke="#d9d3c6" stroke-width="1.5"/><path fill="#1a1a1a" d="M7 8h26v32H7z"/><path fill="#b89b72" d="M36 8h5v32h-5z"/></svg>Stripe Fee Calculator <span class="text-green-500 ml-2">●</span></h3>
             <p class="text-secondary-text-light dark:text-secondary-text-dark secondary-text">100% Free, Multiple Currencies Supported</p>
         </a>
         <a href="tools/tax-suite.html" class="block p-4 rounded-lg border border-border-light dark:border-border-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center">🧮 Tax Suite — Return Estimator <span class="text-green-500 ml-2">●</span></h3>
+            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center"><svg class="tool-icon" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="9" fill="#0f172a"/><path fill="#fff" d="M7 11h34v26H7z"/><path stroke="#0f172a" stroke-width="2.5" d="M7 19h34M24 19v18M7 28h34"/><path fill="#d52b1e" d="M25.3 29.3H41V37H25.3z"/></svg>Tax Suite — Return Estimator <span class="text-green-500 ml-2">●</span></h3>
             <p class="text-secondary-text-light dark:text-secondary-text-dark secondary-text">T4, pension, RDSP, T5008/trading, RRSP, WFH — approximate tax owed or refund (AB · BC · ON)</p>
         </a>
         <a href="tools/rdsp-calculator.html" class="block p-4 rounded-lg border border-border-light dark:border-border-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center">💰 RDSP Calculator <span class="text-green-500 ml-2">●</span></h3>
+            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center"><svg class="tool-icon" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="9" fill="#4f46e5"/><path fill="#fff" d="M8 30h13v10H8z"/><path fill="#c7d2fe" d="M27 30h13v10H27zM27 18.5h13v10H27zM27 7h13v10H27z"/></svg>RDSP Calculator <span class="text-green-500 ml-2">●</span></h3>
             <p class="text-secondary-text-light dark:text-secondary-text-dark secondary-text">Enhanced RDSP calculator with advanced withdrawal planning and CRA rules</p>
         </a>
         <a href="tools/retirement-calculator.html" class="block p-4 rounded-lg border border-border-light dark:border-border-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center">🏖️ Retirement Calculator <span class="text-green-500 ml-2">●</span></h3>
+            <h3 class="font-semibold text-sm text-text-light dark:text-text-dark mb-1 flex items-center"><svg class="tool-icon" viewBox="0 0 48 48" aria-hidden="true"><clipPath id="retirement-icon-clip"><rect width="48" height="48" rx="9"/></clipPath><g clip-path="url(#retirement-icon-clip)"><rect width="48" height="48" fill="#eef2ff"/><path fill="#4f46e5" d="M0 48V42C14 38 20 26 27 8c6 14 12 23 21 27v13z"/><path fill="#10b981" d="M0 48v-3c14-2 21-11 27-21 6 9 13 15 21 17v7z"/><path fill="#3b82f6" d="M0 48c14 0 21-5 27-11 6 5 13 8 21 9v2z"/></g></svg>Retirement Calculator <span class="text-green-500 ml-2">●</span></h3>
             <p class="text-secondary-text-light dark:text-secondary-text-dark secondary-text">Plan TFSA, RRSP &amp; Taxable growth with CPP/OAS and compare withdrawal strategies</p>
         </a>
     </div>
