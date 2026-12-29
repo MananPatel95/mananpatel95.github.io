@@ -1,4 +1,4 @@
-// Site chatbot widget: a floating bubble that opens a chat panel.
+// Site chatbot widget: a floating button that opens a chat panel.
 // Add to any page with:
 //   <script src="/js/chatbot.js" defer></script>
 // It talks to the Cloudflare Worker in /chatbot/worker. A page can point at a
@@ -20,59 +20,79 @@
   const GREETING =
     "Hi! I'm Manan's assistant. Ask me anything about his experience, projects, education or interests.";
 
+  // Colours, borders and radii mirror the homepage (index.html): flat black on
+  // white, 1px rules, monospace for secondary text.
   const css = `
-    #mp-chat-btn{position:fixed;right:20px;bottom:20px;z-index:9999;width:56px;height:56px;border-radius:9999px;border:0;background:#E83D99;color:#fff;font-size:26px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.2);transition:transform .15s}
-    #mp-chat-btn:hover{transform:scale(1.06)}
-    #mp-chat{position:fixed;right:20px;bottom:88px;z-index:9999;width:min(380px,calc(100vw - 32px));height:min(540px,calc(100vh - 120px));display:none;flex-direction:column;overflow:hidden;border-radius:.75rem;border:1px solid #E5E7EB;background:#fff;color:#111827;font-family:Inter,sans-serif;font-size:14px;box-shadow:0 12px 40px rgba(0,0,0,.18)}
+    #mp-chat-btn,#mp-chat{--mp-bg:#fff;--mp-text:#111827;--mp-muted:#6B7280;--mp-edge:#000;--mp-rule:#000;--mp-soft:#E5E7EB;--mp-hover:#F9FAFB;--mp-fill:#111;--mp-on-fill:#fff;box-sizing:border-box;font-family:Inter,sans-serif;color:var(--mp-text);background:var(--mp-bg);border:1px solid var(--mp-edge)}
+    .dark #mp-chat-btn,.dark #mp-chat{--mp-bg:#121212;--mp-text:#E5E7EB;--mp-muted:#9CA3AF;--mp-edge:#9CA3AF;--mp-rule:#374151;--mp-soft:#374151;--mp-hover:#1F2937;--mp-fill:#E5E7EB;--mp-on-fill:#111}
+    #mp-chat-btn{position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:.75rem;font-size:14px;font-weight:600;line-height:1;cursor:pointer;transition:background-color .15s}
+    #mp-chat-btn:hover{background:var(--mp-hover)}
+    #mp-chat-btn[hidden]{display:none}
+    #mp-chat{position:fixed;right:20px;bottom:20px;z-index:9999;width:min(380px,calc(100vw - 32px));height:min(540px,calc(100vh - 40px));display:none;flex-direction:column;overflow:hidden;border-radius:.75rem;font-size:14px;line-height:1.5}
     #mp-chat.open{display:flex}
-    #mp-chat header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #E5E7EB;font-weight:600}
-    #mp-chat header small{display:block;font-weight:400;color:#6B7280;font-size:12px}
-    #mp-chat header button{border:0;background:none;color:inherit;font-size:20px;cursor:pointer}
-    #mp-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
-    .mp-msg{max-width:85%;padding:9px 12px;border-radius:.75rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
-    .mp-msg a{color:inherit;text-decoration:underline}
-    .mp-bot{align-self:flex-start;background:#F3F4F6}
-    .mp-user{align-self:flex-end;background:#E83D99;color:#fff}
-    .mp-typing{color:#6B7280;font-style:italic}
-    #mp-sugg{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
-    #mp-sugg button{border:1px solid #E5E7EB;background:none;color:inherit;border-radius:9999px;padding:5px 10px;font-size:12px;cursor:pointer}
-    #mp-sugg button:hover{border-color:#E83D99}
-    #mp-form{display:flex;gap:8px;padding:10px;border-top:1px solid #E5E7EB}
-    #mp-input{flex:1;min-width:0;border:1px solid #E5E7EB;border-radius:.5rem;padding:9px 10px;font:inherit;background:transparent;color:inherit}
-    #mp-input:focus{outline:2px solid #E83D99;outline-offset:-1px;border-color:transparent}
-    #mp-form button{border:0;border-radius:.5rem;background:#E83D99;color:#fff;padding:0 14px;font-weight:600;cursor:pointer}
-    #mp-form button:disabled{opacity:.5;cursor:default}
-    #mp-form #mp-mic{background:none;color:inherit;border:1px solid #E5E7EB;padding:0 10px;font-size:16px}
-    #mp-form #mp-mic.listening{background:#E83D99;color:#fff;border-color:#E83D99;animation:mp-pulse 1.2s infinite}
-    @keyframes mp-pulse{50%{box-shadow:0 0 0 6px rgba(232,61,153,.25)}}
-    .dark #mp-form #mp-mic{border-color:#374151}
-    .dark #mp-chat{background:#1F2937;color:#E5E7EB;border-color:#374151}
-    .dark #mp-chat header,.dark #mp-form{border-color:#374151}
-    .dark #mp-chat header small{color:#9CA3AF}
-    .dark .mp-bot{background:#374151}
-    .dark #mp-sugg button,.dark #mp-input{border-color:#374151}
+    #mp-chat *{box-sizing:border-box}
+    #mp-chat svg,#mp-chat-btn svg{display:block;width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+    #mp-chat header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 16px;border-bottom:1px solid var(--mp-rule)}
+    #mp-chat .mp-title{font-size:15px;font-weight:700;letter-spacing:.01em;text-transform:uppercase}
+    #mp-chat .mp-note{padding:10px 16px 0;color:var(--mp-muted);font-family:'SF Mono',Monaco,'Cascadia Code','Roboto Mono',Consolas,'Courier New',monospace;font-size:12px}
+    #mp-chat a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+    #mp-chat button{font-family:inherit;cursor:pointer;transition:background-color .15s}
+    #mp-chat .mp-icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:40px;height:40px;padding:0;border:1px solid var(--mp-soft);border-radius:.75rem;background:none;color:inherit}
+    #mp-chat .mp-icon[hidden]{display:none}
+    #mp-chat .mp-icon:hover{background:var(--mp-hover)}
+    #mp-log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px;display:flex;flex-direction:column;gap:14px}
+    .mp-msg{white-space:pre-wrap;overflow-wrap:anywhere}
+    .mp-bot{align-self:stretch}
+    .mp-user{align-self:flex-end;max-width:85%;padding:8px 12px;border-radius:.75rem;background:var(--mp-fill);color:var(--mp-on-fill)}
+    .mp-typing{color:var(--mp-muted);animation:mp-fade 1.4s ease-in-out infinite}
+    #mp-sugg{display:flex;flex-direction:column;gap:8px;padding:0 16px 14px}
+    #mp-sugg:empty{display:none}
+    #mp-sugg button{display:flex;justify-content:space-between;gap:12px;width:100%;padding:10px 12px;border:1px solid var(--mp-soft);border-radius:.75rem;background:none;color:inherit;font-size:13px;font-weight:600;line-height:1.4;text-align:left}
+    #mp-sugg button::after{content:"→" / "";font-weight:400}
+    #mp-sugg button:hover{background:var(--mp-hover)}
+    #mp-form{display:flex;gap:8px;margin:0;padding:12px;border-top:1px solid var(--mp-rule)}
+    #mp-input{flex:1;min-width:0;height:40px;margin:0;border:1px solid var(--mp-soft);border-radius:.75rem;padding:0 12px;font:inherit;background:transparent;color:inherit;box-shadow:none}
+    #mp-input::placeholder{color:var(--mp-muted);opacity:1}
+    #mp-input:focus{outline:0;border-color:var(--mp-edge);box-shadow:none}
+    #mp-chat button:focus-visible,#mp-chat a:focus-visible,#mp-chat-btn:focus-visible{outline:2px solid var(--mp-text);outline-offset:2px}
+    #mp-chat #mp-send,#mp-chat #mp-mic.listening{background:var(--mp-fill);color:var(--mp-on-fill);border-color:var(--mp-fill)}
+    #mp-chat #mp-send:disabled{opacity:.4;cursor:default}
+    #mp-chat #mp-mic.listening{animation:mp-fade 1.4s ease-in-out infinite}
+    @keyframes mp-fade{50%{opacity:.45}}
+    @media (max-width:520px){
+      #mp-chat-btn{right:16px;bottom:16px}
+      #mp-chat-btn .mp-long{display:none}
+      #mp-chat{right:8px;left:8px;bottom:8px;width:auto;height:min(560px,calc(100vh - 16px));height:min(560px,calc(100dvh - 16px))}
+      #mp-input{font-size:16px} /* below 16px, iOS zooms the page on focus */
+    }
+    @media (prefers-reduced-motion:reduce){#mp-chat *,#mp-chat-btn{animation:none!important;transition:none!important}}
   `;
   const style = document.createElement("style");
   style.textContent = css;
   document.head.appendChild(style);
 
+  const icon = (paths) => `<svg viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
+
   const btn = document.createElement("button");
   btn.id = "mp-chat-btn";
-  btn.setAttribute("aria-label", "Chat with Manan's assistant");
-  btn.textContent = "💬";
+  btn.type = "button";
+  btn.setAttribute("aria-haspopup", "dialog");
+  btn.innerHTML = `${icon('<path d="M20 4H4v12h4v4l5-4h7z"/>')}<span>Ask<span class="mp-long"> about Manan</span></span>`;
+  btn.setAttribute("aria-label", "Ask about Manan");
 
   const panel = document.createElement("div");
   panel.id = "mp-chat";
   panel.setAttribute("role", "dialog");
-  panel.setAttribute("aria-label", "Chat");
+  panel.setAttribute("aria-label", "Ask about Manan");
   panel.innerHTML = `
-    <header><div>Ask about Manan<small>AI assistant · answers can be wrong · <a href="/chatbot/" style="color:inherit">how it works</a></small></div>
-      <button type="button" aria-label="Close chat">×</button></header>
+    <header><div class="mp-title">Ask about Manan</div>
+      <button type="button" class="mp-icon" id="mp-close" aria-label="Close chat">${icon('<path d="M6 6l12 12M18 6L6 18"/>')}</button></header>
+    <div class="mp-note">AI answers can be wrong · <a href="/chatbot/">how it works</a></div>
     <div id="mp-log" aria-live="polite"></div>
     <div id="mp-sugg"></div>
     <form id="mp-form"><input id="mp-input" autocomplete="off" maxlength="1000" placeholder="Type a question…" aria-label="Message">
-      <button type="button" id="mp-mic" aria-label="Ask by voice" title="Ask by voice" hidden>🎤</button>
-      <button type="submit">Send</button></form>`;
+      <button type="button" class="mp-icon" id="mp-mic" aria-label="Ask by voice" title="Ask by voice" hidden>${icon('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>')}</button>
+      <button type="submit" class="mp-icon" id="mp-send" aria-label="Send" title="Send">${icon('<path d="M12 19V5M6 11l6-6 6 6"/>')}</button></form>`;
 
   document.body.append(btn, panel);
 
@@ -80,7 +100,7 @@
   const sugg = panel.querySelector("#mp-sugg");
   const form = panel.querySelector("#mp-form");
   const input = panel.querySelector("#mp-input");
-  const send = form.querySelector("button");
+  const send = panel.querySelector("#mp-send");
   const history = []; // [{role, content}] sent to the Worker each turn
 
   // Render text safely, turning bare URLs into links.
@@ -207,7 +227,9 @@
 
   function toggle(open) {
     panel.classList.toggle("open", open);
+    btn.hidden = open;
     if (!open) {
+      btn.focus();
       stopListening();
       if (window.speechSynthesis) speechSynthesis.cancel();
     }
@@ -226,8 +248,11 @@
     }
   }
 
-  btn.onclick = () => toggle(!panel.classList.contains("open"));
-  panel.querySelector("header button").onclick = () => toggle(false);
+  btn.onclick = () => toggle(true);
+  panel.querySelector("#mp-close").onclick = () => toggle(false);
+  panel.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") toggle(false);
+  });
   form.onsubmit = (e) => {
     e.preventDefault();
     ask(input.value);
