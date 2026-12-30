@@ -152,6 +152,39 @@ request with and without a reason, and an "ignore your rules" attempt.
 
 ---
 
+## Live replies (you answer inside a visitor's chat)
+
+Each visitor message also reaches you on Telegram, with the bot's answer. Swipe
+left on it and reply: your text appears in that visitor's chat under your name,
+and the bot stays quiet for 5 minutes after your last reply. Reply `/bot` to hand
+the chat back sooner.
+
+**Turn it on:**
+
+1. In Telegram, message **@BotFather**, send `/newbot`, and pick a name. It gives
+   you a token. Treat it like a password: don't paste it anywhere but step 2.
+2. In `chatbot/worker`, run `node setup-telegram.mjs` and follow the prompts. It
+   deploys the Worker (including any `knowledge.md` changes), finds your Telegram
+   account, saves the secrets in Cloudflare and connects the two.
+
+**Turn it off:** `npx wrangler secret delete TELEGRAM_BOT_TOKEN`. The bot goes
+back to answering alone, and the notice disappears from the chat.
+
+How it stays private:
+
+- The widget shows "Manan can read this chat" first, and only then sends a chat
+  id. The Worker relays nothing without one.
+- Only your Telegram account can reply, and only calls that carry the webhook
+  secret are accepted.
+- Cloudflare stores a random chat id and your replies for about 2 days. Visitors'
+  words are stored only in your Telegram chat; delete them there.
+
+The code is `worker/src/live.js`. Replies are matched to chats in a small
+Durable Object (SQLite, free plan), and the browser checks for new ones every
+4 seconds while a chat is active.
+
+---
+
 ## Next steps (later phases)
 
 - ~~Phase 2: Voice.~~ Done (see "Voice mode" above).

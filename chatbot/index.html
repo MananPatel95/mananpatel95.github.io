@@ -117,6 +117,13 @@
             </tbody>
         </table>
 
+        <h2>When I step in</h2>
+        <p>
+            If the chat window says I can read the chat, each message also reaches my phone through a
+            private Telegram bot. When I reply there, my answer shows up in the chat under my name and the
+            AI stays quiet for five minutes so we don't talk over each other.
+        </p>
+
         <h2>Guardrails</h2>
         <ul>
             <li><strong>Grounding.</strong> The system prompt says to answer only from the knowledge and to say "I don't have that detail" otherwise.</li>
@@ -125,6 +132,7 @@
             <li><strong>Origin allowlist.</strong> Only this site can call the Worker; other origins get a 403.</li>
             <li><strong>Rate limit.</strong> 10 messages a minute per visitor protects the free daily quota.</li>
             <li><strong>Untrusted input.</strong> The Worker drops anything that isn't a user or assistant turn (no injected system messages), keeps the last 10 turns and caps message length.</li>
+            <li><strong>Private by default.</strong> Messages are relayed to me only while the chat window says "Manan can read this chat". My server keeps a random chat id and my own replies for about two days, not what you wrote; your messages go to my private Telegram.</li>
             <li><strong>Graceful failure.</strong> If the model is down or the quota is spent, visitors get a friendly fallback instead of an error.</li>
         </ul>
 

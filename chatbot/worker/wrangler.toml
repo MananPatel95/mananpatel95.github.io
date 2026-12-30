@@ -21,3 +21,21 @@ namespace_id = "1001"
   [ratelimits.simple]
   limit = 10
   period = 60
+
+# Live replies (src/live.js). Polling for replies gets its own, looser limit.
+[[ratelimits]]
+name = "POLL_LIMITER"
+namespace_id = "1002"
+
+  [ratelimits.simple]
+  limit = 60
+  period = 60
+
+# `env.LIVE_INBOX`: a small SQLite store that matches replies to chats.
+[[durable_objects.bindings]]
+name = "LIVE_INBOX"
+class_name = "LiveInbox"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["LiveInbox"]
