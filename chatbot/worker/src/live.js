@@ -23,12 +23,12 @@ export const isChatId = (id) => typeof id === "string" && UUID.test(id);
 export const liveEnabled = (env) =>
   Boolean(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID && env.TELEGRAM_WEBHOOK_SECRET);
 
-// Is it between LIVE_HOURS (wrangler.toml, e.g. "8-21") on Calgary's clock?
+// Is it between LIVE_HOURS (wrangler.toml, e.g. "9-21") on Calgary's clock?
 // Alberta has stayed on UTC-6 all year since 2026. It's written out here because
 // older time zone data still moves Calgary back an hour in winter.
 const UTC_OFFSET_HOURS = -6;
 export function inAwakeHours(env, now = Date.now()) {
-  const [start, end] = (env.LIVE_HOURS || "8-21").split("-").map(Number);
+  const [start, end] = (env.LIVE_HOURS || "9-21").split("-").map(Number);
   const hour = new Date(now + UTC_OFFSET_HOURS * 3600000).getUTCHours();
   return hour >= start && hour < end;
 }

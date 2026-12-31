@@ -161,7 +161,7 @@ so far, only when all of these are true:
 - the visitor is a qualified lead (a recruiter, client, event organizer...) who
   has said who they are and why;
 - they ask for you, or ask something the bot has no facts on (salary, start date);
-- it's between 8am and 9pm in Calgary. Change `LIVE_HOURS` in `wrangler.toml` to
+- it's between 9am and 9pm in Calgary. Change `LIVE_HOURS` in `wrangler.toml` to
   adjust. Outside those hours, leads get your email instead.
 
 After that, the rest of that chat reaches you too, silently unless the bot is
