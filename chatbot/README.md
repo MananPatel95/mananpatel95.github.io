@@ -36,13 +36,14 @@ shows a friendly "email Manan" message.
 
 ## Step 2: Read the Worker code (10 min, the learning part)
 
-Open `worker/src/index.js`. Read it top to bottom; it's about 130 lines. The
+Open `worker/src/index.js`. Read it top to bottom; it's under 300 lines. The
 main ideas:
 
 | Concept | Where | What to say in an interview |
 |---|---|---|
 | **System prompt** | `systemPrompt()` | Sets the persona (Manan's assistant) and rules, like "only use facts below, else say you don't know". This is the main defence against hallucination. |
-| **Reminder message** | `REMINDER` | A short repeat of the rules after the visitor's message. Models weigh the end of the prompt most, so this stops "ignore your rules" tricks. |
+| **Triage step** | `TRIAGE`, `nextStep()` | A short first model call labels the visitor (lead, friend, seller, unknown) and whether the bot has the facts. Plain code then picks what to do, so visitors can't talk the bot into messaging Manan. |
+| **Reminder message** | `reminder()` | A short repeat of the rules after the visitor's message. Models weigh the end of the prompt most, so this stops "ignore your rules" tricks. |
 | **Contact screening** | "Sharing contact details" in the prompt | Like an executive assistant: asks who you are and why, and only shares email/LinkedIn for a professional reason. |
 | **Grounding / context stuffing** | `src/knowledge.md` | Resume, projects, education and interests (~2,000 words), small enough to put in the prompt directly. RAG only earns its complexity once content outgrows the context window. |
 | **Precomputed facts** | "Experience summary" in knowledge.md | Totals like years of iOS experience are written out, because models are bad at date maths. |
@@ -154,8 +155,17 @@ request with and without a reason, and an "ignore your rules" attempt.
 
 ## Live replies (you answer inside a visitor's chat)
 
-Each visitor message also reaches you on Telegram, with the bot's answer. Swipe
-left on it and reply: your text appears in that visitor's chat under your name,
+The bot answers what it can by itself. It messages you on Telegram, with the chat
+so far, only when all of these are true:
+
+- the visitor is a qualified lead (a recruiter, client, event organizer...) who
+  has said who they are and why;
+- they ask for you, or ask something the bot has no facts on (salary, start date);
+- it's between 9am and 9pm in Calgary. Change `LIVE_HOURS` in `wrangler.toml` to
+  adjust. Outside those hours, leads get your email instead.
+
+After that, the rest of that chat reaches you too, silently unless the bot is
+stuck again. Swipe left on a message and reply: your text appears in that visitor's chat under your name,
 and the bot stays quiet for 5 minutes after your last reply. Reply `/bot` to hand
 the chat back sooner.
 
@@ -172,8 +182,8 @@ back to answering alone, and the notice disappears from the chat.
 
 How it stays private:
 
-- The widget shows "Manan can read this chat" first, and only then sends a chat
-  id. The Worker relays nothing without one.
+- The widget first shows that the chat may be sent to you, and only then sends a
+  chat id. The Worker relays nothing without one.
 - Only your Telegram account can reply, and only calls that carry the webhook
   secret are accepted.
 - Cloudflare stores a random chat id and your replies for about 2 days. Visitors'

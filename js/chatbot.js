@@ -89,7 +89,7 @@
   panel.innerHTML = `
     <header><div class="mp-title">Ask about Manan</div>
       <button type="button" class="mp-icon" id="mp-close" aria-label="Close chat">${icon('<path d="M6 6l12 12M18 6L6 18"/>')}</button></header>
-    <div class="mp-note"><span id="mp-live" hidden>Manan can read this chat and may reply here. </span>AI answers can be wrong · <a href="/chatbot/">how it works</a></div>
+    <div class="mp-note"><span id="mp-live" hidden>If you need Manan himself, this chat may be sent to him so he can reply here. </span>AI answers can be wrong · <a href="/chatbot/">how it works</a></div>
     <div id="mp-log" aria-live="polite"></div>
     <div id="mp-sugg"></div>
     <form id="mp-form"><input id="mp-input" autocomplete="off" maxlength="1000" placeholder="Type a question…" aria-label="Message">
@@ -132,8 +132,8 @@
   }
 
   // --- Live replies -----------------------------------------------------
-  // When the Worker has them switched on, Manan sees the chat and can answer in
-  // it. The chat id is sent only once the notice above the messages is showing,
+  // When the Worker has them switched on, the bot can send the chat to Manan
+  // and he can answer in it. The chat id is sent only once the notice above the messages is showing,
   // and the Worker relays nothing without it. sessionStorage keeps the chat
   // through a page change, since a person takes longer to answer than a bot.
   const STORE = "mp-chat";

@@ -78,7 +78,7 @@
             <div class="arrow text-secondary-text-light dark:text-secondary-text-dark">↓ POST /chat { messages } &nbsp;·&nbsp; ↑ { reply }</div>
             <div class="box border-primary">
                 <strong>Cloudflare Worker</strong> · the proxy<br>
-                <span class="text-secondary-text-light dark:text-secondary-text-dark">Origin allowlist → per-IP rate limit → input cleanup → system prompt + knowledge + reminder → model</span>
+                <span class="text-secondary-text-light dark:text-secondary-text-dark">Origin allowlist → per-IP rate limit → input cleanup → quick triage of the message → system prompt + knowledge + reminder → model</span>
             </div>
             <div class="grid grid-cols-2 gap-3">
                 <div>
@@ -107,21 +107,24 @@
         <table>
             <thead><tr class="border-border-light dark:border-border-dark"><th class="border-border-light dark:border-border-dark">Decision</th><th class="border-border-light dark:border-border-dark">Why</th></tr></thead>
             <tbody>
-                <tr><td class="border-border-light dark:border-border-dark"><strong>Build, not buy</strong></td><td class="border-border-light dark:border-border-dark">A hosted product like Intercom Fin is the right call for a support team with tickets, handoff and reporting. For one page of facts, a 130-line Worker is cheaper and fully controllable.</td></tr>
+                <tr><td class="border-border-light dark:border-border-dark"><strong>Build, not buy</strong></td><td class="border-border-light dark:border-border-dark">A hosted product like Intercom Fin is the right call for a support team with tickets, handoff and reporting. For one page of facts, a small Worker is cheaper and fully controllable.</td></tr>
                 <tr><td class="border-border-light dark:border-border-dark"><strong>Context, not RAG (yet)</strong></td><td class="border-border-light dark:border-border-dark">The knowledge is about 2,000 words (resume, projects, education, interests), so the whole thing goes in the prompt. Retrieval adds moving parts and a new way to fail (missing the right chunk). It's worth it once content outgrows the context window.</td></tr>
                 <tr><td class="border-border-light dark:border-border-dark"><strong>Curated knowledge</strong></td><td class="border-border-light dark:border-border-dark">One hand-edited file built from my resume and site, with precomputed totals (years of experience, client-facing work) so the model doesn't do date maths, and explicit "no further details" notes where it was tempted to embellish.</td></tr>
                 <tr><td class="border-border-light dark:border-border-dark"><strong>Model choice by testing</strong></td><td class="border-border-light dark:border-border-dark">I tried a larger model (gpt-oss-120b) on the same test questions. It sometimes returned garbage and invented details, so I kept Llama 3.3 70B and fixed the weak spots with better knowledge and prompts.</td></tr>
                 <tr><td class="border-border-light dark:border-border-dark"><strong>An assistant, not a search box</strong></td><td class="border-border-light dark:border-border-dark">It speaks as my assistant, answers directly instead of linking around the site, and screens contact requests like an executive assistant would.</td></tr>
                 <tr><td class="border-border-light dark:border-border-dark"><strong>Voice in the browser</strong></td><td class="border-border-light dark:border-border-dark">The Web Speech API does speech-to-text and text-to-speech on the device. Free, no audio leaves the browser for my server, and talking over the bot stops it (barge-in).</td></tr>
-                <tr><td class="border-border-light dark:border-border-dark"><strong>Low temperature</strong></td><td class="border-border-light dark:border-border-dark">0.3: a factual assistant should be consistent, not creative.</td></tr>
+                <tr><td class="border-border-light dark:border-border-dark"><strong>Low temperature</strong></td><td class="border-border-light dark:border-border-dark">0.4 for answers, enough to sound natural without drifting from the facts, and 0 for the triage step.</td></tr>
             </tbody>
         </table>
 
         <h2>When I step in</h2>
         <p>
-            If the chat window says I can read the chat, each message also reaches my phone through a
-            private Telegram bot. When I reply there, my answer shows up in the chat under my name and the
-            AI stays quiet for five minutes so we don't talk over each other.
+            The bot answers what it can by itself. Before each answer, a short separate model call works out
+            who the visitor is and whether the bot has the facts. If a recruiter, client or other professional
+            contact needs something it can't answer, or asks for me, between 9am and 9pm Calgary time, the
+            Worker sends the chat to my phone through a private Telegram bot. When I reply there, my answer
+            shows up in the chat under my name and the AI stays quiet for five minutes so we don't talk over
+            each other. Outside those hours it gives them my email instead.
         </p>
 
         <h2>Guardrails</h2>
@@ -131,8 +134,8 @@
             <li><strong>Contact screening.</strong> It only shares my email or LinkedIn after the visitor says who they are and gives a professional reason (a role, a client project, an event).</li>
             <li><strong>Origin allowlist.</strong> Only this site can call the Worker; other origins get a 403.</li>
             <li><strong>Rate limit.</strong> 10 messages a minute per visitor protects the free daily quota.</li>
-            <li><strong>Untrusted input.</strong> The Worker drops anything that isn't a user or assistant turn (no injected system messages), keeps the last 10 turns and caps message length.</li>
-            <li><strong>Private by default.</strong> Messages are relayed to me only while the chat window says "Manan can read this chat". My server keeps a random chat id and my own replies for about two days, not what you wrote; your messages go to my private Telegram.</li>
+            <li><strong>Untrusted input.</strong> The Worker drops anything that isn't a user or assistant turn (no injected system messages), keeps the last 16 messages and caps message length.</li>
+            <li><strong>Private by default.</strong> A chat is sent to me only if the bot brings me in, and the chat window says so up front. After that I get the rest of that chat too. My server keeps a random chat id and my own replies for about two days, not what you wrote; your messages go to my private Telegram.</li>
             <li><strong>Graceful failure.</strong> If the model is down or the quota is spent, visitors get a friendly fallback instead of an error.</li>
         </ul>
 

@@ -9,6 +9,10 @@ type = "Text"
 globs = ["**/*.md"]
 fallthrough = true
 
+# When the bot may message Manan about a lead: from 9:00 up to 21:00, Calgary time.
+[vars]
+LIVE_HOURS = "9-21"
+
 # Gives the code `env.AI`, Cloudflare's hosted models (free daily quota).
 [ai]
 binding = "AI"
