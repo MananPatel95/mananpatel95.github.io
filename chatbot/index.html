@@ -136,7 +136,7 @@
             <li><strong>Rate limit.</strong> 10 messages a minute per visitor protects the free daily quota.</li>
             <li><strong>Untrusted input.</strong> The Worker drops anything that isn't a user or assistant turn (no injected system messages), keeps the last 16 messages and caps message length.</li>
             <li><strong>Private by default.</strong> A chat is sent to me only if the bot brings me in, and the chat window says so up front. After that I get the rest of that chat too. My server keeps a random chat id and my own replies for about two days, not what you wrote; your messages go to my private Telegram.</li>
-            <li><strong>Graceful failure.</strong> If the model is down or the quota is spent, visitors get a friendly fallback instead of an error.</li>
+            <li><strong>Graceful failure.</strong> If the model is down or the quota is spent, the bot still answers common questions from a fixed list, without AI.</li>
         </ul>
 
         <h2>What I'd add for a client</h2>

@@ -16,8 +16,8 @@ public. The Worker is a tiny server that runs your code, controls what the bot
 knows, and protects your free quota.
 
 **Cost:** $0. Workers allows 100k requests a day. Workers AI gives a free
-daily quota (about a few hundred chats a day). When the quota runs out, the bot
-shows a friendly "email Manan" message.
+daily quota (roughly 60 answers a day at two model calls each). When the quota runs out, the bot
+answers common questions from `worker/src/basics.js` instead, without AI.
 
 ---
 
