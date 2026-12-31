@@ -8,10 +8,14 @@
 //   1. Keep secrets off the public site (GitHub Pages is just static files).
 //   2. Decide what the bot knows (knowledge.md) and how it behaves.
 //   3. Protect the free quota (allowed origins + per-visitor rate limit).
+//
+// live.js adds an optional extra: Manan can reply inside a chat himself.
 
 // Everything the bot knows: resume, projects, education, personal. It's
 // bundled into the Worker, so edit knowledge.md and redeploy to update it.
 import knowledge from "./knowledge.md";
+import { inbox, isChatId, liveEnabled, notify, telegramWebhook } from "./live.js";
+export { LiveInbox } from "./live.js"; // wrangler.toml binds this class
 
 // Tried @cf/openai/gpt-oss-120b too (Oct 2026): it sometimes replied with
 // pages of "!!!!" and invented details, so Llama 3.3 70B it is.
@@ -66,7 +70,7 @@ ${knowledge}`;
 function corsHeaders(origin) {
   return {
     "Access-Control-Allow-Origin": origin,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     Vary: "Origin",
   };
@@ -81,6 +85,12 @@ function json(body, status, origin) {
 
 export default {
   async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    // Telegram isn't a browser, so this route has its own checks.
+    if (request.method === "POST" && url.pathname === "/telegram") {
+      return telegramWebhook(request, env);
+    }
+
     const origin = request.headers.get("Origin") || "";
     if (!ALLOWED_ORIGINS.includes(origin)) {
       return new Response("Forbidden", { status: 403 });
@@ -91,21 +101,34 @@ export default {
       return new Response(null, { headers: corsHeaders(origin) });
     }
 
-    const url = new URL(request.url);
+    const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+
+    // The widget asks this first, and tells visitors Manan can read along.
+    if (request.method === "GET" && url.pathname === "/live") {
+      return json({ live: liveEnabled(env) }, 200, origin);
+    }
+    if (request.method === "GET" && url.pathname === "/live/replies") {
+      const chat = url.searchParams.get("chat");
+      const after = Number(url.searchParams.get("after")) || 0;
+      if (!liveEnabled(env) || !isChatId(chat)) return json({ error: "Bad request" }, 400, origin);
+      const { success } = await env.POLL_LIMITER.limit({ key: ip });
+      if (!success) return json({ error: "Too many requests" }, 429, origin);
+      return json({ replies: await inbox(env).repliesAfter(chat, after) }, 200, origin);
+    }
+
     if (request.method !== "POST" || url.pathname !== "/chat") {
       return json({ error: "Not found" }, 404, origin);
     }
 
     // 10 messages per minute per visitor IP (configured in wrangler.toml).
-    const ip = request.headers.get("CF-Connecting-IP") || "unknown";
     const { success } = await env.RATE_LIMITER.limit({ key: ip });
     if (!success) {
       return json({ error: "Slow down a little and try again in a minute." }, 429, origin);
     }
 
-    let messages;
+    let messages, chat;
     try {
-      ({ messages } = await request.json());
+      ({ messages, chat } = await request.json());
     } catch {
       return json({ error: "Bad request" }, 400, origin);
     }
@@ -115,9 +138,20 @@ export default {
 
     // Never trust the browser: keep only user/assistant turns, trim lengths.
     const history = messages
-      .filter((m) => (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
+      .filter((m) => m && ["user", "assistant", "manan"].includes(m.role) && typeof m.content === "string")
       .slice(-MAX_TURNS)
-      .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_CHARS) }));
+      .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_CHARS) }))
+      // Manan's own replies go in as context, not as the bot's words, so the
+      // model doesn't start speaking as him.
+      .map((m) => (m.role === "manan" ? { role: "user", content: `(Manan joined the chat and wrote: ${m.content})` } : m));
+
+    // The widget only sends a chat id after showing the "Manan can read this"
+    // notice. No id, no relay.
+    const last = history.at(-1);
+    const relay = liveEnabled(env) && isChatId(chat) && last?.role === "user";
+    if (relay && (await inbox(env).humanActive(chat)) && (await notify(env, chat, last.content))) {
+      return json({ waiting: true }, 200, origin); // Manan is here, so the bot stays quiet
+    }
 
     try {
       const result = await env.AI.run(MODEL, {
@@ -131,10 +165,12 @@ export default {
       });
       const reply = (result.response || "").trim();
       if (!reply) throw new Error("Empty reply");
+      if (relay) ctx.waitUntil(notify(env, chat, last.content, reply));
       return json({ reply }, 200, origin);
     } catch (err) {
       // Most likely cause: the free daily quota ran out.
       console.error(err);
+      if (relay) ctx.waitUntil(notify(env, chat, last.content, "(couldn't answer)"));
       return json(
         { error: "The bot is resting right now. Email manan.patel@outlook.com instead!" },
         503,

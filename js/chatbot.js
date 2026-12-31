@@ -44,6 +44,8 @@
     .mp-msg{white-space:pre-wrap;overflow-wrap:anywhere}
     .mp-bot{align-self:stretch}
     .mp-user{align-self:flex-end;max-width:85%;padding:8px 12px;border-radius:.75rem;background:var(--mp-fill);color:var(--mp-on-fill)}
+    .mp-who{display:block;font-size:12px;font-weight:700}
+    .mp-manan{border-left:2px solid var(--mp-edge);padding-left:10px}
     .mp-typing{color:var(--mp-muted);animation:mp-fade 1.4s ease-in-out infinite}
     #mp-sugg{display:flex;flex-direction:column;gap:8px;padding:0 16px 14px}
     #mp-sugg:empty{display:none}
@@ -87,7 +89,7 @@
   panel.innerHTML = `
     <header><div class="mp-title">Ask about Manan</div>
       <button type="button" class="mp-icon" id="mp-close" aria-label="Close chat">${icon('<path d="M6 6l12 12M18 6L6 18"/>')}</button></header>
-    <div class="mp-note">AI answers can be wrong · <a href="/chatbot/">how it works</a></div>
+    <div class="mp-note"><span id="mp-live" hidden>Manan can read this chat and may reply here. </span>AI answers can be wrong · <a href="/chatbot/">how it works</a></div>
     <div id="mp-log" aria-live="polite"></div>
     <div id="mp-sugg"></div>
     <form id="mp-form"><input id="mp-input" autocomplete="off" maxlength="1000" placeholder="Type a question…" aria-label="Message">
@@ -101,12 +103,19 @@
   const form = panel.querySelector("#mp-form");
   const input = panel.querySelector("#mp-input");
   const send = panel.querySelector("#mp-send");
-  const history = []; // [{role, content}] sent to the Worker each turn
+  const history = []; // [{role, content}] sent to the Worker each turn; role is user, assistant or manan
 
   // Render text safely, turning bare URLs into links.
   function addMessage(role, text) {
     const div = document.createElement("div");
     div.className = "mp-msg " + (role === "user" ? "mp-user" : "mp-bot");
+    if (role === "manan") {
+      div.classList.add("mp-manan");
+      const who = document.createElement("span");
+      who.className = "mp-who";
+      who.textContent = "Manan";
+      div.appendChild(who);
+    }
     text.split(/(https?:\/\/[^\s)]+)/g).forEach((part, i) => {
       if (i % 2) {
         const a = document.createElement("a");
@@ -121,6 +130,88 @@
     log.scrollTop = log.scrollHeight;
     return div;
   }
+
+  // --- Live replies -----------------------------------------------------
+  // When the Worker has them switched on, Manan sees the chat and can answer in
+  // it. The chat id is sent only once the notice above the messages is showing,
+  // and the Worker relays nothing without it. sessionStorage keeps the chat
+  // through a page change, since a person takes longer to answer than a bot.
+  const STORE = "mp-chat";
+  const btnLabel = btn.querySelector("span");
+  const btnText = btnLabel.innerHTML;
+  let live = false;
+  let chat = null; // {id, after}: after = last reply shown
+  let lastActive = 0;
+  let pollTimer = null;
+
+  function save() {
+    if (!chat) return;
+    try {
+      sessionStorage.setItem(STORE, JSON.stringify({ chat, history, lastActive }));
+    } catch {} // private mode: the chat just won't survive a page change
+  }
+
+  async function checkLive() {
+    try {
+      const res = await fetch(new URL("/live", ENDPOINT));
+      live = res.ok && (await res.json()).live === true;
+    } catch {
+      live = false;
+    }
+    panel.querySelector("#mp-live").hidden = !live;
+  }
+
+  function schedulePoll() {
+    clearTimeout(pollTimer);
+    const quiet = Date.now() - lastActive;
+    if (!live || !chat || quiet > 30 * 60000) return; // give up after 30 quiet minutes
+    pollTimer = setTimeout(poll, quiet < 5 * 60000 ? 4000 : 15000);
+  }
+
+  async function poll() {
+    if (document.hidden) return; // visibilitychange starts it again
+    try {
+      const url = new URL("/live/replies", ENDPOINT);
+      url.search = new URLSearchParams({ chat: chat.id, after: chat.after });
+      const res = await fetch(url);
+      const { replies = [] } = res.ok ? await res.json() : {};
+      replies.forEach(({ id, text }) => {
+        if (id <= chat.after) return;
+        chat.after = id;
+        lastActive = Date.now();
+        addMessage("manan", text);
+        history.push({ role: "manan", content: text });
+        if (!panel.classList.contains("open")) {
+          btnLabel.textContent = "Manan replied";
+          btn.setAttribute("aria-label", "Manan replied. Open chat");
+        }
+      });
+      if (replies.length) save();
+    } catch {} // offline for a moment: try again next time
+    schedulePoll();
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && chat) poll();
+  });
+
+  // Pick up a chat started on the previous page.
+  (async () => {
+    let saved;
+    try {
+      saved = JSON.parse(sessionStorage.getItem(STORE));
+    } catch {}
+    if (!saved || !saved.chat) return;
+    await checkLive();
+    if (!live || log.children.length) return;
+    ({ chat, lastActive } = saved);
+    addMessage("bot", GREETING);
+    saved.history.forEach((m) => {
+      history.push(m);
+      addMessage(m.role === "assistant" ? "bot" : m.role, m.content);
+    });
+    poll();
+  })();
 
   // --- Voice mode -------------------------------------------------------
   // Uses the browser's built-in speech APIs, so it's free and needs no
@@ -193,7 +284,12 @@
     input.placeholder = "Type a question…";
     sugg.innerHTML = "";
     addMessage("user", text);
-    history.push({ role: "user", content: text });
+    const turn = { role: "user", content: text };
+    history.push(turn);
+    if (live) {
+      chat = chat || { id: crypto.randomUUID(), after: 0 };
+      lastActive = Date.now();
+    }
     input.value = "";
     send.disabled = true;
     const typing = addMessage("bot", "Thinking…");
@@ -203,7 +299,7 @@
       const res = await fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history }),
+        body: JSON.stringify({ messages: history, chat: chat ? chat.id : undefined }),
       });
       const data = await res.json();
       typing.remove();
@@ -211,17 +307,21 @@
         addMessage("bot", data.reply);
         history.push({ role: "assistant", content: data.reply });
         if (speakNextReply) speak(data.reply);
+      } else if (data.waiting) {
+        // Manan is in the chat; his answer arrives through poll().
       } else {
-        history.pop(); // let the visitor retry the same question
+        history.splice(history.indexOf(turn), 1); // let the visitor retry the same question
         addMessage("bot", data.error || "Something went wrong.");
       }
     } catch {
       typing.remove();
-      history.pop();
+      history.splice(history.indexOf(turn), 1);
       addMessage("bot", "Couldn't reach the assistant. Check your connection and try again.");
     } finally {
       send.disabled = false;
       input.focus();
+      save();
+      schedulePoll();
     }
   }
 
@@ -234,6 +334,9 @@
       if (window.speechSynthesis) speechSynthesis.cancel();
     }
     if (open) {
+      btnLabel.innerHTML = btnText;
+      btn.setAttribute("aria-label", "Ask about Manan");
+      if (!live) checkLive();
       if (!log.children.length) {
         addMessage("bot", GREETING);
         SUGGESTIONS.forEach((q) => {
