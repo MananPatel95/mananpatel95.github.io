@@ -99,7 +99,7 @@ await setWebhook(secret);
 wrangler(["secret", "put", "TELEGRAM_WEBHOOK_SECRET"], secret);
 wrangler(["secret", "put", "TELEGRAM_CHAT_ID"], String(me.id));
 wrangler(["secret", "put", "TELEGRAM_BOT_TOKEN"], token); // last: this switches it on
-await tg("sendMessage", { chat_id: me.id, text: "Live replies are on. Visitors' messages will arrive here; swipe left on one to reply." });
+await tg("sendMessage", { chat_id: me.id, text: "Live replies are on. When a lead needs you, the chat will arrive here; swipe left on it to reply." });
 // New secrets take a few seconds to reach the Worker.
 let live = false;
 for (let i = 0; i < 10 && !live; i++) {
