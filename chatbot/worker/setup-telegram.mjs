@@ -2,12 +2,26 @@
 // Needs a bot token from @BotFather and a logged-in wrangler.
 import { spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
+import { lookup } from "node:dns/promises";
 import { createInterface } from "node:readline/promises";
+import { Writable } from "node:stream";
 
 const WORKER = "https://manan-chatbot.flowboard-7k2x.workers.dev";
 
-const rl = createInterface({ input: process.stdin, output: process.stdout });
-const token = (await rl.question("Bot token from @BotFather: ")).trim();
+// The token is a password, so nothing typed or pasted is shown while it's asked.
+let hidden = false;
+const output = new Writable({
+  write(chunk, _enc, done) {
+    if (!hidden) process.stdout.write(chunk);
+    done();
+  },
+});
+const rl = createInterface({ input: process.stdin, output, terminal: true });
+process.stdout.write("Bot token from @BotFather (stays hidden; paste it and press Enter): ");
+hidden = true;
+const token = (await rl.question("")).trim();
+hidden = false;
+console.log();
 
 async function tg(method, body = {}) {
   const res = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
@@ -26,6 +40,38 @@ function wrangler(args, input) {
     stdio: [input === undefined ? "inherit" : "pipe", "inherit", "inherit"],
   });
   if (res.status !== 0) throw new Error(`wrangler ${args[0]} failed`);
+}
+
+// Telegram sometimes can't look up workers.dev names. Given an IP address it
+// skips the lookup, so try the normal way first and then pass the address.
+async function setWebhook(secret) {
+  const hook = { url: `${WORKER}/telegram`, secret_token: secret, allowed_updates: ["message"], drop_pending_updates: true };
+  try {
+    return await tg("setWebhook", hook);
+  } catch (err) {
+    if (!/resolve host/i.test(err.message)) throw err;
+  }
+  const addresses = await lookup(new URL(WORKER).hostname, { all: true, family: 4 });
+  console.log("\nTelegram couldn't look up the Worker's address, so passing it along…");
+  let last;
+  for (const { address } of addresses) {
+    try {
+      return await tg("setWebhook", { ...hook, ip_address: address });
+    } catch (err) {
+      last = err;
+    }
+  }
+  throw last;
+}
+
+// Ask the Worker the way the website does.
+async function site(path, body) {
+  const res = await fetch(WORKER + path, {
+    method: body ? "POST" : "GET",
+    headers: { Origin: "https://mananpatel.info", "Content-Type": "application/json" },
+    body: body && JSON.stringify(body),
+  });
+  return res.json();
 }
 
 const bot = await tg("getMe");
@@ -47,9 +93,17 @@ if (answer.trim().toLowerCase() !== "y") process.exit(0);
 
 const secret = randomBytes(32).toString("hex");
 wrangler(["deploy"]);
-await tg("setWebhook", { url: `${WORKER}/telegram`, secret_token: secret, allowed_updates: ["message"], drop_pending_updates: true });
+const { reply } = await site("/chat", { messages: [{ role: "user", content: "What does Manan do today?" }] });
+console.log(reply ? "\nThe public chatbot still answers." : "\nWARNING: the public chatbot didn't answer. Tell Claude.");
+await setWebhook(secret);
 wrangler(["secret", "put", "TELEGRAM_WEBHOOK_SECRET"], secret);
 wrangler(["secret", "put", "TELEGRAM_CHAT_ID"], String(me.id));
 wrangler(["secret", "put", "TELEGRAM_BOT_TOKEN"], token); // last: this switches it on
 await tg("sendMessage", { chat_id: me.id, text: "Live replies are on. Visitors' messages will arrive here; swipe left on one to reply." });
-console.log("\nDone. Open the site, ask the chatbot something, and check Telegram.");
+// New secrets take a few seconds to reach the Worker.
+let live = false;
+for (let i = 0; i < 10 && !live; i++) {
+  await new Promise((r) => setTimeout(r, 2000));
+  live = (await site("/live").catch(() => ({}))).live === true;
+}
+console.log(live ? "\nDone. Live replies are on." : "\nWARNING: the secrets are saved, but the Worker doesn't report live replies as on yet. Tell Claude.");
