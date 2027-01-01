@@ -45,6 +45,11 @@
         disable_session_recording: true,
         disable_surveys: true,
         mask_all_text: true,
+        loaded: function (ph) {
+            // PostHog's settings move later events to /i/v0/e/, which content blockers refuse,
+            // losing page leaves and time on page. Stay on the library's own default.
+            Object.defineProperty(ph, 'analyticsDefaultEndpoint', { get: function () { return '/e/'; }, set: function () {} });
+        },
         before_send: function (event) {
             // A page leave belongs to the page that was open, so read the saved name.
             if (event && event.properties) event.properties.page = current;
