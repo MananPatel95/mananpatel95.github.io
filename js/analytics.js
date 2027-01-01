@@ -45,6 +45,7 @@
         disable_session_recording: true,
         disable_surveys: true,
         mask_all_text: true,
+        disable_beacon: true, // blockers drop beacons, and page exits (time on page) with them
         loaded: function (ph) {
             // PostHog's settings move later events to /i/v0/e/, which content blockers refuse,
             // losing page leaves and time on page. Stay on the library's own default.
