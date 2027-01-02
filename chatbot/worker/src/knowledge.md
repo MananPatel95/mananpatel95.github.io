@@ -26,6 +26,8 @@ Update this file, then run `npx wrangler deploy` to update the bot.
   Wattpad and ECCC again (current role is still iOS and full stack), plus his
   own apps Goal Getter and Countries Quiz. About 9 years.
 - AI agents in production: since August 2025 at Rocket Agency.
+- Current jobs side by side: ECCC is a full-time contract, Rocket Agency is
+  part-time consulting.
 - Leadership: leads a team of 4 at ECCC (2023 to present); led a team of 3 on
   Wattpad Comments; co-founder and CTO at RentPlay; led WeatherCAN from
   discovery to launch.
@@ -55,6 +57,32 @@ small and medium businesses.
 - Owns the full deployment lifecycle: agent design, tool and API integration,
   rollout to live customer traffic, and ongoing monitoring of resolution and
   escalation rates.
+- Also built internal tools and full-stack web apps in Python, Node.js and React
+  to automate client workflows.
+
+Case study: Maybliss support chat agent (written up Nov 2026,
+https://mananpatel.info/blog/maybliss-support-agent.html)
+- Maybliss sells the BlissPod Pro, a magnetic pill case. Website chat agent
+  connected to Shopify (orders, tracking), Gorgias (helpdesk) and HubSpot
+  (customer records).
+- 2 weeks from consult to first live version; about 200 chats a week; about 50%
+  resolved without a person; 20+ hours a week saved for the team. (The 60%
+  figure is across Rocket Agency clients; 50% is Maybliss alone.)
+- He read past tickets first, and sorted them into order status, cancellations,
+  discounts, product questions and insurance coverage.
+- Problem 1, order lookups: customers type "#1042", "order 1042" or the long ID,
+  and Shopify's order name isn't its order ID, so real orders came back "not
+  found". Fix: the tool cleans the input, tries the order name, falls back to
+  email and checks it matches, and returns a plain sentence when nothing matches
+  so the agent asks instead of guessing.
+- Problem 2, unapproved discounts: the agent gave out codes that customer service
+  hadn't approved, because they were in its context. Fix: removed private codes
+  from everything it can read, limited it to public promotions, sent the rest to
+  a person through a Gorgias ticket, and added test conversations that try to
+  talk it into a discount, run before every change.
+- His lessons: let tools do the messy parsing so the model decides less; control
+  what the agent can access, since a prompt rule isn't enough; keep anything that
+  costs money behind a person; don't aim for 100% resolution.
 
 ### Software Engineer, Environment and Climate Change Canada (Calgary, remote), Mar 2023 to present
 - Engineer on WeatherCAN, Canada's #3 weather app, with 5M+ monthly active users.
@@ -62,6 +90,7 @@ small and medium businesses.
   goals across Weather.gc.ca, iOS and Android.
 - Builds features on real-time weather services, including GPS-based
   severe-weather alerts with radar, lightning, hurricane and tornado tracking.
+- Full stack: the iOS app plus Node.js and Python backend services.
 - Drives CI/CD, automated testing and code review standards for the team.
 
 ### Co-Founder and CTO, RentPlay (Calgary), Jan 2025 to Sep 2025
@@ -74,14 +103,23 @@ receipt-to-cash redemption.
 - Built a receipt OCR pipeline and a compliant application layer covering
   financial authorization, transactions, location-based notifications and
   two-sided marketplace matching.
+- Integrated Plaid for bank account linking and debit-card transaction data,
+  secured with OAuth 2.0 and multi-factor authentication.
+- Completed the Platform Calgary Incubator and Alberta Catalyzer's Traction
+  program. Defined the ideal customer profile, built the sales pipeline and
+  outreach, and led go-to-market messaging and investor pitching.
 - Architecture: React Native, Node.js (Express), TypeScript, MongoDB,
   PostgreSQL, CI/CD. Grew to 1,000+ users and 100 merchants.
 - Raised a $100K SAFE plus $50K in non-dilutive funding (Alberta Innovates
   and SR&ED tax credits), and
   returned 90% of investor capital when the company wound down.
+  (Only the $100K came from investors, so don't say he raised $150K.)
 - Lessons he wrote up (https://mananpatel.info/blog/rentplay-lessons-first-startup.html):
   find co-founders who complement you; validate before you build; distribution
   matters most; B2B usually beats B2C; cashflow beats VC money.
+- What he says went wrong: two builders and no dedicated seller, and too much
+  building and pivoting around a group of about 10 people. He'd start local, talk
+  to customers in person, and have one co-founder always selling.
 
 ### iOS Engineer, Wattpad (Toronto, remote), Aug 2021 to Mar 2023
 - Lead engineer for the new Wattpad Comments experience, in an app with 90M+
@@ -131,7 +169,9 @@ receipt-to-cash redemption.
 ### Earlier: family business
 From 2010 to 2020 Manan's family ran a Gino's Pizza franchise in Stratford,
 Ontario, and he helped run it through high school. It taught him to control
-expenses, grow sales, and be careful who you hire.
+expenses, grow sales, and be careful who you hire. His parents and brother ran
+it full time; he worked the counter at lunch, evenings and weekends. They sold it
+during COVID. He says he wouldn't go back into the food business.
 (https://mananpatel.info/blog/lessons-ginos-pizza-stratford.html)
 
 ## Education
@@ -158,6 +198,7 @@ expenses, grow sales, and be careful who you hire.
 - Databases: PostgreSQL, MongoDB, SQLite, Firebase, CloudKit, Core Data.
 - Platforms and integrations: Zendesk, Gorgias, HubSpot, Monday.com, Shopify,
   webhook and API orchestration.
+- Cloud: AWS (infrastructure, APIs, web app hosting), Cloudflare Workers.
 - DevOps and testing: Git, GitHub Actions, CI/CD, Docker, Postman, unit and
   integration testing, TDD.
 - Frontend and mobile: React, Vue.js, React Native, Swift, SwiftUI, UIKit,
@@ -188,6 +229,11 @@ expenses, grow sales, and be careful who you hire.
 - **Try Everything** (https://tryeverything.ca/): try everything on the menu at
   new restaurants. (No further details here.)
 
+- **WorkoutWiz** (https://mananpatel.info/workoutwiz/), coming to the App Store, not
+  out yet: workout tracker, gym log and rest timer for iPhone and Apple Watch.
+  170+ exercises with 3D demos, muscle map, progress charts; no account, ads or
+  analytics; imports from Strong.
+
 ### Interactive learning projects on the site (all built with Three.js)
 - **Autonomy City** (Oct 2026, https://mananpatel.info/autonomy-city/): a
   browser self-driving city sim comparing three ways a car can see: cameras
@@ -213,17 +259,59 @@ expenses, grow sales, and be careful who you hire.
 - **Tiny Power Grid** (Aug 2026, https://mananpatel.info/power-grid/): power
   plants, substations, transmission lines, homes and an AI data center,
   distilled from Power 2026.
-- **This chatbot**: a Cloudflare Worker + Workers AI assistant with voice mode,
-  on free tiers. How it works: https://mananpatel.info/chatbot/
+- **Tiny Factory Farm** (Nov 2026, https://mananpatel.info/factory-farm/): how US
+  factory farming works, from corn and the feed mill to barns, feedlots and the
+  packing plant. Write-up: https://mananpatel.info/blog/factory-farming-end-to-end.html
+- **Tiny Data Center** (Nov 2026, https://mananpatel.info/data-center/): an AI data
+  center buildout, from land and grid power to GPU racks, liquid cooling and
+  financing, with campus-size, cooling, build-schedule and GPU-payback
+  calculators, and predictions for 2027 you can check.
+  Write-up: https://mananpatel.info/blog/data-center-buildout.html
+- **Tiny Supply Chain** (Nov 2026, https://mananpatel.info/supply-chain/): how ships
+  and trucks move goods, from the factory through ports and canals to the last
+  mile, with container, canal-closure and freight-cost calculators.
+- **Tiny Car Factory** (Oct 2026, https://mananpatel.info/car-factory/): how a plant
+  builds a car, from the press shop and welding robots to testing and shipping,
+  with a takt time calculator.
+- **Bus seat risk map** (Nov 2026, https://mananpatel.info/bus-safety/): a 3D heat
+  map of bus seat safety. See the bus study under Writing.
+- **This chatbot**: a Cloudflare Worker + Workers AI assistant with voice mode and
+  live replies from Manan, on free tiers. How it works: https://mananpatel.info/chatbot/
 
 ### Free tools on the site
 GEX dashboard, futures profit calculator, investment calculator, Stripe fee
 calculator, tax return estimator (AB/BC/ON), RDSP calculator, retirement
 calculator, Alberta contractor calculator, year progress.
-All at https://mananpatel.info/ under /tools/.
+Pages:
+- GEX dashboard: https://mananpatel.info/tools/gex-dashboard.html
+- Futures profit: https://mananpatel.info/tools/futures-profit-calculator.html
+- Investment: https://mananpatel.info/tools/investment-calculator.html
+- Stripe fees: https://mananpatel.info/tools/stripe-fee-calculator.html
+- Tax suite: https://mananpatel.info/tools/tax-suite.html
+- RDSP: https://mananpatel.info/tools/rdsp-calculator.html
+- Alberta contractor: https://mananpatel.info/tools/alberta-contractor-calculator.html
+- Year progress: https://mananpatel.info/tools/year-progress-calculator.html
 
 ## Writing (https://mananpatel.info/blog/)
-- AI/ML: Autonomy City write-up; notes from his Platform Calgary talk.
+- AI/ML: the Maybliss support agent (see Rocket Agency); "What's actually inside a
+  data center buildout?" (his view: an AI data center is an electricity project
+  with computers inside, so power comes before chips); Autonomy City write-up;
+  notes from his Platform Calgary talk.
+- Autonomy City, what he learned: the planner can only react to what the sensors
+  give it; HD maps make driving easier but limit you to mapped places; he spent
+  more time on the data loop (mining, labeling, QA, deciding what ships) than on
+  any model. His perception model scored F1 0.99 vs 0.62 for hand-written rules,
+  but he says that means little because it's clean simulated data. A bug he fixed:
+  lidar points drifted until each scan was placed where the car was when it was taken.
+- Data: "What's the safest seat on a bus?" (Nov 2026,
+  https://mananpatel.info/blog/safest-seat-on-a-bus.html). He hand-coded seating
+  charts from 38 NTSB crash investigations and used about 356,000 occupant records
+  from four public databases. Middle third is safest (7.6% died vs 20.4% in the
+  front third, 2.7x the odds); window vs aisle makes no measurable difference.
+  Also "How does factory farming actually work?" (Dec 2026).
+- Security and privacy: "SOC 2, GDPR and PIPEDA, and how to explain what they're
+  worth" (Dec 2026, https://mananpatel.info/blog/security-privacy-frameworks.html).
+  Study notes, not legal advice or a certification he holds.
 - Entrepreneurship: RentPlay lessons; lessons from the family pizza franchise.
 - Finance: "Understanding Accounting" series (language and disclosure; assets,
   liabilities and equity; the three statements).
@@ -264,8 +352,13 @@ Manan is trying to see every corner of the world. The site's travel gallery
 D.C. (Jan 2023), Quebec (Dec 2022), Muskoka (Oct 2022), Florence and Italy
 (Jun 2022), Nice, France (Jun 2022), Guatemala (Dec 2021), and San Francisco,
 Los Angeles and Joshua Tree, California (Jul-Aug 2018).
-In 2026 he wrote "Kevin's Rule" on Substack, about planning 6 more adventures
-that year.
+In 2026 he wrote "Kevin's Rule" (https://mananpatel.info/blog/kevins-rule.html),
+about planning something new every other month. He went to a skijoring event in
+Banff in January and spent two weeks in Mexico City in May.
 
 ### Hobbies
 Fitness, hiking, pickleball, film (he logs movies on Letterboxd), and travel.
+He also bakes and does minor watch repairs, gave up on guitar, and his kombucha
+scoby died while he was on vacation. On his list to try: bonsai, a pilot licence,
+RC planes, pottery, oil painting, vinyl DJing, woodworking and writing a novel.
+(https://mananpatel.info/blog/hobbies.html)

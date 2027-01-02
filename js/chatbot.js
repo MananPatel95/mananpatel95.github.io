@@ -16,6 +16,7 @@
     "What does Manan do today?",
     "Tell me about his voice and chat agent work",
     "What projects has he built?",
+    "Is he a fit for my role?",
   ];
   const GREETING =
     "Hi! I'm Manan's assistant. Ask me anything about his experience, projects, education or interests.";
@@ -92,7 +93,7 @@
     <div class="mp-note"><span id="mp-live" hidden>If you need Manan himself, this chat may be sent to him so he can reply here. </span>AI answers can be wrong · <a href="/chatbot/">how it works</a></div>
     <div id="mp-log" aria-live="polite"></div>
     <div id="mp-sugg"></div>
-    <form id="mp-form"><input id="mp-input" autocomplete="off" maxlength="1000" placeholder="Type a question…" aria-label="Message">
+    <form id="mp-form"><input id="mp-input" autocomplete="off" maxlength="6000" placeholder="Type a question…" aria-label="Message">
       <button type="button" class="mp-icon" id="mp-mic" aria-label="Ask by voice" title="Ask by voice" hidden>${icon('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>')}</button>
       <button type="submit" class="mp-icon" id="mp-send" aria-label="Send" title="Send">${icon('<path d="M12 19V5M6 11l6-6 6 6"/>')}</button></form>`;
 

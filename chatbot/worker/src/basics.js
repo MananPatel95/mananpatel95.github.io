@@ -9,11 +9,15 @@ const NOW =
   "He builds voice and chat AI agents for small businesses at Rocket Agency, and he's also a software engineer on WeatherCAN, Canada's national weather app, where he leads a team of 4.";
 const AGENTS =
   "At Rocket Agency he builds and runs voice and chat agents for small businesses, for things like restaurant reservations and real estate bookings. They resolve about 60% of inbound calls and tickets on their own.";
+const FIT =
+  "Happy to check. Paste the job description here, or tell me the title and the main things you need.";
 const PROJECTS =
   "Quite a few! Goal Getter, an iOS habit tracker with 1,000+ monthly users, Countries Quiz, a geography game, and Autonomy City, a self-driving simulator that runs in your browser. He also co-founded RentPlay, a rewards platform for renters.";
 
 // First match wins, so the specific topics come before the general ones.
 const TOPICS = [
+  [/\bmaybliss\b/i, "Maybliss is a support chat agent he built for an online store, connected to Shopify, Gorgias and HubSpot. It went live in 2 weeks and resolves about half of its 200 weekly chats without a person."],
+  [/\bworkout ?wiz\b/i, "WorkoutWiz is his workout tracker for iPhone and Apple Watch, with 3D exercise demos. It's coming to the App Store."],
   [/\b(study|studied|school|university|degree|education|college)\b/i, "He has a BSc in Computer Science and Statistical Machine Learning from the University of Toronto, finished in 2019."],
   [/\bwattpad\b/i, "At Wattpad he led the new Comments experience on iOS, in an app with 90M+ users. Engagement went up 300%."],
   [/\b(td|bank)\b/i, "At TD he built iOS features for accounts and transfers, and helped it become the first Canadian bank to ship Face ID and Touch ID."],
@@ -45,6 +49,7 @@ export function instantAnswer(history) {
       "What does Manan do today?": NOW,
       "Tell me about his voice and chat agent work": AGENTS,
       "What projects has he built?": PROJECTS,
+      "Is he a fit for my role?": FIT,
     }[text] || null
   );
 }
