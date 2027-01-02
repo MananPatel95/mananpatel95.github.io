@@ -142,7 +142,7 @@ const STEPS = {
   again: "Manan has already been messaged about this chat and will see this message too. Say so briefly. If they asked something you don't know, don't guess the answer.",
   email: `This one needs Manan, but he isn't on chat right now. Say that, and give them his email as the best way to reach him: ${EMAIL}. If they asked something you don't know, don't guess the answer. Don't promise to pass anything on.`,
   dontKnow: "You don't know the answer to this. Say so plainly in one sentence, with no guess or hint. If they haven't said who they are, you can ask what they have in mind.",
-  askWho: "They want Manan himself. Ask casually, in one short question, who they are and what it's about. Don't say you can help with it or promise to connect them.",
+  askWho: "They want Manan himself. Ask casually, in one short question, who they are and what it's about. Don't agree to share or arrange anything yet, and don't say whether he's busy. For example: 'Depends what it's for. Who are you with?'",
   friend: "They know Manan personally. Be warm, use their name if they gave it, and say the quickest way is to text him directly. Don't share his contact details.",
   seller: "They're selling something. Politely say Manan isn't taking pitches through this chat. Don't share his contact details or ask for more information.",
 };

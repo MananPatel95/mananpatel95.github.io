@@ -113,6 +113,7 @@ receipt-to-cash redemption.
 - Raised a $100K SAFE plus $50K in non-dilutive funding (Alberta Innovates
   and SR&ED tax credits), and
   returned 90% of investor capital when the company wound down.
+  (Only the $100K came from investors, so don't say he raised $150K.)
 - Lessons he wrote up (https://mananpatel.info/blog/rentplay-lessons-first-startup.html):
   find co-founders who complement you; validate before you build; distribution
   matters most; B2B usually beats B2C; cashflow beats VC money.
