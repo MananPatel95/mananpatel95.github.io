@@ -6,7 +6,7 @@ A free AI chatbot for a GitHub Pages site.
 Visitor's browser                Cloudflare (free)                 
 ┌──────────────────┐   POST    ┌─────────────────────┐   run   ┌──────────────┐
 │ mananpatel.info  │ ───────▶  │ Worker (the "proxy")│ ──────▶ │ Workers AI   │
-│ js/chatbot.js    │ ◀───────  │ chatbot/worker/     │ ◀────── │ Llama 3.3 70B│
+│ js/chatbot.js    │ ◀───────  │ chatbot/worker/     │ ◀────── │ Gemma 4 26B  │
 └──────────────────┘   reply   └─────────────────────┘         └──────────────┘
    GitHub Pages                   knowledge.md is bundled into it
 ```
@@ -16,7 +16,7 @@ public. The Worker is a tiny server that runs your code, controls what the bot
 knows, and protects your free quota.
 
 **Cost:** $0. Workers allows 100k requests a day. Workers AI gives a free
-daily quota (roughly 60 answers a day at two model calls each). When the quota runs out, the bot
+daily quota (roughly 90 answers a day at two model calls each). When the quota runs out, the bot
 answers common questions from `worker/src/basics.js` instead, without AI.
 
 ---
@@ -36,16 +36,18 @@ answers common questions from `worker/src/basics.js` instead, without AI.
 
 ## Step 2: Read the Worker code (10 min, the learning part)
 
-Open `worker/src/index.js`. Read it top to bottom; it's under 300 lines. The
+Open `worker/src/index.js`. Read it top to bottom; it's under 400 lines. The
 main ideas:
 
 | Concept | Where | What to say in an interview |
 |---|---|---|
 | **System prompt** | `systemPrompt()` | Sets the persona (Manan's assistant) and rules, like "only use facts below, else say you don't know". This is the main defence against hallucination. |
 | **Triage step** | `TRIAGE`, `nextStep()` | A short first model call labels the visitor (lead, friend, seller, unknown) and whether the bot has the facts. Plain code then picks what to do, so visitors can't talk the bot into messaging Manan. |
+| **Answer length by question** | `depth` in triage, `LENGTH` | Questions about fit, trade-offs or stories get a fuller answer with specifics. Simple ones stay at 1-3 sentences. |
+| **Model fallback** | `ask()` | If Gemma 4 fails, the same request goes to Llama 3.3 70B. |
 | **Reminder message** | `reminder()` | A short repeat of the rules after the visitor's message. Models weigh the end of the prompt most, so this stops "ignore your rules" tricks. |
 | **Contact screening** | "Sharing contact details" in the prompt | Like an executive assistant: asks who you are and why, and only shares email/LinkedIn for a professional reason. |
-| **Grounding / context stuffing** | `src/knowledge.md` | Resume, projects, education and interests (~2,000 words), small enough to put in the prompt directly. RAG only earns its complexity once content outgrows the context window. |
+| **Grounding / context stuffing** | `src/knowledge.md` | Resume, projects, education and interests (~3,000 words), small enough to put in the prompt directly. RAG only earns its complexity once content outgrows the context window. |
 | **Precomputed facts** | "Experience summary" in knowledge.md | Totals like years of iOS experience are written out, because models are bad at date maths. |
 | **CORS + origin allowlist** | `ALLOWED_ORIGINS` | Only your site can call the bot. Other sites get 403. |
 | **Rate limiting** | `env.RATE_LIMITER` | 10 messages/min per IP, so nobody can burn your quota. |
@@ -144,9 +146,11 @@ Commit and push. GitHub Pages redeploys in about a minute.
 (facts) or `worker/src/index.js` (rules), then run `npx wrangler deploy` in
 `chatbot/worker`. Live in seconds; no site push needed.
 
-**Testing after changes:** ask the same set of questions each time (your
-"eval set"): a fit question, a numbers question, an unknown fact, a contact
-request with and without a reason, and an "ignore your rules" attempt.
+**Testing after changes:** run the same set of questions each time (your "eval
+set"). With `npx wrangler dev` running in `chatbot/worker`, run
+`node eval/run.mjs`. It covers follow-ups, a pasted job description, unknown
+facts, contact requests with and without a reason, and an "ignore your rules"
+attempt. To compare models, start dev with `--var MODEL:@cf/...`.
 
 **Watching it:** `npx wrangler tail` streams live logs. The Cloudflare dashboard
 → Workers & Pages → manan-chatbot shows request counts and errors.
